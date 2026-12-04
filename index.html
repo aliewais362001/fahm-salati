@@ -62,7 +62,7 @@ main{max-width:680px;margin:0 auto;padding:14px 14px 60px}
 .tf b{color:var(--plum)}
 .note{font-size:.78em;color:var(--plum2);background:#f8f2f9;border-radius:8px;padding:4px 10px;display:inline-block;margin-bottom:6px}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-button.ab{font:inherit;font-size:.85em;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 16px;background:#fff;color:var(--plum);cursor:pointer}
+button.ab{font:inherit;font-size:.85em;} .ab.sm{font-size:.8em;padding:4px 12px;margin-top:8px;margin-inline-end:6px} button.ab{font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 16px;background:#fff;color:var(--plum);cursor:pointer}
 button.ab.on{background:var(--plum);color:#fff;border-color:var(--plum)}
 .basmala{font-family:"Amiri",serif;font-size:1.7em;text-align:center;color:var(--plum);margin:18px 0 6px}
 input.q{width:100%;font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-bottom:12px}
@@ -132,6 +132,12 @@ let D=null,SC={},MQ={};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function stopA(){A.pause();A.onended=null;if(playing){playing.textContent='▶ استمع';playing=null}}
 const aud=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+function playClip(btn,clip){if(playing===btn){stopA();return}
+ stopA();A.src='audio/'+clip+'.mp3';A.onended=()=>{if(playing===btn){btn.textContent=btn._t;playing=null}};
+ btn._t=btn.textContent;
+ A.play().then(()=>{btn.textContent='⏸ إيقاف';playing=btn}).catch(()=>{toast('الصوت يصل قريبًا بإذن الله');playing=null})}
+function clipBtn(e,key,label){if(!e[key])return '';
+ return `<button class="ab sm" data-k="${key}">${label}</button>`}
 function playOne(url,btn,next){stopA();A.src=url;A.onended=()=>{if(btn){btn.textContent='▶ استمع';playing=null}if(next)next()};
  A.play().then(()=>{if(btn){btn.textContent='⏸ إيقاف';playing=btn}}).catch(()=>toast('تعذر التشغيل، تحقق من الاتصال'))}
 function paras(t){return t.split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).map(x=>`<p>${x.replace(/\{([^}]*)\}/g,'<b>﴿$1﴾</b>')}</p>`).join('')}
@@ -148,7 +154,10 @@ function card(e,num){const c=document.createElement('div');c.className='card';
  if(e.dhikr)h+=`<div class="dk">${e.dhikr}</div>`;
  if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
  if(e.src)h+=`<div class="src">المصدر: ${e.src}</div>`;
- c.innerHTML=h;return c}
+ h+=clipBtn(e,'clip','▶ استمع للمعنى');h+=clipBtn(e,'dclip','▶ استمع للذكر');
+ c.innerHTML=h;
+ c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playClip(b,e[b.dataset.k]));
+ return c}
 
 /* ---------- views ---------- */
 function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.innerHTML='';
@@ -173,7 +182,7 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  f.innerHTML='<a href="#sources" style="color:var(--plum2)">المصادر والشكر</a>';m.appendChild(f)}
 
 function vWalk(){head('رحلة الصلاة','#home');show(1);const m=$('#m');m.innerHTML='';
- m.insertAdjacentHTML('beforeend','<div class="intro">معنى كل خطوة من خطوات الصلاة، من إقبالك عليها حتى تسليمك منها، بأذكارها وأدلتها من كتاب «أول مرة أصلي».</div>');
+ m.insertAdjacentHTML('beforeend','<div class="intro">معنى كل خطوة من خطوات الصلاة، من إقبالك عليها حتى تسليمك منها، بأذكارها وأدلتها من كتاب «أول مرة أصلي» و«مختصر منهاج القاصدين».</div>');
  let i=0;D.walk.forEach(e=>{i++;
   if(e.id==='ruku'){const f=document.createElement('div');f.className='card';f.style.textAlign='center';
    f.innerHTML='<b style="color:var(--plum)">ثم قراءة سورة الفاتحة</b><div class="pos">لها باب كامل هنا</div>';
@@ -200,7 +209,11 @@ function vAdhkar(){head('أذكار الصلاة ومعانيها','#home');show
  D.adhkar.forEach(e=>{const c=document.createElement('div');c.className='card';
   let h=`<h2>${e.title}</h2><div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
   if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
-  h+=`<div class="src">المصدر: ${e.src}</div>`;c.innerHTML=h;m.appendChild(c)});
+  h+=`<div class="src">المصدر: ${e.src}</div>`;
+  h+=clipBtn(e,'clip','▶ استمع للمعنى');h+=clipBtn(e,'dclip','▶ استمع للذكر');
+  c.innerHTML=h;
+  c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playClip(b,e[b.dataset.k]));
+  m.appendChild(c)});
  done(m,'#home')}
 
 function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
@@ -238,12 +251,17 @@ function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();
 
 function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m');m.innerHTML='';
  const t=D.mujaz,td=today();
- m.insertAdjacentHTML('beforeend',`<div class="intro">${t.note}</div>`);
+ const iv=document.createElement('div');iv.className='intro';iv.innerHTML=t.note;
+ const ib=document.createElement('button');ib.className='ab sm';ib.textContent='▶ استمع';
+ ib.onclick=()=>playClip(ib,t.clip);iv.appendChild(ib);m.appendChild(iv);
  t.items.forEach((it,gi)=>{const c=document.createElement('div');c.className='card';
   let h=`<h2><span class="num">${ar(gi+1)}</span>${it.title}</h2>`;
   it.points.forEach((p,pi)=>{const k=td+'|'+gi+'|'+pi,on=S.mj[k];
    h+=`<div class="mj"><label><input type="checkbox" data-k="${k}"${on?' checked':''}><span>${p}</span></label></div>`});
-  c.innerHTML=h;m.appendChild(c)});
+  h+=clipBtn(it,'clip','▶ استمع');
+  c.innerHTML=h;
+  c.querySelectorAll('[data-k]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>playClip(b,it.clip)});
+  m.appendChild(c)});
  m.querySelectorAll('input').forEach(i=>i.onchange=()=>{S.mj[i.dataset.k]=i.checked;save()});
  const b=document.createElement('button');b.className='ab backhome';b.textContent='مسح علامات اليوم';
  b.onclick=()=>{Object.keys(S.mj).forEach(k=>{if(k.startsWith(td))delete S.mj[k]});save();vMujaz()};m.appendChild(b)}
@@ -251,6 +269,8 @@ function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m'
 function vSources(){head('المصادر والشكر','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend',`<div class="card"><h2>مصادر المحتوى</h2>
  <p><b>معاني الصلاة وأذكارها:</b> كتاب «أول مرة أصلي» للدكتور خالد أبوشادي، وهو تيسير لمعاني من روائع ابن القيم، باقتباسات قصيرة موثقة بأرقام صفحاتها وخلاصات أمينة.</p>
+ <p><b>التزكية والخشوع في الوضوء والصلاة:</b> «مختصر منهاج القاصدين» للإمام ابن قدامة، تحقيق طارق بن عبد الواحد، دار الحجاز 1441هـ، بخلاصات أمينة موثقة بأرقام صفحاتها.</p>
+ <p><b>الاستماع:</b> المعاني والأذكار بصوت علي عويس، وآيات القرآن بصوت الشيخ مشاري راشد العفاسي.</p>
  <p><b>تفسير القرآن:</b> «تيسير الكريم الرحمن في تفسير كلام المنان» للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.</p>
  <p><b>نص القرآن:</b> بالرسم العثماني (مصدر مفتوح: api.alquran.cloud).</p>
  <p><b>التلاوة الصوتية:</b> الشيخ مشاري راشد العفاسي (everyayah.com).</p>
