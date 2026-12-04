@@ -112,6 +112,7 @@ input.q{width:100%;font:inherit;padding:10px 16px;border:1px solid var(--line);b
 <header>
   <button class="hbtn" id="hBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <h1 id="hTitle">فاهم صلاتي</h1>
+  <button class="hbtn" id="hStart" aria-label="صفحة البداية" title="صفحة البداية"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></svg></button>
   <button class="hbtn" id="fMinus">أ-</button>
   <button class="hbtn" id="fPlus">أ+</button>
 </header>
@@ -144,6 +145,7 @@ function paras(t){return t.split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).map(x=>`<
 function go(h){location.hash=h}
 function show(id){$('#start').style.display=id?'none':'flex';$('#app').style.display=id?'block':'none'}
 function head(t,back){$('#hTitle').textContent=t;$('#hBack').onclick=()=>go(back)}
+$('#hStart').onclick=()=>go('#/')
 window.addEventListener('hashchange',route);
 
 /* ---------- entry card ---------- */
