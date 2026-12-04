@@ -168,10 +168,14 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
   fatiha:'<svg viewBox="0 0 24 24"><path d="M12 5c-2-1.4-4.5-1.8-8-1.8v14c3.5 0 6 .4 8 1.8 2-1.4 4.5-1.8 8-1.8v-14c-3.5 0-6 .4-8 1.8z"/><path d="M12 5v14"/></svg>',
   adhkar:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="1.5 3.1"/><circle cx="12" cy="20.6" r="1.6"/></svg>',
   quran:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7c1.8 1.6 1.8 1.6 3.5 2.4-1.7.8-1.7.8-3.5 2.4-1.8-1.6-1.8-1.6-3.5-2.4 1.7-.8 1.7-.8 3.5-2.4z"/><path d="M9 16h6"/></svg>',
+  salat:'<svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 2.6-6.5 5.6-6.5 9.5V21h13v-8c0-3.9-2.9-6.9-6.5-9.5z"/><path d="M9.5 21v-4.5c0-1.6 1.1-2.7 2.5-3.6 1.4.9 2.5 2 2.5 3.6V21"/></svg>',
+  mistakes:'<svg viewBox="0 0 24 24"><path d="M12 3.8L2.8 20h18.4z"/><path d="M12 9.8v5"/><circle cx="12" cy="17.3" r=".9"/></svg>',
   mj:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8.5 12l2.5 2.5 5-5"/></svg>'};
  const tiles=[['walk','رحلة الصلاة','معنى كل خطوة وموقف من الإقبال حتى التسليم'],
   ['fatiha','الفاتحة في العمق','أعظم سورة في القرآن، آية آية بمعانيها'],
   ['adhkar','أذكار الصلاة ومعانيها','كل ذكر ودعاء في الصلاة ومعناه'],
+  ['salat','صلاتك الخمس والنوافل','تجليات كل صلاة في وقتها وفضلها، وقيام الليل والضحى'],
+  ['mistakes','أخطاء شائعة','تنبيهات تحيي بها خشوعك في وضوئك وصلاتك'],
   ['quran','القرآن كله مع التفسير','كل سور القرآن مع تفسير السعدي المختصر']];
  const g=document.createElement('div');g.className='grid';
  tiles.forEach(([id,t,s])=>{const e=document.createElement('div');e.className='tile';
@@ -180,6 +184,18 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  mj.innerHTML=`<span class="c">${ic.mj}</span><span><b>موجز الأسرار</b><br><small>ورد محاسبة يومي تقيس به خشوعك في صلاتك</small></span>`;
  mj.onclick=()=>go('#mujaz');g.appendChild(mj);
  m.appendChild(g);
+ const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+ const pool=D.walk.concat(D.fatiha).concat(D.salat);
+ const md=pool[doy%pool.length];
+ const mc=document.createElement('div');mc.className='card';
+ let mh=`<h2>معنى اليوم</h2><div class="pos">${md.title}</div>`;
+ mh+=paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '));
+ mc.innerHTML=mh;m.appendChild(mc);
+ const dk0=D.adhkar[doy%D.adhkar.length],td0=today(),dkk='dk|'+td0;
+ const dc=document.createElement('div');dc.className='card';
+ dc.innerHTML=`<h2>ذكر اليوم</h2><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div>`;
+ m.appendChild(dc);
+ dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()};
  const f=document.createElement('div');f.style.cssText='text-align:center;margin-top:26px;font-size:.82em';
  f.innerHTML='<a href="#sources" style="color:var(--plum2)">المصادر والشكر</a>';m.appendChild(f)}
 
@@ -216,6 +232,16 @@ function vAdhkar(){head('أذكار الصلاة ومعانيها','#home');show
   c.innerHTML=h;
   c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playClip(b,e[b.dataset.k]));
   m.appendChild(c)});
+ done(m,'#home')}
+
+function vSalat(){head('صلاتك الخمس والنوافل','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">لكل صلاة من الصلوات الخمس وقتها ومعناها وتجليها، ومعها قيام الليل وصلاة الضحى، من كتاب «قناديل الصلاة» لفريد الأنصاري و«مختصر منهاج القاصدين»، بأدلتها موثقة بأرقام صفحاتها.</div>');
+ D.salat.forEach((e,i)=>m.appendChild(card(e,i+1)));
+ done(m,'#home')}
+
+function vMistakes(){head('أخطاء شائعة','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">تنبيهات على أخطاء تذهب بخشوع الوضوء والصلاة، من «مختصر منهاج القاصدين»، لتتجنبها فيعمر قلبك في صلاتك.</div>');
+ D.mistakes.forEach((e,i)=>m.appendChild(card(e,i+1)));
  done(m,'#home')}
 
 function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
@@ -286,7 +312,8 @@ function route(){stopA();const h=location.hash;
  if(!h||h==='#/'||h==='#start'){show(0);return}
  scrollTo(0,0);
  if(h==='#home')vHome();else if(h==='#walk')vWalk();else if(h==='#fatiha')vFatiha();
- else if(h==='#adhkar')vAdhkar();else if(h==='#quran')vQuran();else if(h==='#mujaz')vMujaz();
+ else if(h==='#adhkar')vAdhkar();else if(h==='#salat')vSalat();else if(h==='#mistakes')vMistakes();
+ else if(h==='#quran')vQuran();else if(h==='#mujaz')vMujaz();
  else if(h==='#sources')vSources();else if(h.startsWith('#s/'))vSurah(h.slice(3));
  else vHome()}
 
