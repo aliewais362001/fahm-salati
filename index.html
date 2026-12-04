@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded',()=>{$('#abPlay').onclick=()=>{if(A
 let CM={};const cu=c=>'audio/'+(CM[c]||c)+'.mp3';
 let N={wudu:[],sahw:[],fmist:[],khq:[]},V=[];
 const today=()=>new Date().toLocaleDateString('en-CA');
-let Q=[],D=null,SC={},MQ={};
+let P2=[],Q=[],D=null,SC={},MQ={};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function stopA(){A.pause();A.onended=null;if(playing){playing.textContent='▶ استمع';playing=null}}
 const aud=(s,a)=>`https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
@@ -246,11 +246,13 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
   pray:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></svg>',
   sahw:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>',
   quiz:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700"/><circle cx="12" cy="16.800" r=".9"/></svg>',
+  p2:'<svg viewBox="0 0 24 24"><path d="M5 4.500h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 12.500h5"/></svg>',
   videos:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>'};
  const secs=[
  ['١. الطهارة',[['before','قبل الوضوء','تهيئة القلب، وسر الطهارة'],['wudu','الوضوء خطوة بخطوة','بالصور والصوت، وتأشر «تمام» على كل خطوة']]],
  ['٢. الصلاة',[['pray','صلِّ معي','تصلي وأنا أقول لك ما يُقال وما يُفعل مع معناه'],['walk','رحلة الصلاة','معنى كل خطوة من الإقبال حتى التسليم'],['fatiha','الفاتحة في العمق','آية آية بمعانيها'],['adhkar','أذكار الصلاة ومعانيها','كل ذكر ودعاء ومعناه'],['salat','صلاتك الخمس والنوافل','تجليات كل صلاة، وقيام الليل والضحى'],['sahw','لو سهوت؟','خطوات سريعة لسجود السهو']]],
  ['٣. تنبيهات',[['mistakes','أخطاء شائعة','في الوضوء والصلاة، بالصواب ودليله']]],
+ ['٣أ. مسائل من الفقه الميسر',[['p2','الغسل والتيمم والنجاسة','بأدلتها وأرقام صفحاتها من الكتاب']]],
  ['٣ب. اختبر فهمك',[['quiz','اختبارات قصيرة','بعد كل باب: أسئلة بأجوبتها ومصادرها']]],
  ['٤. القرآن والتفسير',[['quran','القرآن كله مع التفسير','كل السور بتفسير السعدي المختصر']]],
  ['٥. حلقات للمشاهدة',[['videos','حلقات عن الصلاة','لعلماء موثوقين، بمشغّل يوتيوب الرسمي']]]];
@@ -498,6 +500,16 @@ function vQuiz(sec){head('اختبر فهمك','#home');show(1);const m=$('#m');
   m.appendChild(c)};
  draw()}
 
+
+function vP2(sec){head('مسائل من الفقه الميسر','#home');show(1);const m=$('#m');m.innerHTML='';
+ if(!sec){m.insertAdjacentHTML('beforeend','<div class="intro">أبواب من كتاب «الفقه الميسر» بنصوص مختصرة وأمينة، ومعها رقم الصفحة. ما لم يرد في الكتاب لا نقوله.</div>');
+  P2.forEach(q=>{const c=document.createElement('div');c.className='tile wide';c.style.marginBottom='10px';c.innerHTML=`<span><b>${q.title}</b><br><small>${ar(q.items.length)} بطاقات</small></span>`;c.onclick=()=>go('#p2/'+q.id);m.appendChild(c)});
+  done(m,'#home');return}
+ const S=P2.find(x=>x.id===sec);if(!S){go('#p2');return}
+ m.insertAdjacentHTML('beforeend',`<div class="intro">${S.intro}</div>`);
+ S.items.forEach((e,i)=>m.appendChild(card({id:e.id,title:e.title,meaning:e.text,src:e.src,clip:e.clip},i+1)));
+ done(m,'#p2')}
+
 function done(m,back){const b=document.createElement('button');b.className='ab backhome';b.textContent='رجوع للرئيسية';b.onclick=()=>go(back);m.appendChild(b)}
 
 /* ---------- router ---------- */
@@ -507,7 +519,7 @@ function route(){stopA();hideBar();const h=location.hash;
  if(h==='#home')vHome();else if(h==='#walk')vWalk();else if(h==='#fatiha')vFatiha();
  else if(h==='#adhkar')vAdhkar();else if(h==='#salat')vSalat();else if(h==='#mistakes')vMistakes();
  else if(h==='#quran')vQuran();else if(h==='#before')vBefore();else if(h==='#wudu')vWudu();else if(h==='#pray')vPray();else if(h==='#sahw')vSahw();else if(h==='#videos')vVideos();else if(h==='#mujaz')vMujaz();
- else if(h==='#sources')vSources();else if(h==='#quiz')vQuiz();else if(h.startsWith('#quiz/'))vQuiz(h.slice(6));else if(h.startsWith('#s/'))vSurah(h.slice(3));
+ else if(h==='#sources')vSources();else if(h==='#p2')vP2();else if(h.startsWith('#p2/'))vP2(h.slice(4));else if(h==='#quiz')vQuiz();else if(h.startsWith('#quiz/'))vQuiz(h.slice(6));else if(h.startsWith('#s/'))vSurah(h.slice(3));
  else vHome()}
 
 /* ---------- start screen buttons ---------- */
@@ -527,6 +539,6 @@ $('#fPlus').onclick=()=>{if(S.font<23){S.font++;save();applyF()}};
 $('#fMinus').onclick=()=>{if(S.font>14){S.font--;save();applyF()}};
 applyF();
 
-fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_new.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{N=n}).catch(()=>{}).then(()=>fetch('d_quiz.json',{cache:'no-cache'}).then(r=>r.json()).then(q=>{Q=q}).catch(()=>{}).then(()=>fetch('d_videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{V=v}).catch(()=>{}))).then(()=>fetch('n1map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{CM=j}).catch(()=>{})).then(()=>fetch('d_meta.json'))}).then(r=>r.json()).then(q=>{MQ=q;route()});
+fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_new.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{N=n}).catch(()=>{}).then(()=>fetch('d_p2.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P2=p}).catch(()=>{}).then(()=>fetch('d_quiz.json',{cache:'no-cache'}).then(r=>r.json()).then(q=>{Q=q}).catch(()=>{})).then(()=>fetch('d_videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{V=v}).catch(()=>{}))).then(()=>fetch('n1map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{CM=j}).catch(()=>{})).then(()=>fetch('d_meta.json'))}).then(r=>r.json()).then(q=>{MQ=q;route()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
