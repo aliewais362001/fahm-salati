@@ -208,7 +208,7 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  m.appendChild(dc);
  dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()};
  const f=document.createElement('div');f.style.cssText='text-align:center;margin-top:26px;font-size:.82em';
- f.innerHTML='<a href="#sources" style="color:var(--plum2)">المصادر والشكر</a>';m.appendChild(f)}
+ f.innerHTML='<a href="#sources" style="color:var(--plum2)">المصادر والشكر</a><div style="color:var(--muted);margin-top:8px">الأذكار والأحاديث والآيات والعناوين مشكولة. تشكيل الشروح قيد المراجعة اللغوية.</div>';m.appendChild(f)}
 
 function vWalk(){head('رحلة الصلاة','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">معنى كل خطوة من خطوات الصلاة، من إقبالك عليها حتى تسليمك منها، بأذكارها وأدلتها من كتاب «أول مرة أصلي» و«مختصر منهاج القاصدين».</div>');
