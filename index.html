@@ -103,6 +103,11 @@ body.hasbar main{padding-bottom:90px}
 .vid button{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fffc;color:var(--plum);font-size:1.6em;cursor:pointer}
 .kq{background:linear-gradient(135deg,#f8f2f9,#fdf3ee)}
 .kq .q{font-family:"Amiri",serif;font-size:1.3em;color:var(--plum);line-height:2}
+.qopt{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.qopt.ok{border-color:#4a8f6a;background:#eaf6ef}.qopt.bad{border-color:#c0566b;background:#fbeaee}
+.qwhy{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f7eef3;font-size:.92em}
+.qbar{height:6px;border-radius:6px;background:var(--line);margin:8px 0 14px}.qbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--plum),var(--rose))}
+.pose{display:flex;justify-content:center;margin:2px 0 8px}.pose svg{width:116px;height:92px;stroke:var(--plum2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pose .gr{stroke:var(--line);stroke-width:2}
 </style></head><body>
 
 <!-- ================= START ================= -->
@@ -179,7 +184,7 @@ document.addEventListener('DOMContentLoaded',()=>{$('#abPlay').onclick=()=>{if(A
 let CM={};const cu=c=>'audio/'+(CM[c]||c)+'.mp3';
 let N={wudu:[],sahw:[],fmist:[],khq:[]},V=[];
 const today=()=>new Date().toLocaleDateString('en-CA');
-let D=null,SC={},MQ={};
+let Q=[],D=null,SC={},MQ={};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function stopA(){A.pause();A.onended=null;if(playing){playing.textContent='▶ استمع';playing=null}}
 const aud=(s,a)=>`https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
@@ -199,8 +204,23 @@ $('#hStart').onclick=()=>go('#/')
 window.addEventListener('hashchange',route);
 
 /* ---------- entry card ---------- */
+
+const POSE={
+ stand:'<circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-8 20M50 28l8 20"/>',
+ fold:'<circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-8 10 12-1M50 28l8 10-14-1"/>',
+ up:'<circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-12-8-2-10M50 28l12-8 2-10"/>',
+ ruku:'<circle cx="24" cy="44" r="7"/><path d="M31 46h31M62 46l-2 28M38 46l20 14"/>',
+ sujud:'<circle cx="24" cy="66" r="6"/><path d="M30 64l30-12M60 52l6 20h18M32 66l10 6"/>',
+ sit:'<circle cx="56" cy="16" r="7"/><path d="M56 24v34M56 58l-18 2M38 60l16 12h-22M56 32l-12 22"/>',
+ finger:'<circle cx="56" cy="16" r="7"/><path d="M56 24v34M56 58l-18 2M38 60l16 12h-22M56 32l-12 20 0-12"/>',
+ turn:'<circle cx="56" cy="16" r="7"/><path d="M56 24v34M56 58l-18 2M38 60l16 12h-22M56 32l-12 22M42 8l-8 4 8 4"/>',
+ qibla:'<rect x="34" y="22" width="32" height="30" rx="2"/><path d="M42 52v-12h8v12M34 30h32M50 62v10M44 68l6 6 6-6"/>'};
+const POSEMAP={qibla:'qibla',takbir:'up',istiftah:'fold',istiadha:'fold',ruku:'ruku',ruku_adhkar:'ruku',raf:'stand',sujud:'sujud',sujud_adhkar:'sujud',sujud_dhikr_4:'sujud',sujud_dhikr_5:'sujud',julus:'sit',sajda_thaniya:'sujud',takrar:'stand',tashahhud:'finger',shahadatayn:'finger',salat_nabi:'sit',hamid_majid:'sit',taawwudh:'sit',dua_before_salam:'sit',taslim:'turn'};
+function poseSvg(id){const p=POSE[POSEMAP[id]];return p?`<div class="pose"><svg viewBox="0 0 100 80" aria-hidden="true">${p}<path class="gr" d="M8 76h84"/></svg></div>`:''}
+
 function card(e,num){const c=document.createElement('div');c.className='card';
  let h=`<h2>${num?`<span class="num">${ar(num)}</span>`:''}${e.title}</h2>`;
+  h+=poseSvg(e.id);
  if(e.pos)h+=`<div class="pos">${e.pos}</div>`;
  h+=paras(e.meaning||'');
  if(e.dhikr)h+=`<div class="dk">${e.dhikr}</div>`;
@@ -225,11 +245,13 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
   wudu:'<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.500-6 5.500-10z"/><path d="M9.500 14.500a2.700 2.700 0 0 0 2.500 2.500"/></svg>',
   pray:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></svg>',
   sahw:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700"/><circle cx="12" cy="16.800" r=".9"/></svg>',
   videos:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>'};
  const secs=[
  ['١. الطهارة',[['before','قبل الوضوء','تهيئة القلب، وسر الطهارة'],['wudu','الوضوء خطوة بخطوة','بالصور والصوت، وتأشر «تمام» على كل خطوة']]],
  ['٢. الصلاة',[['pray','صلِّ معي','تصلي وأنا أقول لك ما يُقال وما يُفعل مع معناه'],['walk','رحلة الصلاة','معنى كل خطوة من الإقبال حتى التسليم'],['fatiha','الفاتحة في العمق','آية آية بمعانيها'],['adhkar','أذكار الصلاة ومعانيها','كل ذكر ودعاء ومعناه'],['salat','صلاتك الخمس والنوافل','تجليات كل صلاة، وقيام الليل والضحى'],['sahw','لو سهوت؟','خطوات سريعة لسجود السهو']]],
  ['٣. تنبيهات',[['mistakes','أخطاء شائعة','في الوضوء والصلاة، بالصواب ودليله']]],
+ ['٣ب. اختبر فهمك',[['quiz','اختبارات قصيرة','بعد كل باب: أسئلة بأجوبتها ومصادرها']]],
  ['٤. القرآن والتفسير',[['quran','القرآن كله مع التفسير','كل السور بتفسير السعدي المختصر']]],
  ['٥. حلقات للمشاهدة',[['videos','حلقات عن الصلاة','لعلماء موثوقين، بمشغّل يوتيوب الرسمي']]]];
  const kqi=N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
@@ -362,7 +384,7 @@ function vPray(){head('صلِّ معي','#home');show(1);const m=$('#m');m.inner
    else if(auto&&i<L.length-1){i++;render();playStep()}};nx()}
  function render(){const e=L[i];box.innerHTML='';const c=document.createElement('div');c.className='card big';
   const first=(e.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,3).join(' ');
-  c.innerHTML=`<div class="pos">الخطوة ${ar(i+1)} من ${ar(L.length)}</div><h2>${e.title}</h2>${e.dhikr?`<div class="dk">${e.dhikr}</div>`:''}${paras(first)}<details><summary style="color:var(--plum2);cursor:pointer">المعنى كاملًا</summary>${paras(e.meaning||'')}${e.hadith?`<div class="hd">${e.hadith}</div>`:''}</details><div class="src">المصدر: ${e.src||''}</div>`;
+  c.innerHTML=`<div class="pos">الخطوة ${ar(i+1)} من ${ar(L.length)}</div><h2>${e.title}</h2>${poseSvg(e.id)}${e.dhikr?`<div class="dk">${e.dhikr}</div>`:''}${paras(first)}<details><summary style="color:var(--plum2);cursor:pointer">المعنى كاملًا</summary>${paras(e.meaning||'')}${e.hadith?`<div class="hd">${e.hadith}</div>`:''}</details><div class="src">المصدر: ${e.src||''}</div>`;
   const pr=document.createElement('div');pr.className='prog';pr.style.marginTop='12px';pr.innerHTML=`<i style="width:${100*(i+1)/L.length}%"></i>`;c.appendChild(pr);
   const ct=document.createElement('div');ct.className='ctl';
   const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='ab'+(cls?' on':'');b.textContent=t;b.onclick=f;ct.appendChild(b);return b};
@@ -456,6 +478,26 @@ function vSources(){head('المصادر والشكر','#home');show(1);const m=
  <p style="font-size:.85em;color:var(--muted)">الأحاديث منسوبة إلى مصادرها كما وردت في الكتاب. إن وجدت ملاحظة على أي معنى فراسل الدعم الفني من صفحة البداية.</p></div>`);
  done(m,'#home')}
 
+
+function vQuiz(sec){head('اختبر فهمك','#home');show(1);const m=$('#m');m.innerHTML='';
+ if(!sec){m.insertAdjacentHTML('beforeend','<div class="intro">أسئلة قصيرة بعد كل باب، لكل سؤال جوابه ومصدره من كتبك. لا درجات تُحفظ، المقصود أن تثبت المعنى.</div>');
+  Q.forEach(q=>{const c=document.createElement('div');c.className='tile wide';c.style.marginBottom='10px';c.innerHTML=`<span><b>${q.title}</b><br><small>${ar(q.qs.length)} أسئلة</small></span>`;c.onclick=()=>go('#quiz/'+q.id);m.appendChild(c)});
+  done(m,'#home');return}
+ const S=Q.find(x=>x.id===sec);if(!S){go('#quiz');return}
+ let i=0,ok=0;
+ const draw=()=>{m.innerHTML='';
+  if(i>=S.qs.length){const c=document.createElement('div');c.className='card';c.innerHTML=`<h2>${S.title}</h2><p>أجبت صوابًا على ${ar(ok)} من ${ar(S.qs.length)}.</p><p>${ok===S.qs.length?'ما شاء الله، ثبّتك الله على الفهم والخشوع.':'راجع الباب مرة أخرى بهدوء، فالفهم يأتي بالتكرار.'}</p>`;m.appendChild(c);
+   const b=document.createElement('button');b.className='ab';b.textContent='أعد الاختبار';b.onclick=()=>{i=0;ok=0;draw()};m.appendChild(b);
+   const b2=document.createElement('button');b2.className='ab backhome';b2.textContent='كل الاختبارات';b2.onclick=()=>go('#quiz');m.appendChild(b2);return}
+  const q=S.qs[i];const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="qbar"><i style="width:${i/S.qs.length*100}%"></i></div><div class="pos">${S.title} · سؤال ${ar(i+1)} من ${ar(S.qs.length)}</div><h2>${q.q}</h2>`;
+  q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;
+   b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;if(k===q.a){ok++;b.classList.add('ok')}else{b.classList.add('bad');c.querySelectorAll('.qopt')[q.a].classList.add('ok')}
+    c.insertAdjacentHTML('beforeend',`<div class="qwhy">${q.why}<div class="src">${q.src}</div></div>`);
+    const n=document.createElement('button');n.className='ab';n.textContent=i+1<S.qs.length?'السؤال التالي':'النتيجة';n.onclick=()=>{i++;draw();scrollTo(0,0)};c.appendChild(n)};c.appendChild(b)});
+  m.appendChild(c)};
+ draw()}
+
 function done(m,back){const b=document.createElement('button');b.className='ab backhome';b.textContent='رجوع للرئيسية';b.onclick=()=>go(back);m.appendChild(b)}
 
 /* ---------- router ---------- */
@@ -465,7 +507,7 @@ function route(){stopA();hideBar();const h=location.hash;
  if(h==='#home')vHome();else if(h==='#walk')vWalk();else if(h==='#fatiha')vFatiha();
  else if(h==='#adhkar')vAdhkar();else if(h==='#salat')vSalat();else if(h==='#mistakes')vMistakes();
  else if(h==='#quran')vQuran();else if(h==='#before')vBefore();else if(h==='#wudu')vWudu();else if(h==='#pray')vPray();else if(h==='#sahw')vSahw();else if(h==='#videos')vVideos();else if(h==='#mujaz')vMujaz();
- else if(h==='#sources')vSources();else if(h.startsWith('#s/'))vSurah(h.slice(3));
+ else if(h==='#sources')vSources();else if(h==='#quiz')vQuiz();else if(h.startsWith('#quiz/'))vQuiz(h.slice(6));else if(h.startsWith('#s/'))vSurah(h.slice(3));
  else vHome()}
 
 /* ---------- start screen buttons ---------- */
@@ -485,6 +527,6 @@ $('#fPlus').onclick=()=>{if(S.font<23){S.font++;save();applyF()}};
 $('#fMinus').onclick=()=>{if(S.font>14){S.font--;save();applyF()}};
 applyF();
 
-fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_new.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{N=n}).catch(()=>{}).then(()=>fetch('d_videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{V=v}).catch(()=>{})).then(()=>fetch('n1map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{CM=j}).catch(()=>{})).then(()=>fetch('d_meta.json'))}).then(r=>r.json()).then(q=>{MQ=q;route()});
+fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_new.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{N=n}).catch(()=>{}).then(()=>fetch('d_quiz.json',{cache:'no-cache'}).then(r=>r.json()).then(q=>{Q=q}).catch(()=>{}).then(()=>fetch('d_videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{V=v}).catch(()=>{}))).then(()=>fetch('n1map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{CM=j}).catch(()=>{})).then(()=>fetch('d_meta.json'))}).then(r=>r.json()).then(q=>{MQ=q;route()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
