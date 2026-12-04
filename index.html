@@ -132,7 +132,7 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 let D=null,SC={},MQ={};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function stopA(){A.pause();A.onended=null;if(playing){playing.textContent='▶ استمع';playing=null}}
-const aud=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+const aud=(s,a)=>`https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 function playClip(btn,clip){if(playing===btn){stopA();return}
  stopA();A.src='audio/'+clip+'.mp3';A.onended=()=>{if(playing===btn){btn.textContent=btn._t;playing=null}};
  btn._t=btn.textContent;
@@ -219,7 +219,7 @@ function vAdhkar(){head('أذكار الصلاة ومعانيها','#home');show
  done(m,'#home')}
 
 function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
- m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بالرسم العثماني، ومع كل آية تفسيرها المختصر من «تيسير الكريم الرحمن» للشيخ عبد الرحمن السعدي، مع إمكانية الاستماع بصوت الشيخ مشاري العفاسي.</div>');
+ m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بالرسم العثماني، ومع كل آية تفسيرها المختصر من «تيسير الكريم الرحمن» للشيخ عبد الرحمن السعدي، مع إمكانية الاستماع بصوت الشيخ محمد صديق المنشاوي.</div>');
  const q=document.createElement('input');q.className='q';q.placeholder='ابحث عن سورة...';m.appendChild(q);
  const list=document.createElement('div');m.appendChild(list);
  const render=f=>{list.innerHTML='';MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
@@ -272,10 +272,10 @@ function vSources(){head('المصادر والشكر','#home');show(1);const m=
  m.insertAdjacentHTML('beforeend',`<div class="card"><h2>مصادر المحتوى</h2>
  <p><b>معاني الصلاة وأذكارها:</b> كتاب «أول مرة أصلي» للدكتور خالد أبوشادي، وهو تيسير لمعاني من روائع ابن القيم، باقتباسات قصيرة موثقة بأرقام صفحاتها وخلاصات أمينة.</p>
  <p><b>التزكية والخشوع في الوضوء والصلاة:</b> «مختصر منهاج القاصدين» للإمام ابن قدامة، تحقيق طارق بن عبد الواحد، دار الحجاز 1441هـ، بخلاصات أمينة موثقة بأرقام صفحاتها.</p>
- <p><b>الاستماع:</b> المعاني والأذكار بصوت علي عويس، وآيات القرآن بصوت الشيخ مشاري راشد العفاسي.</p>
+ <p><b>الاستماع:</b> المعاني والأذكار بصوت علي عويس، وآيات القرآن بصوت الشيخ محمد صديق المنشاوي.</p>
  <p><b>تفسير القرآن:</b> «تيسير الكريم الرحمن في تفسير كلام المنان» للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.</p>
  <p><b>نص القرآن:</b> بالرسم العثماني (مصدر مفتوح: api.alquran.cloud).</p>
- <p><b>التلاوة الصوتية:</b> الشيخ مشاري راشد العفاسي (everyayah.com).</p>
+ <p><b>التلاوة الصوتية:</b> الشيخ محمد صديق المنشاوي (everyayah.com).</p>
  <p style="font-size:.85em;color:var(--muted)">الأحاديث منسوبة إلى مصادرها كما وردت في الكتاب. إن وجدت ملاحظة على أي معنى فراسل الدعم الفني من صفحة البداية.</p></div>`);
  done(m,'#home')}
 
