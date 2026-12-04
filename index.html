@@ -266,6 +266,7 @@ function vQuran(){head('القرآن مع التفسير','#home');show(1);const
    e.onclick=()=>go('#s/'+s.n);list.appendChild(e)})};
  q.oninput=()=>render(q.value.trim());render('')}
 
+window.TX=null;fetch('tafix.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{window.TX=j}).catch(()=>{});window.TM=null;fetch('tafmap.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{window.TM=j}).catch(()=>{});
 function vSurah(n){n=+n;show(1);const m=$('#m');
  head('سورة '+MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,''),'#quran');
  if(SC[n])return drawSurah(n);
@@ -277,14 +278,16 @@ function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();
  d.ayahs.forEach(a=>{const c=document.createElement('div');c.className='card';
   let h=`<div class="ay">${a.q} <span style="color:var(--rose);font-size:.7em">﴿${ar(a.n)}﴾</span></div>`;
   h+=`<div class="row"><button class="ab" data-p>▶ استمع</button></div>`;
-  if(a.k!=null){const t=d.taf[String(a.k)];
+  if(a.k!=null){const t=(window.TX&&TX[n+'-'+a.k])||d.taf[String(a.k)];
    if(a.k!==a.n)h+=`<div class="note">تفسيرها مجمّع مع ما قبلها (من الآية ${ar(a.k)})</div>`;
+   if(window.TM&&TM[n+'-'+a.k])h+=`<div class="row"><button class="ab sm" data-tf>▶ استمع للتفسير</button></div>`;
    h+=`<div class="tf">${paras(t)}</div>`}
   else h+=`<div class="note">لا يوجد تفسير مستقل لهذه الآية في المصدر</div>`;
   h+='<div class="src">التفسير: تيسير الكريم الرحمن - الشيخ عبد الرحمن بن ناصر السعدي</div>';
   c.innerHTML=h;
   const b=c.querySelector('[data-p]');
   b.onclick=()=>{if(playing===b){stopA()}else playOne(aud(n,a.n),b)};
+  const tb=c.querySelector('[data-tf]');if(tb){tb._t=tb.textContent;tb.onclick=()=>playClip(tb,TM[n+'-'+a.k])}
   m.appendChild(c)});
  done(m,'#quran')}
 
