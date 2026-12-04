@@ -219,7 +219,7 @@ function vSurah(n){n=+n;show(1);const m=$('#m');
  if(SC[n])return drawSurah(n);
  m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">جاري التحميل...</div>';
  const ci=Math.floor((n-1)/10);
- fetch((ci==0?'1-':'')+'d_c'+String(ci).padStart(2,'0')+'.json').then(r=>r.json()).then(d=>{SC=d;drawSurah(n)}).catch(()=>{m.innerHTML='<div class="card" style="text-align:center">تعذر التحميل، تحقق من الاتصال ثم أعد المحاولة</div>'})}
+ fetch((ci==0?'52-':'')+'d_c'+String(ci).padStart(2,'0')+'.json').then(r=>r.json()).then(d=>{SC=d;drawSurah(n)}).catch(()=>{m.innerHTML='<div class="card" style="text-align:center">تعذر التحميل، تحقق من الاتصال ثم أعد المحاولة</div>'})}
 function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();
  if(d.basmala)m.insertAdjacentHTML('beforeend','<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>');
  d.ayahs.forEach(a=>{const c=document.createElement('div');c.className='card';
