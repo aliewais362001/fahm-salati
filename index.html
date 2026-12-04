@@ -345,6 +345,6 @@ $('#fPlus').onclick=()=>{if(S.font<23){S.font++;save();applyF()}};
 $('#fMinus').onclick=()=>{if(S.font>14){S.font--;save();applyF()}};
 applyF();
 
-fetch('d_steps.json').then(r=>r.json()).then(d=>{D=d;return fetch('d_meta.json')}).then(r=>r.json()).then(q=>{MQ=q;route()});
+fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_meta.json')}).then(r=>r.json()).then(q=>{MQ=q;route()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
