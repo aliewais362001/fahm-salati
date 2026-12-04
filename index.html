@@ -127,19 +127,30 @@ let S=JSON.parse(localStorage.getItem(LS)||'{}'); S.font=S.font||18; S.mj=S.mj||
 const save=()=>localStorage.setItem(LS,JSON.stringify(S));
 const $=q=>document.querySelector(q);
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const A=new Audio();let playing=null;
+const A=new Audio();A.preload='auto';let playing=null;
+function ms(t){if(!('mediaSession' in navigator))return;try{
+ navigator.mediaSession.metadata=new MediaMetadata({title:t||'فاهم صلاتي',artist:'فاهم صلاتي',album:'فاهم صلاتي',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+if('mediaSession' in navigator){const M=navigator.mediaSession;
+ const h=(a,f)=>{try{M.setActionHandler(a,f)}catch(e){}};
+ h('play',()=>A.play());h('pause',()=>A.pause());
+ h('stop',()=>{A.pause()});
+ h('seekbackward',()=>{A.currentTime=Math.max(0,A.currentTime-10)});
+ h('seekforward',()=>{A.currentTime=Math.min(A.duration||1e9,A.currentTime+10)});
+ A.addEventListener('play',()=>{M.playbackState='playing'});
+ A.addEventListener('pause',()=>{M.playbackState='paused'});
+ A.addEventListener('ended',()=>{M.playbackState='none'})}
 const today=()=>new Date().toLocaleDateString('en-CA');
 let D=null,SC={},MQ={};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function stopA(){A.pause();A.onended=null;if(playing){playing.textContent='▶ استمع';playing=null}}
 const aud=(s,a)=>`https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 function playClip(btn,clip){if(playing===btn){stopA();return}
- stopA();A.src='audio/'+clip+'.mp3';A.onended=()=>{if(playing===btn){btn.textContent=btn._t;playing=null}};
+ stopA();A.src='audio/'+clip+'.mp3';{const cd=btn.closest('.card,.intro');const hh=cd&&cd.querySelector('h2');ms(hh?hh.textContent.replace(/^[٠-٩0-9]+/,''):'فاهم صلاتي')}A.onended=()=>{if(playing===btn){btn.textContent=btn._t;playing=null}};
  btn._t=btn.textContent;
  A.play().then(()=>{btn.textContent='⏸ إيقاف';playing=btn}).catch(()=>{toast('الصوت يصل قريبًا بإذن الله');playing=null})}
 function clipBtn(e,key,label){if(!e[key])return '';
  return `<button class="ab sm" data-k="${key}">${label}</button>`}
-function playOne(url,btn,next){stopA();A.src=url;A.onended=()=>{if(btn){btn.textContent='▶ استمع';playing=null}if(next)next()};
+function playOne(url,btn,next){stopA();A.src=url;{const mm=url.match(/(\d{3})(\d{3})\.mp3$/);ms(mm?('سورة '+(MQ.find&&MQ.find(x=>x.n===+mm[1])||{name:''}).name.replace(/^سُورَةُ /,'')+' - آية '+(+mm[2])):'فاهم صلاتي')}A.onended=()=>{if(btn){btn.textContent='▶ استمع';playing=null}if(next)next()};
  A.play().then(()=>{if(btn){btn.textContent='⏸ إيقاف';playing=btn}}).catch(()=>toast('تعذر التشغيل، تحقق من الاتصال'))}
 function paras(t){return t.split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).map(x=>`<p>${x.replace(/\{([^}]*)\}/g,'<b>﴿$1﴾</b>')}</p>`).join('')}
 function go(h){location.hash=h}
@@ -216,7 +227,7 @@ function vFatiha(){head('الفاتحة في العمق','#home');show(1);const 
   let i=1;const nx=()=>{if(i>7)return;playOne(aud(1,i),null,()=>{i++;nx()});if(playing)playing=null;b.textContent='⏸ إيقاف';playing=b};
   stopA();A.onended=null;b.textContent='⏸ إيقاف';playing=b;i=1;
   const step=()=>{if(playing!==b)return;if(i>7){b.textContent='▶ استمع للفاتحة كاملة';playing=null;return}
-   A.src=aud(1,i);A.onended=()=>{i++;step()};A.play().catch(()=>{toast('تعذر التشغيل');playing=null;b.textContent='▶ استمع للفاتحة كاملة'})};
+   A.src=aud(1,i);ms('سورة الفاتحة - آية '+i);A.onended=()=>{i++;step()};A.play().catch(()=>{toast('تعذر التشغيل');playing=null;b.textContent='▶ استمع للفاتحة كاملة'})};
   step()};
  t.appendChild(b);m.appendChild(t);
  D.fatiha.forEach((e,i)=>m.appendChild(card(e,i+1)));
