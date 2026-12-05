@@ -214,7 +214,7 @@ let N={wudu:[],sahw:[],fmist:[],khq:[]},V=[];
 const today=()=>new Date().toLocaleDateString('en-CA');
 let P2=[],Q=[],D=null,SC={},MQ={};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
-function stopA(){A.pause();A.onended=null;if(playing){playing.textContent='▶ استمع';playing=null}}
+function stopA(){A.pause();A.onended=null;if(playing){playing.textContent=playing._lbl||'▶ استمع';playing=null}}
 const aud=(s,a)=>`https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 function playClip(btn,clip){if(playing===btn){stopA();return}
  stopA();A.src=cu(clip);{const cd=btn.closest('.card,.intro');const hh=cd&&cd.querySelector('h2');ms(hh?hh.textContent.replace(/^[٠-٩0-9]+/,''):'فاهم صلاتي')}A.onended=()=>{if(playing===btn){btn.textContent=btn._t;playing=null}};
@@ -447,7 +447,7 @@ function vWudu(){head('الوضوء خطوة بخطوة','#home');show(1);const 
   const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);
   const ok=document.createElement('button');ok.className='okb';ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';
   ok.onclick=()=>{S.wd[k][e.id]=!S.wd[k][e.id];ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';c.classList.toggle('ok',!!S.wd[k][e.id]);save();upd();
-   if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step')){nx.classList.add('open');nx.scrollIntoView({behavior:'smooth',block:'center'})}}};
+   if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step')){nx.classList.add('open');nx.scrollIntoView({behavior:'smooth',block:'start'})}}};
   bd.appendChild(lb);bd.appendChild(ok);m.appendChild(c)});
  upd();
  const nq=N.wudu.find(x=>x.id==='fw-11');
@@ -545,6 +545,16 @@ function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();const sname
     ptf.textContent='▶ تشغيل التفسير كاملًا';playing=null};
    step()};
   m.appendChild(ptf)}
+ {const sb=document.createElement('button');sb.className='ab sm';sb._lbl='▶ تفسير السورة بصوت الشيخ السبهان';sb.textContent=sb._lbl;sb.style.cssText='display:block;margin:-6px auto 6px';
+  const nt=document.createElement('div');nt.className='src';nt.style.cssText='text-align:center;margin:0 0 14px';nt.textContent='قراءة الشيخ عبد الرحمن السبهان لتفسير السعدي. المصدر: موقع islamhouse.com (مؤسسة تحبير). تُبَثّ مباشرة وتحتاج اتصالًا بالإنترنت.';
+  sb.onclick=()=>{if(playing===sb){stopA();return}
+   if(!navigator.onLine){toast('هذه القراءة تحتاج اتصالًا بالإنترنت');return}
+   stopA();playing=sb;sb.textContent='⏸ إيقاف';A.src='https://d1.islamhouse.com/data/ar/ih_sounds/chain/Tafceer_Saadi_Al-Ahmad/ar_'+String(n).padStart(3,'0')+'_Tafceer_Saadi_Al-Ahmad.mp3';ms('تفسير سورة '+sname2+' - الشيخ السبهان');
+   A.onended=()=>{if(playing===sb)stopA()};A.play().catch(()=>{toast('تعذر التشغيل، تحقق من الاتصال');if(playing===sb)stopA()})};
+  m.appendChild(sb);m.appendChild(nt)}
+ if(!document.getElementById('rpcss')){const st=document.createElement('style');st.id='rpcss';st.textContent='.card{scroll-margin-top:62px}.card.rp{outline:3px solid var(--rose);outline-offset:-3px;position:relative}.card.rp::before{content:"🔖 آخر موضع";position:absolute;top:-11px;right:14px;background:var(--rose);color:#fff;font-size:.75em;padding:1px 10px;border-radius:999px}';document.head.appendChild(st)}
+ const cards={};const mark=an=>{S.rp=S.rp||{};if(S.rp[n]===an)return;S.rp[n]=an;save();Object.keys(cards).forEach(k=>cards[k].classList.toggle('rp',+k===an))};
+ if(S.rp&&S.rp[n]>1&&d.ayahs.some(x=>x.n===S.rp[n])){const rb=document.createElement('button');rb.className='ab sm';rb.style.cssText='display:block;margin:0 auto 14px';rb.textContent='🔖 متابعة من آخر موضع: الآية '+ar(S.rp[n]);rb.onclick=()=>{const c2=cards[S.rp[n]];if(c2)c2.scrollIntoView({behavior:'smooth',block:'center'})};m.appendChild(rb)}
  d.ayahs.forEach(a=>{const c=document.createElement('div');c.className='card';
   let h=`<div class="ay">${a.q} <span style="color:var(--rose);font-size:.7em">﴿${ar(a.n)}﴾</span></div>`;
   h+=`<div class="row"><button class="ab" data-p>▶ استمع</button> <button class="ab sm" data-sh>↗ مشاركة</button></div>`;
@@ -556,11 +566,13 @@ function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();const sname
   h+='<div class="src">التفسير: تيسير الكريم الرحمن - الشيخ عبد الرحمن بن ناصر السعدي</div>';
   c.innerHTML=h;
   const b=c.querySelector('[data-p]');
-  b.onclick=()=>{if(playing===b){stopA()}else playOne(aud(n,a.n),b)};
-  const tb=c.querySelector('[data-tf]');if(tb){tb._t=tb.textContent;tb.onclick=()=>playClip(tb,TM[n+'-'+a.k])}
+  b.onclick=()=>{mark(a.n);if(playing===b){stopA()}else playOne(aud(n,a.n),b)};
+  const tb=c.querySelector('[data-tf]');if(tb){tb._t=tb.textContent;tb.onclick=()=>{mark(a.n);playClip(tb,TM[n+'-'+a.k])}}
   c.querySelector('[data-sh]').onclick=()=>{const txt=a.q+' ﴿'+ar(a.n)+'﴾ - سورة '+sname2+' | فاهم صلاتي: '+location.origin+location.pathname+'#s/'+n;
    if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('تم نسخ الآية للمشاركة')}};
-  m.appendChild(c)});
+  cards[a.n]=c;m.appendChild(c)});
+ if(S.rp&&cards[S.rp[n]])cards[S.rp[n]].classList.add('rp');
+ if(window._rpL)window.removeEventListener('scroll',window._rpL);let rt=null;window._rpL=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!document.body.contains(m)||location.hash!=='#s/'+n)return;let ck=0;for(const k of Object.keys(cards)){const r=cards[k].getBoundingClientRect();if(r.top<=140)ck=+k;else break}if(ck>1)mark(ck)},1500)};window.addEventListener('scroll',window._rpL,{passive:true});
  done(m,'#quran')}
 
 function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m');m.innerHTML='';
@@ -627,7 +639,11 @@ function done(m,back){const b=document.createElement('button');b.className='ab b
 
 
 /* ---------- prayer times (computed on device, no network) ---------- */
-const PT_CITIES=[['الرياض',24.7136,46.6753,'Asia/Riyadh','uq'],['مكة المكرمة',21.3891,39.8579,'Asia/Riyadh','uq'],['المدينة المنورة',24.4672,39.6111,'Asia/Riyadh','uq'],['جدة',21.5433,39.1728,'Asia/Riyadh','uq'],['القاهرة',30.0444,31.2357,'Africa/Cairo','eg'],['الإسكندرية',31.2001,29.9187,'Africa/Cairo','eg']];
+const PT_CITIES=[['الرياض',24.7136,46.6753,'Asia/Riyadh','uq'],['بريدة',26.326,43.975,'Asia/Riyadh','uq'],['مكة المكرمة',21.3891,39.8579,'Asia/Riyadh','uq'],['المدينة المنورة',24.4672,39.6111,'Asia/Riyadh','uq'],['جدة',21.5433,39.1728,'Asia/Riyadh','uq'],['الطائف',21.2703,40.4158,'Asia/Riyadh','uq'],['الدمام',26.4207,50.0888,'Asia/Riyadh','uq'],['تبوك',28.3835,36.5662,'Asia/Riyadh','uq'],['أبها',18.2164,42.5053,'Asia/Riyadh','uq'],['حائل',27.5114,41.7208,'Asia/Riyadh','uq'],['القاهرة',30.0444,31.2357,'Africa/Cairo','eg'],['الإسكندرية',31.2001,29.9187,'Africa/Cairo','eg']];
+function ptNear(la,ln){let b=null,bd=1e9;PT_CITIES.forEach(c=>{const dx=(c[1]-la)*111,dy=(c[2]-ln)*111*Math.cos(la*Math.PI/180),d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;b=c}});return bd<=40?b[0]:null}
+function ptMethod(la,ln){if(la>=16&&la<=32.5&&ln>=34.5&&ln<=56)return 'uq';if(la>=22&&la<=31.7&&ln>=24.5&&ln<=36.9)return 'eg';return 'mwl'}
+function ptAuto(draw){const P=S.pt;if(P.manual||!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,ln=p.coords.longitude,o=P.geo;P.geo=[la,ln];if(!P.mm)P.m=ptMethod(la,ln);save();if(!o||Math.abs(o[0]-la)>0.05||Math.abs(o[1]-ln)>0.05||!P.seen){P.seen=1;save();draw()}},()=>{if(!P.geo)toast('لم نتمكن من تحديد موقعك، اختر مدينتك من القائمة')},{timeout:10000,maximumAge:600000,enableHighAccuracy:false})}
 const PT_M={uq:{n:'أمّ القرى',f:18.5,i:'90'},eg:{n:'الهيئة المصرية العامة للمساحة',f:19.5,i:17.5},mwl:{n:'رابطة العالم الإسلامي',f:18,i:17}};
 const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI,fx=(x,a)=>{x=x-a*Math.floor(x/a);return x};
 function tzOff(tz,date){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(date);const g={};f.forEach(p=>g[p.type]=+p.value);return (Date.UTC(g.year,g.month-1,g.day,g.hour,g.minute,g.second)-Math.floor(date.getTime()/1000)*1000)/36e5}
@@ -650,7 +666,7 @@ function vTimes(){head('مواقيت الصلاة','#home');show(1);const m=$('#
  m.insertAdjacentHTML('beforeend','<div class="intro">أَوْقَاتُ الصَّلَوَاتِ الْخَمْسِ لِيَوْمِكَ، تُحْسَبُ عَلَى جِهَازِكَ بِلَا إِنْتَرْنِت. هِيَ حِسَابٌ فَلَكِيٌّ تَقْرِيبِيٌّ، فَإِذَا اخْتَلَفَتْ عَنْ تَقْوِيمِ مَسْجِدِكَ فَالْعَمَلُ عَلَى تَقْوِيمِ بَلَدِكَ.</div>');
  m.insertAdjacentHTML('beforeend',artSvg('times')+photoTag('fajr'));const c=document.createElement('div');c.className='card';m.appendChild(c);
  const draw=()=>{const now=new Date();let lat,lng,tz,name;
-  if(S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone;name='موقعي الحالي'}
+  if(S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone;name=ptNear(lat,lng)||'موقعي الحالي'}
   else{const C=PT_CITIES[S.pt.c]||PT_CITIES[0];name=C[0];lat=C[1];lng=C[2];tz=C[3]}
   const T=ptCalc(now,lat,lng,tz,S.pt.m);
   const rows=[['الفجر','fajr'],['الشروق','sunrise'],['الظهر','dhuhr'],['العصر','asr'],['المغرب','maghrib'],['العشاء','isha']];
@@ -661,12 +677,12 @@ function vTimes(){head('مواقيت الصلاة','#home');show(1);const m=$('#
   h+=`<div class="src">طريقة الحساب: ${PT_M[S.pt.m].n}. العصر بمذهب الجمهور (ظل المثل). المصدر: حساب فلكي على الجهاز، وليس من الكتب.</div>`;
   c.innerHTML=h;
   const opt=document.createElement('div');opt.style.marginTop='10px';
-  const sel=document.createElement('select');sel.className='q';sel.style.cssText='display:block;width:100%;padding:8px;margin-top:6px';sel.innerHTML=PT_CITIES.map((x,i)=>`<option value="${i}" ${(!S.pt.geo&&S.pt.c===i)?'selected':''}>${x[0]}</option>`).join('')+'<option value="g" '+(S.pt.geo?'selected':'')+'>موقعي الحالي</option>';
-  sel.onchange=()=>{if(sel.value==='g'){if(!navigator.geolocation){toast('الموقع غير متاح على جهازك');draw();return}navigator.geolocation.getCurrentPosition(p=>{S.pt.geo=[p.coords.latitude,p.coords.longitude];save();draw()},()=>{toast('لم يُسمح بالموقع');delete S.pt.geo;draw()})}else{delete S.pt.geo;S.pt.c=+sel.value;S.pt.m=PT_CITIES[S.pt.c][4];save();draw()}};
+  const sel=document.createElement('select');sel.className='q';sel.style.cssText='display:block;width:100%;padding:8px;margin-top:6px';sel.innerHTML=PT_CITIES.map((x,i)=>`<option value="${i}" ${(!S.pt.geo&&S.pt.c===i)?'selected':''}>${x[0]}</option>`).join('')+'<option value="g" '+(S.pt.geo?'selected':'')+'>موقعي الحالي (تلقائي)</option>';
+  sel.onchange=()=>{if(sel.value==='g'){if(!navigator.geolocation){toast('الموقع غير متاح على جهازك');draw();return}navigator.geolocation.getCurrentPosition(p=>{S.pt.geo=[p.coords.latitude,p.coords.longitude];delete S.pt.manual;if(!S.pt.mm)S.pt.m=ptMethod(p.coords.latitude,p.coords.longitude);save();draw()},()=>{toast('لم يُسمح بالموقع، اخترنا لك مدينة');delete S.pt.geo;S.pt.manual=1;draw()})}else{delete S.pt.geo;S.pt.manual=1;S.pt.c=+sel.value;if(!S.pt.mm)S.pt.m=PT_CITIES[S.pt.c][4];save();draw()}};
   const ms2=document.createElement('select');ms2.className='q';ms2.style.cssText='display:block;width:100%;padding:8px;margin-top:8px';ms2.innerHTML=Object.keys(PT_M).map(k=>`<option value="${k}" ${S.pt.m===k?'selected':''}>${PT_M[k].n}</option>`).join('');
-  ms2.onchange=()=>{S.pt.m=ms2.value;save();draw()};
+  ms2.onchange=()=>{S.pt.m=ms2.value;S.pt.mm=1;save();draw()};
   opt.appendChild(sel);opt.appendChild(ms2);c.appendChild(opt)};
- draw();done(m,'#home')}
+ draw();ptAuto(draw);done(m,'#home')}
 
 /* ---------- review wird ---------- */
 function vReview(){head('وِرْدُ الْمُرَاجَعَةِ','#home');show(1);const m=$('#m');m.innerHTML='';
