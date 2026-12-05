@@ -800,14 +800,18 @@ const ICN={
   videos:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>'};
 const HUBS={
  wudu:['الوضوء',[['before','قبل الوضوء'],['wudu','الوضوء خطوة بخطوة']]],
- salat:['الصلاة',[['pray','صلِّ معي'],['walk','رحلة الصلاة'],['fatiha','الفاتحة في العمق'],['salat','صلاتك الخمس والنوافل'],['sahw','لو سهوت؟'],['mistakes','أخطاء شائعة'],['times','مواقيت الصلاة'],['videos','حلقات عن الصلاة']]],
+ salat:['الصلاة',[['pray','صلِّ معي'],['walk','رحلة الصلاة'],['fatiha','الفاتحة في العمق'],['adhkar','أذكار الصلاة ومعانيها'],['salat','صلاتك الخمس والنوافل'],['sahw','لو سهوت؟'],['times','مواقيت الصلاة'],['mistakes','أخطاء شائعة']]],
  adhkar:['الأذكار',[['adhkar','أذكار الصلاة ومعانيها']]],
- more:['المزيد',[['p2','مسائل من الفقه الميسر'],['quiz','اختبر فهمك'],['review','ورد المراجعة'],['mujaz','موجز الأسرار'],['sources','المصادر والشكر']]]};
-const TABOF={before:'wudu',wudu:'wudu',pray:'salat',walk:'salat',fatiha:'salat',salat:'salat',sahw:'salat',mistakes:'salat',times:'salat',videos:'salat',quran:'quran',adhkar:'adhkar',p2:'more',quiz:'more',review:'more',mujaz:'more',sources:'more'};
+ more:['المزيد',[['videos','حلقات عن الصلاة'],['p2','مسائل من الفقه الميسر'],['quiz','اختبر فهمك'],['review','ورد المراجعة'],['mujaz','موجز الأسرار'],['sources','المصادر والشكر']]]};
+const TABOF={before:'wudu',wudu:'wudu',pray:'salat',walk:'salat',fatiha:'salat',salat:'salat',sahw:'salat',mistakes:'salat',times:'salat',videos:'more',quran:'quran',adhkar:'adhkar',p2:'more',quiz:'more',review:'more',mujaz:'more',sources:'more'};
 function tabOf(h){if(h.startsWith('#t/'))return h.slice(3);if(h.startsWith('#s/'))return 'quran';if(h.startsWith('#p2/'))return 'more';if(h.startsWith('#quiz/'))return 'more';return TABOF[h.slice(1)]||''}
 function setTab(h){document.querySelectorAll('.tbi').forEach(b=>b.classList.toggle('on',b.dataset.t===tabOf(h)))}
 document.querySelectorAll('.tbi').forEach(b=>b.onclick=()=>go(b.dataset.h));
 function vTab(k){const H=HUBS[k];if(!H){vHome();return}head(H[0],'#home');show(1);const m=$('#m');m.innerHTML='';
+ if(k==='salat'){const doy0=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const kqi=N&&N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
+  if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const kc=document.createElement('div');kc.className='card kq elderhide fold';
+   kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">خشوع اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
+   m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip)}}
  const g=document.createElement('div');g.className='grid';
  H[1].forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';e.innerHTML='<span class="c">'+(ICN[id]||ICN[{mujaz:'mj',sources:'p2'}[id]])+'</span><b>'+t+'</b>';e.onclick=()=>go('#'+id);g.appendChild(e)});
  m.appendChild(g);
