@@ -447,7 +447,7 @@ function vWudu(){head('الوضوء خطوة بخطوة','#home');show(1);const 
   const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);
   const ok=document.createElement('button');ok.className='okb';ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';
   ok.onclick=()=>{S.wd[k][e.id]=!S.wd[k][e.id];ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';c.classList.toggle('ok',!!S.wd[k][e.id]);save();upd();
-   if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step')){nx.classList.add('open');nx.scrollIntoView({behavior:'smooth',block:'center'})}}};
+   if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step')){nx.classList.add('open');nx.scrollIntoView({behavior:'smooth',block:'start'})}}};
   bd.appendChild(lb);bd.appendChild(ok);m.appendChild(c)});
  upd();
  const nq=N.wudu.find(x=>x.id==='fw-11');
@@ -552,7 +552,7 @@ function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();const sname
    stopA();playing=sb;sb.textContent='⏸ إيقاف';A.src='https://d1.islamhouse.com/data/ar/ih_sounds/chain/Tafceer_Saadi_Al-Ahmad/ar_'+String(n).padStart(3,'0')+'_Tafceer_Saadi_Al-Ahmad.mp3';ms('تفسير سورة '+sname2+' - الشيخ السبهان');
    A.onended=()=>{if(playing===sb)stopA()};A.play().catch(()=>{toast('تعذر التشغيل، تحقق من الاتصال');if(playing===sb)stopA()})};
   m.appendChild(sb);m.appendChild(nt)}
- if(!document.getElementById('rpcss')){const st=document.createElement('style');st.id='rpcss';st.textContent='.card.rp{outline:3px solid var(--rose);outline-offset:-3px;position:relative}.card.rp::before{content:"🔖 آخر موضع";position:absolute;top:-11px;right:14px;background:var(--rose);color:#fff;font-size:.75em;padding:1px 10px;border-radius:999px}';document.head.appendChild(st)}
+ if(!document.getElementById('rpcss')){const st=document.createElement('style');st.id='rpcss';st.textContent='.card{scroll-margin-top:62px}.card.rp{outline:3px solid var(--rose);outline-offset:-3px;position:relative}.card.rp::before{content:"🔖 آخر موضع";position:absolute;top:-11px;right:14px;background:var(--rose);color:#fff;font-size:.75em;padding:1px 10px;border-radius:999px}';document.head.appendChild(st)}
  const cards={};const mark=an=>{S.rp=S.rp||{};if(S.rp[n]===an)return;S.rp[n]=an;save();Object.keys(cards).forEach(k=>cards[k].classList.toggle('rp',+k===an))};
  if(S.rp&&S.rp[n]>1&&d.ayahs.some(x=>x.n===S.rp[n])){const rb=document.createElement('button');rb.className='ab sm';rb.style.cssText='display:block;margin:0 auto 14px';rb.textContent='🔖 متابعة من آخر موضع: الآية '+ar(S.rp[n]);rb.onclick=()=>{const c2=cards[S.rp[n]];if(c2)c2.scrollIntoView({behavior:'smooth',block:'center'})};m.appendChild(rb)}
  d.ayahs.forEach(a=>{const c=document.createElement('div');c.className='card';
@@ -572,7 +572,7 @@ function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();const sname
    if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('تم نسخ الآية للمشاركة')}};
   cards[a.n]=c;m.appendChild(c)});
  if(S.rp&&cards[S.rp[n]])cards[S.rp[n]].classList.add('rp');
- if(window._rpL)window.removeEventListener('scroll',window._rpL);let rt=null;window._rpL=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!document.body.contains(m)||location.hash!=='#s/'+n)return;for(const k of Object.keys(cards)){const r=cards[k].getBoundingClientRect();if(r.bottom>120){if(+k>1)mark(+k);break}}},1500)};window.addEventListener('scroll',window._rpL,{passive:true});
+ if(window._rpL)window.removeEventListener('scroll',window._rpL);let rt=null;window._rpL=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!document.body.contains(m)||location.hash!=='#s/'+n)return;let ck=0;for(const k of Object.keys(cards)){const r=cards[k].getBoundingClientRect();if(r.top<=140)ck=+k;else break}if(ck>1)mark(ck)},1500)};window.addEventListener('scroll',window._rpL,{passive:true});
  done(m,'#quran')}
 
 function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m');m.innerHTML='';
