@@ -755,7 +755,7 @@ function vSearch(q){head('بحث: '+q,'#home');show(1);const m=$('#m');m.innerHT
  if(!n)m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">لا نتائج عن «'+q+'» - جرّب كلمة أخرى</div>';
  done(m,'#home')}
 
-function openDrawer(){const d=$('#dBody');d.innerHTML='';
+function moreChips(d){
  try{const now=new Date();let lat,lng,tz;
   if(S.pt&&S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone}
   else{const C=PT_CITIES[(S.pt&&S.pt.c)||0]||PT_CITIES[0];lat=C[1];lng=C[2];tz=C[3]}
@@ -768,11 +768,12 @@ function openDrawer(){const d=$('#dBody');d.innerHTML='';
    d.querySelector('#npChip').onclick=()=>{closeDrawer();go('#times')}}}catch(e){}
  d.insertAdjacentHTML('beforeend','<div class="chip elderhide" style="padding:4px"><input id="sIn" class="q" style="width:100%;border:0;background:transparent;text-align:center" placeholder="ابحث عن سورة أو موضوع"></div>');
  const sIn=d.querySelector('#sIn');sIn.onkeydown=e=>{if(e.key==='Enter'&&sIn.value.trim()){closeDrawer();vSearch(sIn.value.trim())}};
+ d.insertAdjacentHTML('beforeend','<div class="chip elderhide" id="quizChip">مراجعة الأسبوع: اختبر فهمك</div>');
+ d.querySelector('#quizChip').onclick=()=>{closeDrawer();go('#quiz')}}
+function openDrawer(){const d=$('#dBody');d.innerHTML='';
  if(S.lastS&&MQ.find&&MQ.find(x=>x.n===S.lastS)){const nm=MQ.find(x=>x.n===S.lastS).name;
   d.insertAdjacentHTML('beforeend','<div class="chip" id="contChip">كمّل من حيث وقفت: '+nm+'</div>');
   d.querySelector('#contChip').onclick=()=>{closeDrawer();go('#s/'+S.lastS)}}
- d.insertAdjacentHTML('beforeend','<div class="chip elderhide" id="quizChip">مراجعة الأسبوع: اختبر فهمك</div>');
- d.querySelector('#quizChip').onclick=()=>{closeDrawer();go('#quiz')};
  d.insertAdjacentHTML('beforeend','<div class="chip" id="eldChip">'+(S.elder?'✓ الوضع المبسّط مفعّل - اضغط للإيقاف':'الوضع المبسّط: أزرار كبيرة وشاشة أوضح')+'</div>');
  d.querySelector('#eldChip').onclick=()=>{S.elder=!S.elder;save();applyElder();openDrawer()};
  $('#drawer').classList.add('open');$('#dback').classList.add('open')}
@@ -808,6 +809,7 @@ function tabOf(h){if(h.startsWith('#t/'))return h.slice(3);if(h.startsWith('#s/'
 function setTab(h){document.querySelectorAll('.tbi').forEach(b=>b.classList.toggle('on',b.dataset.t===tabOf(h)))}
 document.querySelectorAll('.tbi').forEach(b=>b.onclick=()=>go(b.dataset.h));
 function vTab(k){const H=HUBS[k];if(!H){vHome();return}head(H[0],'#home');show(1);const m=$('#m');m.innerHTML='';
+ if(k==='more')moreChips(m);
  if(k==='salat'){const doy0=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const kqi=N&&N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
   if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const kc=document.createElement('div');kc.className='card kq elderhide fold';
    kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">خشوع اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
