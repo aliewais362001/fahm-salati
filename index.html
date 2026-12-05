@@ -815,6 +815,16 @@ function vTab(k){const H=HUBS[k];if(!H){vHome();return}head(H[0],'#home');show(1
  const g=document.createElement('div');g.className='grid';
  H[1].forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';e.innerHTML='<span class="c">'+(ICN[id]||ICN[{mujaz:'mj',sources:'p2'}[id]])+'</span><b>'+t+'</b>';e.onclick=()=>go('#'+id);g.appendChild(e)});
  m.appendChild(g);
+ if(k==='adhkar'){const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+  const pool=D.walk.concat(D.fatiha).concat(D.salat);const md=pool[doy%pool.length];
+  const mc=document.createElement('div');mc.className='card fold elderhide mnc';mc.style.marginTop='16px';
+  mc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">▾</span></h2><div class="bd"><div class="pos">${md.title}</div>${paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '))}</div>`;
+  m.appendChild(mc);mc.querySelector('h2').onclick=()=>mc.classList.toggle('open');
+  const dk0=D.adhkar[doy%D.adhkar.length],dkk='dk|'+today();
+  const dc=document.createElement('div');dc.className='card fold elderhide dkc';
+  dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">▾</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
+  m.appendChild(dc);dc.querySelector('h2').onclick=()=>dc.classList.toggle('open');
+  dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()}}
  if(k==='adhkar')m.insertAdjacentHTML('beforeend','<div class="intro" style="margin-top:16px">المزيد من الأذكار (الصباح والمساء والنوم وغيرها) قادم بإذن الله.</div>');
  if(k==='more'){const c=document.createElement('div');c.className='chip';c.style.marginTop='16px';c.textContent=S.elder?'\u2713 الوضع المبسّط مفعّل - اضغط للإيقاف':'الوضع المبسّط: أزرار كبيرة وشاشة أوضح';c.onclick=()=>{S.elder=!S.elder;save();applyElder();vTab('more')};m.appendChild(c);
   const c2=document.createElement('div');c2.className='chip';c2.textContent='الصفحة الرئيسية الكاملة';c2.onclick=()=>go('#home');m.appendChild(c2);
