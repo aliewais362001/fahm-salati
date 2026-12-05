@@ -227,6 +227,8 @@ const ART={
  janaza:'<path d="M14 54h72v8H14z"/><path d="M20 54c0-14 12-18 30-18s30 4 30 18"/><path d="M34 54V40M50 54V36M66 54V40"/><path d="M26 70v4M74 70v4"/>',
  kafan:'<path d="M12 40h76"/><path d="M14 46h72v8H14zM18 36h64v8H18z"/><path d="M22 28h56v8H22z"/><path d="M30 60h40"/>',
  takbir4:'<g transform="translate(-8 0) scale(.62)"><circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-10 14M50 28l10 14"/></g><g transform="translate(40 0) scale(.62)"><circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-10 14M50 28l10 14"/></g><path d="M20 62h44M20 66h44" /><path d="M66 24l8-8M66 34h12M66 44l8 8"/>',
+ salat:'<path d="M24 12h52v56H24z"/><path d="M32 20h36M32 62h36"/><path d="M50 24c-8 6-12 12-12 20h24c0-8-4-14-12-20z"/><path d="M42 44v10h16V44"/>',
+ salat2:'<path d="M24 14h52v52H24z"/><path d="M32 22h36M32 58h36"/><path d="M50 30a13 13 0 1 1-9.2 22.2"/><path d="M34 45l6.8 7 4-9"/>',
  lahd:'<path d="M12 22h76v50H12z"/><path d="M12 46h40q14 0 14 12v14M52 46q-14 0-14 12v14"/><path d="M60 52h22M76 46l6 6-6 6"/><path d="M18 30h20M18 36h14"/>',
  times:'<path d="M12 64h76"/><path d="M18 64a32 32 0 0 1 64 0"/><circle cx="50" cy="34" r="6"/><path d="M50 22v-6M32 30l-4-4M68 30l4-4M24 46h-6M76 46h6"/>',
  review:'<path d="M26 26a26 26 0 0 1 46-4l4 4"/><path d="M76 14v14H62"/><path d="M74 54a26 26 0 0 1-46 4l-4-4"/><path d="M24 66V52h14"/><path d="M42 38h16v20H42z"/><path d="M46 44h8M46 50h8"/>',
@@ -507,9 +509,11 @@ function vQuiz(sec){head('اختبر فهمك','#home');show(1);const m=$('#m');
    const b2=document.createElement('button');b2.className='ab backhome';b2.textContent='كل الاختبارات';b2.onclick=()=>go('#quiz');m.appendChild(b2);return}
   const q=S.qs[i];const c=document.createElement('div');c.className='card';
   c.innerHTML=`<div class="qbar"><i style="width:${i/S.qs.length*100}%"></i></div><div class="pos">${S.title} · سؤال ${ar(i+1)} من ${ar(S.qs.length)}</div><h2>${q.q}</h2>`;
+  if(q.clip){const qb=document.createElement('button');qb.className='ab sm';qb.textContent='▶ استمع للسؤال';qb.onclick=()=>playClip(qb,q.clip);c.appendChild(qb)}
   q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;
    b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;if(k===q.a){ok++;b.classList.add('ok')}else{b.classList.add('bad');c.querySelectorAll('.qopt')[q.a].classList.add('ok')}
     c.insertAdjacentHTML('beforeend',`<div class="qwhy">${q.why}<div class="src">${q.src}</div></div>`);
+    const qw=c.querySelector('.qwhy');if(q.wclip&&qw){const wb=document.createElement('button');wb.className='ab sm';wb.textContent='▶ استمع للتعليل';wb.onclick=()=>playClip(wb,q.wclip);qw.appendChild(wb)}
     const n=document.createElement('button');n.className='ab';n.textContent=i+1<S.qs.length?'السؤال التالي':'النتيجة';n.onclick=()=>{i++;draw();scrollTo(0,0)};c.appendChild(n)};c.appendChild(b)});
   m.appendChild(c)};
  draw()}
