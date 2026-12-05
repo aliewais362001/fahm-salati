@@ -108,6 +108,7 @@ body.hasbar main{padding-bottom:90px}
 .qwhy{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f7eef3;font-size:.92em}
 .qbar{height:6px;border-radius:6px;background:var(--line);margin:8px 0 14px}.qbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--plum),var(--rose))}
 .pose{display:flex;justify-content:center;margin:2px 0 8px}.pose svg{width:116px;height:92px;stroke:var(--plum2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pose .gr{stroke:var(--line);stroke-width:2}
+.ph{margin:4px 0 12px}.ph img{width:100%;border-radius:14px;display:block}.pc{font-size:.68em;color:#8a7386;margin-top:4px;line-height:1.6}.pc a{color:inherit}
 </style></head><body>
 
 <!-- ================= START ================= -->
@@ -235,6 +236,16 @@ const ART={
  quiz:'<circle cx="50" cy="40" r="26"/><path d="M41 32a9 9 0 1 1 13 8c-3 2-4 4-4 8"/><circle cx="50" cy="58" r="1.6"/>'
 };
 const artSvg=k=>ART[k]?`<div class="pose"><svg viewBox="0 0 100 80" aria-hidden="true">${ART[k]}</svg></div>`:'';
+const PHOTOS={
+ rug:{src:'photos/1-rug.jpg',cap:'سجادة صلاة إيرانية (القرن ١٦) - متحف الميتروبوليتان للفنون، ملك عام CC0',url:'https://commons.wikimedia.org/wiki/File:Prayer_Rug_-_Iran_-_16th_century_-_MET_-_Inventory_number_17.120.124.jpg'},
+ mihrab:{src:'photos/2-mihrab.jpg',cap:'محراب الجامع الأموي بدمشق - تصوير Dosseman، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Damascus_Umayyad_Mosque_interior_mihrab_area_1490.jpg'},
+ quran:{src:'photos/3-quran.jpg',cap:'مصحف على كرسي - تصوير سيد شهاب الدين وجدي، رخصة CC BY 4.0',url:'https://commons.wikimedia.org/wiki/File:Qur%27an_and_Rehal.jpg'},
+ tasbih:{src:'photos/4-tasbih.jpg',cap:'مسبحة - تصوير Frank C. Müller، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Tespih_(fcm).jpg'},
+ wudu:{src:'photos/5-wudu.jpg',cap:'ميضأة الجامع الكبير في كوزان بتركيا - تصوير Zeynel Cebeci، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Ablution_fountain_of_B%C3%BCy%C3%BCk_Cami,_Kozan_01.JPG'},
+ fajr:{src:'photos/6-fajr.jpg',cap:'شروق الشمس من جامع وزير خان بلاهور - تصوير Ehtasham Khan، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Lahore_sunrise_seen_from_Wazir_Khan_Mosque.jpg'},
+ masjid:{src:'photos/7-masjid.jpg',cap:'داخلية جامع هدافنديجار ببورصة - تصوير Dosseman، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:H%C3%BCdavendigar_Mosque_Interior_6050.jpg'}};
+const photoTag=k=>PHOTOS[k]?`<div class="ph"><img loading="lazy" src="${PHOTOS[k].src}" alt="${PHOTOS[k].cap}"><div class="pc">${PHOTOS[k].cap} · <a href="${PHOTOS[k].url}" target="_blank" rel="noopener">المصدر والرخصة</a></div></div>`:'';
+const SECPHOTO={salat:'rug',salat2:'mihrab'};
 const ARTCARD={'jz-04':'kafan','jz-06':'takbir4','jz-07':'takbir4','jz-10':'lahd'};
 
 function poseSvg(id){const p=POSE[POSEMAP[id]];return p?`<div class="pose"><svg viewBox="0 0 100 80" aria-hidden="true">${p}<path class="gr" d="M8 76h84"/></svg></div>`:''}
@@ -369,7 +380,7 @@ const WI={ 'fw-01':'<path d="M12 20s-7-4.300-7-9.500A4 4 0 0 1 12 8a4 4 0 0 1 7 
  'fw-10':'<path d="M12 3l2.200 5 5.300.5-4 3.600 1.200 5.300L12 14.500 7.300 17.400 8.500 12 4.500 8.500 9.800 8z"/>',
  'fw-11':'<circle cx="12" cy="12" r="8"/><path d="M8 8l8 8M16 8l-8 8"/>'};
 function vWudu(){head('الوضوء خطوة بخطوة','#home');show(1);const m=$('#m');m.innerHTML='';
- m.insertAdjacentHTML('beforeend','<div class="intro">الوضوء مفتاح الصلاة. اتبع الخطوات واحدة واحدة، واضغط «تمام» بعد كل خطوة. الخطوات من كتاب «الفقه الميسر»، وتذكّر أن تتوضأ بقلب حاضر.</div>');
+ m.insertAdjacentHTML('beforeend','<div class="intro">الوضوء مفتاح الصلاة. اتبع الخطوات واحدة واحدة، واضغط «تمام» بعد كل خطوة. الخطوات من كتاب «الفقه الميسر»، وتذكّر أن تتوضأ بقلب حاضر.</div>'+photoTag('wudu'));
  const ay=document.createElement('div');ay.className='card';
  ay.innerHTML='<h2>آية الوضوء</h2><div class="ay">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾</div><div class="src">المائدة: ٦ (بصوت الشيخ المنشاوي)</div><button class="ab sm" id="ayb">▶ استمع للآية</button>';
  m.appendChild(ay);ay.querySelector('#ayb').onclick=e=>{const b=e.target;if(playing===b){stopA();return}playOne(aud(5,6),b);b.textContent='⏸ إيقاف';playing=b;b._t='▶ استمع للآية'};
@@ -433,7 +444,7 @@ function vVideos(){head('حلقات عن الصلاة','#home');show(1);const m=
  done(m,'#home')}
 
 function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
- m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بالرسم العثماني، ومع كل آية تفسيرها المختصر من «تيسير الكريم الرحمن» للشيخ عبد الرحمن السعدي، مع إمكانية الاستماع بصوت الشيخ محمد صديق المنشاوي.</div>');
+ m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بالرسم العثماني، ومع كل آية تفسيرها المختصر من «تيسير الكريم الرحمن» للشيخ عبد الرحمن السعدي، مع إمكانية الاستماع بصوت الشيخ محمد صديق المنشاوي.</div>'+photoTag('quran'));
  const q=document.createElement('input');q.className='q';q.placeholder='ابحث عن سورة...';m.appendChild(q);
  const list=document.createElement('div');m.appendChild(list);
  const render=f=>{list.innerHTML='';MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
@@ -524,7 +535,7 @@ function vP2(sec){head('مسائل من الفقه الميسر','#home');show(1
   const g0=document.createElement('div');g0.className='grid';m.appendChild(g0);P2.forEach(q=>{const c=document.createElement('div');c.className='tile';c.innerHTML=`<span class="c"><svg viewBox="0 0 100 80" style="width:46px;height:38px;stroke-width:3.4">${ART[q.id]||''}</svg></span><b>${q.title}</b><small>${ar(q.items.length)} بطاقات</small>`;c.onclick=()=>go('#p2/'+q.id);g0.appendChild(c)});
   done(m,'#home');return}
  const S=P2.find(x=>x.id===sec);if(!S){go('#p2');return}
- m.insertAdjacentHTML('beforeend',artSvg(S.id)+`<div class="intro">${S.intro}</div>`);
+ m.insertAdjacentHTML('beforeend',artSvg(S.id)+`<div class="intro">${S.intro}</div>`+photoTag(SECPHOTO[S.id]||''));
  S.items.forEach((e,i)=>m.appendChild(card({id:e.id,title:e.title,meaning:e.text,src:e.src,clip:e.clip},i+1)));
  done(m,'#p2')}
 
@@ -553,7 +564,7 @@ const hm=h=>{h=Math.floor(h*60+0.5)/60*1;let m=Math.round(h*60);const H=Math.flo
 function vTimes(){head('مواقيت الصلاة','#home');show(1);const m=$('#m');m.innerHTML='';
  S.pt=S.pt||{c:0,m:'uq'};
  m.insertAdjacentHTML('beforeend','<div class="intro">أَوْقَاتُ الصَّلَوَاتِ الْخَمْسِ لِيَوْمِكَ، تُحْسَبُ عَلَى جِهَازِكَ بِلَا إِنْتَرْنِت. هِيَ حِسَابٌ فَلَكِيٌّ تَقْرِيبِيٌّ، فَإِذَا اخْتَلَفَتْ عَنْ تَقْوِيمِ مَسْجِدِكَ فَالْعَمَلُ عَلَى تَقْوِيمِ بَلَدِكَ.</div>');
- m.insertAdjacentHTML('beforeend',artSvg('times'));const c=document.createElement('div');c.className='card';m.appendChild(c);
+ m.insertAdjacentHTML('beforeend',artSvg('times')+photoTag('fajr'));const c=document.createElement('div');c.className='card';m.appendChild(c);
  const draw=()=>{const now=new Date();let lat,lng,tz,name;
   if(S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone;name='موقعي الحالي'}
   else{const C=PT_CITIES[S.pt.c]||PT_CITIES[0];name=C[0];lat=C[1];lng=C[2];tz=C[3]}
@@ -580,7 +591,7 @@ function vReview(){head('وِرْدُ الْمُرَاجَعَةِ','#home');sho
  const pool=D.walk.filter(x=>x.meaning&&x.id!=='ruku'||x.id==='ruku').filter(x=>x.meaning);
  const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
  const pick=[0,1,2].map(i=>pool[(doy*3+i)%pool.length]);
- m.insertAdjacentHTML('beforeend','<div class="intro">ثَلَاثُ خُطُوَاتٍ مِنْ صَلَاتِكَ تُرَاجِعُ مَعْنَاهَا كُلَّ يَوْمٍ، حَتَّى يَثْبُتَ الْفَهْمُ. اقْرَأْ، ثُمَّ اضْغَطْ «رَاجَعْتُهَا». لَا تُرْسَلُ بَيَانَاتُكَ لِأَحَدٍ، وَتُحْفَظُ عَلَى جِهَازِكَ فَقَطْ.</div>');
+ m.insertAdjacentHTML('beforeend','<div class="intro">ثَلَاثُ خُطُوَاتٍ مِنْ صَلَاتِكَ تُرَاجِعُ مَعْنَاهَا كُلَّ يَوْمٍ، حَتَّى يَثْبُتَ الْفَهْمُ. اقْرَأْ، ثُمَّ اضْغَطْ «رَاجَعْتُهَا». لَا تُرْسَلُ بَيَانَاتُكَ لِأَحَدٍ، وَتُحْفَظُ عَلَى جِهَازِكَ فَقَطْ.</div>'+photoTag('tasbih'));
  m.insertAdjacentHTML('beforeend',artSvg('review'));const st=document.createElement('div');st.className='pos';st.style.margin='6px 4px';m.appendChild(st);
  const upd=()=>{st.textContent='أَيَّامٌ مُتَتَالِيَةٌ: '+ar(S.rv.streak||0)+' · رَاجَعْتَ الْيَوْمَ: '+ar(S.rv.done.length)+' مِنْ ٣'};
  pick.forEach(e=>{const c=document.createElement('div');c.className='card';
