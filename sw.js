@@ -1,5 +1,5 @@
-const C='fahm-salati-v22';
-const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','d_steps.json','d_meta.json','d_new.json','d_quiz.json','d_p2.json'];
+const C='fahm-salati-v23';
+const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','d_steps.json','d_meta.json','d_new.json','d_quiz.json','d_p2.json','photos/1-rug.jpg','photos/2-mihrab.jpg','photos/3-quran.jpg','photos/4-tasbih.jpg','photos/5-wudu.jpg','photos/6-fajr.jpg','photos/7-masjid.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
