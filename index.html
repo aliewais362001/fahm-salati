@@ -819,6 +819,25 @@ function vTab(k){const H=HUBS[k];if(!H){vTab('salat');return}head(H[0],'#/');sho
    m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip);
    const stR=()=>{let el=m.querySelector('#streakChip');if(!el){el=document.createElement('div');el.id='streakChip';el.className='chip';el.style.cursor='default';m.insertBefore(el,kc.nextSibling)}const n2=(S.st&&S.st.n)||0;el.textContent=n2>0?('أيام متتالية: '+ar(n2)+' 🔥'):'ابدأ أول يوم في سلسلتك'};
    kc.querySelector('#wrdChk').onchange=e=>{S.mj[wkey]=e.target.checked;const t=today();S.st=S.st||{n:0,last:''};if(e.target.checked){if(S.st.last!==t){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.st.n=(S.st.last===y)?S.st.n+1:1;S.st.last=t}}else{S.st={n:0,last:''}}save();stR()};stR()}}
+ if(k==='salat'&&Q&&Q.length){const dqq=[];Q.forEach(s2=>s2.qs.forEach(q2=>dqq.push({t:s2.title,q:q2})));
+  const doy1=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const dqp=[];for(let x=0;x<3;x++)dqp.push(dqq[(doy1*3+x)%dqq.length]);
+  const qc=document.createElement('div');qc.className='card fold elderhide';qc.style.marginTop='10px';
+  const dDone=(S.dq&&S.dq.d===today())?S.dq.ok:null;
+  qc.innerHTML=`<h2>اختبار اليوم${dDone!==null?` <span class="pos" style="display:inline">${ar(dDone)} من ٣ ✓</span>`:''}<span class="car">▾</span></h2><div class="bd"></div>`;
+  m.appendChild(qc);const qh=qc.querySelector('h2');qh.onclick=()=>qc.classList.toggle('open');
+  const bd=qc.querySelector('.bd');
+  if(dDone!==null){bd.innerHTML=`<p>أجبت صوابًا على ${ar(dDone)} من ٣ اليوم.</p>`;const b=document.createElement('button');b.className='ab sm';b.textContent='كل الاختبارات';b.onclick=()=>go('#quiz');bd.appendChild(b)}
+  else{let qi=0,qok=0;
+   const qdraw=()=>{bd.innerHTML='';
+    if(qi>=3){S.dq={d:today(),ok:qok};save();bd.innerHTML=`<p>نتيجتك: ${ar(qok)} من ${ar(3)}.</p><p>${qok===3?'ما شاء الله، أصبت كل الأسئلة.':'راجع الباب مرة أخرى بهدوء.'}</p>`;qh.innerHTML=`اختبار اليوم <span class="pos" style="display:inline">${ar(qok)} من ٣ ✓</span><span class="car">▾</span>`;const b=document.createElement('button');b.className='ab sm';b.textContent='كل الاختبارات';b.onclick=()=>go('#quiz');bd.appendChild(b);return}
+    const it=dqp[qi];const c=document.createElement('div');c.className='card';c.style.boxShadow='none';
+    c.innerHTML=`<div class="pos">${it.t} · سؤال ${ar(qi+1)} من ٣</div><div class="q">${it.q.q}</div>`;
+    it.q.o.forEach((t,k2)=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;
+     b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;if(k2===it.q.a){qok++;b.classList.add('ok')}else{b.classList.add('bad');c.querySelectorAll('.qopt')[it.q.a].classList.add('ok')}
+      c.insertAdjacentHTML('beforeend',`<div class="qwhy">${it.q.why}<div class="src">${it.q.src}</div></div>`);
+      const n=document.createElement('button');n.className='ab sm';n.textContent=qi+1<3?'السؤال التالي':'النتيجة';n.onclick=()=>{qi++;qdraw()};c.appendChild(n)};c.appendChild(b)});
+    bd.appendChild(c)};
+   qdraw()}}
  const g=document.createElement('div');g.className='grid';
  H[1].forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';e.innerHTML='<span class="c">'+(ICN[id]||ICN[{mujaz:'mj',sources:'p2'}[id]])+'</span><b>'+t+'</b>';e.onclick=()=>go('#'+id);g.appendChild(e)});
  m.appendChild(g);
