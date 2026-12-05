@@ -16,6 +16,11 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:18px;line-height:1.9}
 #m,#start{font-size:var(--fs)}
+#dback{position:fixed;inset:0;background:#3a2b3f55;z-index:19;display:none}
+#dback.open{display:block}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:82%;max-width:330px;background:var(--bg);z-index:20;transform:translateX(105%);transition:transform .22s ease;box-shadow:-4px 0 20px #5e356622;padding:18px 16px;overflow:auto}
+#drawer.open{transform:none}
+#drawer h3{margin:0 0 14px;color:var(--plum)}
 .amiri{font-family:"Amiri",serif}
 /* ===== start screen ===== */
 #start{min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 22px;background:linear-gradient(180deg,#f6e4d9 0%,#f9ece0 30%,var(--bg) 75%)}
@@ -150,6 +155,7 @@ body.hasbar main{padding-bottom:90px}
 <!-- ================= APP ================= -->
 <div id="app">
 <header>
+  <button class="hbtn" id="hMenu" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="hbtn" id="hBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <h1 id="hTitle">فاهم صلاتي</h1>
   <button class="hbtn" id="hStart" aria-label="صفحة البداية" title="صفحة البداية"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></svg></button>
@@ -158,6 +164,8 @@ body.hasbar main{padding-bottom:90px}
 </header>
 <main id="m"></main>
 </div>
+<div id="dback"></div>
+<div id="drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">القائمة</h3><button class="hbtn" id="dClose" style="color:var(--plum);background:#f6ecf1">✕</button></div><div id="dBody"></div></div>
 <div id="abar"><button id="abPlay" aria-label="تشغيل/إيقاف">⏸</button><span class="t" id="abT"></span><button id="abSpd" aria-label="السرعة">1×</button></div>
 <div id="toast"></div>
 
@@ -289,23 +297,6 @@ function card(e,num){const c=document.createElement('div');c.className='card fol
 
 /* ---------- views ---------- */
 function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.innerHTML='';
- try{const now=new Date();let lat,lng,tz;
-  if(S.pt&&S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone}
-  else{const C=PT_CITIES[(S.pt&&S.pt.c)||0]||PT_CITIES[0];lat=C[1];lng=C[2];tz=C[3]}
-  const T=ptCalc(now,lat,lng,tz,(S.pt&&S.pt.m)||'uq');
-  const rows=[['الفجر','fajr'],['الظهر','dhuhr'],['العصر','asr'],['المغرب','maghrib'],['العشاء','isha']];
-  const nowH=(now.getUTCHours()+now.getUTCMinutes()/60+tzOff(tz,now)+24)%24;
-  let nx=null;for(const r of rows){if(T[r[1]]>nowH){nx=r;break}}
-  if(nx){const hh=Math.floor(T[nx[1]]),mm=Math.round((T[nx[1]]-hh)*60);
-   m.insertAdjacentHTML('beforeend','<div class="chip" id="npChip">الصلاة القادمة: '+nx[0]+' '+ar(hh)+':'+ar(String(mm).padStart(2,'0'))+' - كل المواقيت</div>');
-   m.querySelector('#npChip').onclick=()=>go('#times')}}catch(e){}
- m.insertAdjacentHTML('beforeend','<div class="chip" style="padding:4px"><input id="sIn" class="q" style="width:100%;border:0;background:transparent;text-align:center" placeholder="ابحث عن سورة أو موضوع"></div>');
- const sIn=m.querySelector('#sIn');sIn.onkeydown=e=>{if(e.key==='Enter'&&sIn.value.trim())vSearch(sIn.value.trim())};
- if(S.lastS&&MQ.find&&MQ.find(x=>x.n===S.lastS)){const nm=MQ.find(x=>x.n===S.lastS).name;
-  m.insertAdjacentHTML('beforeend','<div class="chip" id="contChip">كمّل من حيث وقفت: '+nm+'</div>');
-  m.querySelector('#contChip').onclick=()=>go('#s/'+S.lastS)}
- m.insertAdjacentHTML('beforeend','<div class="chip" id="quizChip">مراجعة الأسبوع: اختبر فهمك</div>');
- m.querySelector('#quizChip').onclick=()=>go('#quiz');
  const ic={
   walk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.5c-2.6 0-3.8 1.2-4.1 3.4l-.7 6.6c0 1 .6 1.5 1.4 1.5h6.8c.8 0 1.4-.5 1.4-1.5l-.7-6.6c-.3-2.2-1.5-3.4-4.1-3.4z"/><path d="M8.6 13.5q3.4 1.6 6.8 0"/></svg>',
   fatiha:'<svg viewBox="0 0 24 24"><path d="M12 5c-2-1.4-4.5-1.8-8-1.8v14c3.5 0 6 .4 8 1.8 2-1.4 4.5-1.8 8-1.8v-14c-3.5 0-6 .4-8 1.8z"/><path d="M12 5v14"/></svg>',
@@ -705,6 +696,28 @@ function vSearch(q){head('بحث: '+q,'#home');show(1);const m=$('#m');m.innerHT
  P2.forEach(e=>{if(nq(e.title+(e.meaning||'')).includes(q2))add(e.title,()=>go('#p2'))});
  if(!n)m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">لا نتائج عن «'+q+'» - جرّب كلمة أخرى</div>';
  done(m,'#home')}
+
+function openDrawer(){const d=$('#dBody');d.innerHTML='';
+ try{const now=new Date();let lat,lng,tz;
+  if(S.pt&&S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone}
+  else{const C=PT_CITIES[(S.pt&&S.pt.c)||0]||PT_CITIES[0];lat=C[1];lng=C[2];tz=C[3]}
+  const T=ptCalc(now,lat,lng,tz,(S.pt&&S.pt.m)||'uq');
+  const rows=[['الفجر','fajr'],['الظهر','dhuhr'],['العصر','asr'],['المغرب','maghrib'],['العشاء','isha']];
+  const nowH=(now.getUTCHours()+now.getUTCMinutes()/60+tzOff(tz,now)+24)%24;
+  let nx=null;for(const r of rows){if(T[r[1]]>nowH){nx=r;break}}
+  if(nx){const hh=Math.floor(T[nx[1]]),mm=Math.round((T[nx[1]]-hh)*60);
+   d.insertAdjacentHTML('beforeend','<div class="chip" id="npChip">الصلاة القادمة: '+nx[0]+' '+ar(hh)+':'+ar(String(mm).padStart(2,'0'))+' - كل المواقيت</div>');
+   d.querySelector('#npChip').onclick=()=>{closeDrawer();go('#times')}}}catch(e){}
+ d.insertAdjacentHTML('beforeend','<div class="chip" style="padding:4px"><input id="sIn" class="q" style="width:100%;border:0;background:transparent;text-align:center" placeholder="ابحث عن سورة أو موضوع"></div>');
+ const sIn=d.querySelector('#sIn');sIn.onkeydown=e=>{if(e.key==='Enter'&&sIn.value.trim()){closeDrawer();vSearch(sIn.value.trim())}};
+ if(S.lastS&&MQ.find&&MQ.find(x=>x.n===S.lastS)){const nm=MQ.find(x=>x.n===S.lastS).name;
+  d.insertAdjacentHTML('beforeend','<div class="chip" id="contChip">كمّل من حيث وقفت: '+nm+'</div>');
+  d.querySelector('#contChip').onclick=()=>{closeDrawer();go('#s/'+S.lastS)}}
+ d.insertAdjacentHTML('beforeend','<div class="chip" id="quizChip">مراجعة الأسبوع: اختبر فهمك</div>');
+ d.querySelector('#quizChip').onclick=()=>{closeDrawer();go('#quiz')};
+ $('#drawer').classList.add('open');$('#dback').classList.add('open')}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#dback').classList.remove('open')}
+document.addEventListener('DOMContentLoaded',()=>{$('#hMenu').onclick=openDrawer;$('#dClose').onclick=closeDrawer;$('#dback').onclick=closeDrawer});
 
 /* ---------- router ---------- */
 function route(){stopA();hideBar();const h=location.hash;
