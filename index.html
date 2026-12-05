@@ -315,7 +315,7 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
   kc.innerHTML=`<h2>خشوع اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
   kc.classList.add('fold');
   m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip)}
- secs.forEach(([st,ts],si)=>{const hd=document.createElement('div');hd.className='card fold'+(si===0?' open':'');
+ secs.forEach(([st,ts],si)=>{const hd=document.createElement('div');hd.className='card fold';
   hd.innerHTML=`<h2>${st}<span class="car">▾</span></h2><div class="bd"></div>`;
   hd.querySelector('h2').onclick=()=>hd.classList.toggle('open');
   const g=document.createElement('div');g.className='grid';hd.querySelector('.bd').appendChild(g);
@@ -325,7 +325,7 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
  const pool=D.walk.concat(D.fatiha).concat(D.salat);
  const md=pool[doy%pool.length];
- const mc=document.createElement('div');mc.className='card fold open';
+ const mc=document.createElement('div');mc.className='card fold';
  let mh=`<h2>معنى اليوم<span class="car">▾</span></h2><div class="bd"><div class="pos">${md.title}</div>`;
  mh+=paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '));
  mh+='</div>';
