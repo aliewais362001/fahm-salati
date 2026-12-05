@@ -534,8 +534,8 @@ function vQuran(){head('القرآن مع التفسير','#home');show(1);const
  m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بالرسم العثماني، ومع كل آية تفسيرها المختصر من «تيسير الكريم الرحمن» للشيخ عبد الرحمن السعدي. اسمع الآيات بصوت الشيخ محمد صديق المنشاوي، واسمع التفسير بصوت الشيخ عبد الرحمن السبهان.</div>'+photoTag('quran'));
  const q=document.createElement('input');q.className='q';q.placeholder='ابحث عن سورة...';m.appendChild(q);
  const list=document.createElement('div');m.appendChild(list);
- const render=f=>{list.innerHTML='';MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
-   if(f&&!nm.includes(f)&&!s.name.includes(f))return;
+ const render=f=>{list.innerHTML='';const N=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');const fn=N(f);MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
+   if(fn&&!N(nm).includes(fn)&&!N(s.name).includes(fn))return;
    const e=document.createElement('div');e.className='srow2';
    e.innerHTML=`<span class="sn">${ar(s.n)}</span><b>${nm}</b><small>${ar(s.count)} آية</small>`;
    e.onclick=()=>go('#s/'+s.n);list.appendChild(e)})};
