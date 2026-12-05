@@ -701,10 +701,12 @@ function vReview(){head('وِرْدُ الْمُرَاجَعَةِ','#home');sho
 function vSearch(q){head('بحث: '+q,'#home');show(1);const m=$('#m');m.innerHTML='';
  let n=0;
  const add=(t,fn)=>{n++;const c=document.createElement('div');c.className='chip';c.textContent=t;c.onclick=fn;m.appendChild(c)};
- MQ.forEach(x=>{if(x.name.replace(/[ًٌٍَُِّْـ]/g,'').includes(q)||x.name.includes(q))add(x.name,()=>go('#s/'+x.n))});
- if(D){D.walk.forEach(e=>{if((e.title+e.meaning).includes(q))add('من رحلة الصلاة: '+e.title,()=>go('#walk'))});
-  D.mistakes.forEach(e=>{if((e.title+e.meaning).includes(q))add('من أخطاء شائعة: '+e.title,()=>go('#mistakes'))})}
- P2.forEach(e=>{if((e.title+(e.meaning||'')).includes(q))add(e.title,()=>go('#p2'))});
+ const nq=t=>t.replace(/[ً-ٰٟـٖ-ۭ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+ const q2=nq(q);
+ MQ.forEach(x=>{if(nq(x.name).includes(q2))add(x.name,()=>go('#s/'+x.n))});
+ if(D){D.walk.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من رحلة الصلاة: '+e.title,()=>go('#walk'))});
+  D.mistakes.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من أخطاء شائعة: '+e.title,()=>go('#mistakes'))})}
+ P2.forEach(e=>{if(nq(e.title+(e.meaning||'')).includes(q2))add(e.title,()=>go('#p2'))});
  if(!n)m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">لا نتائج عن «'+q+'» - جرّب كلمة أخرى</div>';
  done(m,'#home')}
 
