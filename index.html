@@ -51,6 +51,12 @@ main{max-width:680px;margin:0 auto;padding:14px 14px 60px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px #5e35660d}
 .card h2{font-size:1.15em;margin:0 0 4px;color:var(--plum);display:flex;align-items:center;gap:10px}
 .num{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--peach));color:var(--plum);display:inline-flex;align-items:center;justify-content:center;font-size:.85em;font-weight:800}
+.card.fold{padding:0;overflow:hidden;margin-bottom:10px}
+.card.fold>h2{margin:0;padding:13px 16px;cursor:pointer;user-select:none;font-size:1.05em}
+.card.fold>h2 .car{margin-inline-start:auto;font-size:.85em;color:var(--plum2);transition:transform .18s;flex:none}
+.card.fold.open>h2 .car{transform:rotate(180deg)}
+.card.fold>.bd{display:none;padding:2px 16px 14px}
+.card.fold.open>.bd{display:block}
 .pos{font-size:.78em;color:var(--muted);font-weight:500}
 .card p{margin:.4em 0}
 .dk{background:#fdf3ee;border:1px solid #f3d9c9;border-radius:14px;padding:12px 14px;margin:10px 0;font-family:"Amiri",serif;font-size:1.18em;line-height:2.1;color:#6b3a2a}
@@ -243,23 +249,33 @@ const PHOTOS={
  tasbih:{src:'photos/4-tasbih.jpg',cap:'مسبحة - تصوير Frank C. Müller، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Tespih_(fcm).jpg'},
  wudu:{src:'photos/5-wudu.jpg',cap:'ميضأة الجامع الكبير في كوزان بتركيا - تصوير Zeynel Cebeci، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Ablution_fountain_of_B%C3%BCy%C3%BCk_Cami,_Kozan_01.JPG'},
  fajr:{src:'photos/6-fajr.jpg',cap:'شروق الشمس من جامع وزير خان بلاهور - تصوير Ehtasham Khan، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Lahore_sunrise_seen_from_Wazir_Khan_Mosque.jpg'},
- masjid:{src:'photos/7-masjid.jpg',cap:'داخلية جامع هدافنديجار ببورصة - تصوير Dosseman، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:H%C3%BCdavendigar_Mosque_Interior_6050.jpg'}};
+ masjid:{src:'photos/7-masjid.jpg',cap:'داخلية جامع هدافنديجار ببورصة - تصوير Dosseman، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:H%C3%BCdavendigar_Mosque_Interior_6050.jpg'},
+ ruku:{src:'photos/8-ruku.jpg',cap:'رجل يركع في الصلاة (من الخلف) - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Muslim_Performing_Ruk%C5%AB%CA%BF_in_Prayer_During_Ramadan.jpg'},
+ tash:{src:'photos/9-tash.jpg',cap:'الجلوس للتشهد (من الخلف) - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Final_Sitting_(Tashahhud)_in_Prayer_with_Finger_Raised.jpg'},
+ wudu1:{src:'photos/10-wudu1.jpg',cap:'المضمضة في الوضوء - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:A_Muslim_man_performs_ablution_(wudu)_during_the_holy_month_of_Ramadan.jpg'},
+ wudu2:{src:'photos/11-wudu2.jpg',cap:'غسل اليدين في الوضوء - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Performing_Ablution_(Wudu)_During_Ramadan.jpg'},
+ jamaa:{src:'photos/12-jamaa.jpg',cap:'صفوف المصلين ركوعًا في المسجد - تصوير Ehsanul Siddiq Aranya، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Moments_of_Devotion,_Muslims_in_Ruku_during_Namaz.jpg'}};
 const photoTag=k=>PHOTOS[k]?`<div class="ph"><img loading="lazy" src="${PHOTOS[k].src}" alt="${PHOTOS[k].cap}"><div class="pc">${PHOTOS[k].cap} · <a href="${PHOTOS[k].url}" target="_blank" rel="noopener">المصدر والرخصة</a></div></div>`:'';
 const SECPHOTO={salat:'rug',salat2:'mihrab'};
+const STEPPHOTO={ruku:'ruku',tashahhud:'tash'};
+const WSTEPPHOTO={'fw-03':'wudu2','fw-04':'wudu1'};
 const ARTCARD={'jz-04':'kafan','jz-06':'takbir4','jz-07':'takbir4','jz-10':'lahd'};
 
 function poseSvg(id){const p=POSE[POSEMAP[id]];return p?`<div class="pose"><svg viewBox="0 0 100 80" aria-hidden="true">${p}<path class="gr" d="M8 76h84"/></svg></div>`:''}
 
-function card(e,num){const c=document.createElement('div');c.className='card';
- let h=`<h2>${num?`<span class="num">${ar(num)}</span>`:''}${e.title}</h2>`;
+function card(e,num){const c=document.createElement('div');c.className='card fold'+(num===1?' open':'');
+ let h=`<h2>${num?`<span class="num">${ar(num)}</span>`:''}${e.title}<span class="car">▾</span></h2><div class="bd">`;
   h+=ARTCARD[e.id]?artSvg(ARTCARD[e.id]):poseSvg(e.id);
+  h+=STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):'';
  if(e.pos)h+=`<div class="pos">${e.pos}</div>`;
  h+=paras(e.meaning||'');
  if(e.dhikr)h+=`<div class="dk">${e.dhikr}</div>`;
  if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
  if(e.src)h+=`<div class="src">المصدر: ${e.src}</div>`;
  h+=clipBtn(e,'clip','▶ استمع للمعنى');h+=clipBtn(e,'dclip','▶ استمع للذكر');
+ h+='</div>';
  c.innerHTML=h;
+ c.querySelector('h2').onclick=()=>c.classList.toggle('open');
  c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playClip(b,e[b.dataset.k]));
  return c}
 
@@ -291,24 +307,30 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  const sp=document.createElement('button');sp.className='ab';sp.style.cssText='display:block;width:100%;margin:2px 0 12px;padding:14px;font-size:1.05em;background:linear-gradient(135deg,#6d3a6f,#c0577f);color:#fff;border:0';sp.textContent='ابدأ الصلاة';sp.onclick=()=>go('#pray');m.appendChild(sp);
  const kqi=N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
  if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const kc=document.createElement('div');kc.className='card kq';
-  kc.innerHTML=`<h2>خشوع اليوم</h2><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div>`;
-  m.appendChild(kc);kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip)}
- secs.forEach(([st,ts])=>{const hd=document.createElement('div');hd.className='sec';hd.textContent=st;m.appendChild(hd);
-  const g=document.createElement('div');g.className='grid';
+  kc.innerHTML=`<h2>خشوع اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
+  kc.classList.add('fold');
+  m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip)}
+ secs.forEach(([st,ts],si)=>{const hd=document.createElement('div');hd.className='card fold'+(si===0?' open':'');
+  hd.innerHTML=`<h2>${st}<span class="car">▾</span></h2><div class="bd"></div>`;
+  hd.querySelector('h2').onclick=()=>hd.classList.toggle('open');
+  const g=document.createElement('div');g.className='grid';hd.querySelector('.bd').appendChild(g);
   ts.forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';
    e.innerHTML=`<span class="c">${ic[id]}</span><b>${t}</b>`;e.onclick=()=>go('#'+id);g.appendChild(e)});
-  m.appendChild(g)});
+  m.appendChild(hd)});
  const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
  const pool=D.walk.concat(D.fatiha).concat(D.salat);
  const md=pool[doy%pool.length];
- const mc=document.createElement('div');mc.className='card';
- let mh=`<h2>معنى اليوم</h2><div class="pos">${md.title}</div>`;
+ const mc=document.createElement('div');mc.className='card fold open';
+ let mh=`<h2>معنى اليوم<span class="car">▾</span></h2><div class="bd"><div class="pos">${md.title}</div>`;
  mh+=paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '));
+ mh+='</div>';
  mc.innerHTML=mh;m.appendChild(mc);
+ mc.querySelector('h2').onclick=()=>mc.classList.toggle('open');
  const dk0=D.adhkar[doy%D.adhkar.length],td0=today(),dkk='dk|'+td0;
- const dc=document.createElement('div');dc.className='card';
- dc.innerHTML=`<h2>ذكر اليوم</h2><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div>`;
+ const dc=document.createElement('div');dc.className='card fold';
+ dc.innerHTML=`<h2>ذكر اليوم<span class="car">▾</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
  m.appendChild(dc);
+ dc.querySelector('h2').onclick=()=>dc.classList.toggle('open');
  dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()};
  const f=document.createElement('div');f.style.cssText='text-align:center;margin-top:26px;font-size:.82em';
  f.innerHTML='<a href="#sources" style="color:var(--plum2)">المصادر والشكر</a><div style="color:var(--muted);margin-top:8px">الأذكار والأحاديث والآيات والعناوين مشكولة. تشكيل الشروح قيد المراجعة اللغوية.</div>';m.appendChild(f)}
@@ -338,18 +360,20 @@ function vFatiha(){head('الفاتحة في العمق','#home');show(1);const 
 
 function vAdhkar(){head('أذكار الصلاة ومعانيها','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">كل ذكر ودعاء تقوله في صلاتك مرتب بترتيب الصلاة، مع معناه ومصدره، لتقوله وأنت فاهم.</div>');
- D.adhkar.forEach(e=>{const c=document.createElement('div');c.className='card';
-  let h=`<h2>${e.title}</h2><div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
+ D.adhkar.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold'+(i===0?' open':'');
+  let h=`<h2>${e.title}<span class="car">▾</span></h2><div class="bd"><div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
   if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
   h+=`<div class="src">المصدر: ${e.src}</div>`;
-  h+=clipBtn(e,'clip','▶ استمع للمعنى');h+=clipBtn(e,'dclip','▶ استمع للذكر');
+  h+=clipBtn(e,'clip','▶ استمع للمعنى')+clipBtn(e,'dclip','▶ استمع للذكر');
+  h+='</div>';
   c.innerHTML=h;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
   c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playClip(b,e[b.dataset.k]));
   m.appendChild(c)});
  done(m,'#home')}
 
 function vSalat(){head('صلاتك الخمس والنوافل','#home');show(1);const m=$('#m');m.innerHTML='';
- m.insertAdjacentHTML('beforeend','<div class="intro">لكل صلاة من الصلوات الخمس وقتها ومعناها وتجليها، ومعها قيام الليل وصلاة الضحى، من كتاب «قناديل الصلاة» لفريد الأنصاري و«مختصر منهاج القاصدين»، بأدلتها موثقة بأرقام صفحاتها.</div>');
+ m.insertAdjacentHTML('beforeend','<div class="intro">لكل صلاة من الصلوات الخمس وقتها ومعناها وتجليها، ومعها قيام الليل وصلاة الضحى، من كتاب «قناديل الصلاة» لفريد الأنصاري و«مختصر منهاج القاصدين»، بأدلتها موثقة بأرقام صفحاتها.</div>'+photoTag('jamaa'));
  D.salat.forEach((e,i)=>m.appendChild(card(e,i+1)));
  done(m,'#home')}
 
@@ -381,24 +405,28 @@ const WI={ 'fw-01':'<path d="M12 20s-7-4.300-7-9.500A4 4 0 0 1 12 8a4 4 0 0 1 7 
  'fw-11':'<circle cx="12" cy="12" r="8"/><path d="M8 8l8 8M16 8l-8 8"/>'};
 function vWudu(){head('الوضوء خطوة بخطوة','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">الوضوء مفتاح الصلاة. اتبع الخطوات واحدة واحدة، واضغط «تمام» بعد كل خطوة. الخطوات من كتاب «الفقه الميسر»، وتذكّر أن تتوضأ بقلب حاضر.</div>'+photoTag('wudu'));
- const ay=document.createElement('div');ay.className='card';
- ay.innerHTML='<h2>آية الوضوء</h2><div class="ay">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾</div><div class="src">المائدة: ٦ (بصوت الشيخ المنشاوي)</div><button class="ab sm" id="ayb">▶ استمع للآية</button>';
- m.appendChild(ay);ay.querySelector('#ayb').onclick=e=>{const b=e.target;if(playing===b){stopA();return}playOne(aud(5,6),b);b.textContent='⏸ إيقاف';playing=b;b._t='▶ استمع للآية'};
+ const ay=document.createElement('div');ay.className='card fold';
+ ay.innerHTML='<h2>آية الوضوء<span class="car">▾</span></h2><div class="bd"><div class="ay">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾</div><div class="src">المائدة: ٦ (بصوت الشيخ المنشاوي)</div><button class="ab sm" id="ayb">▶ استمع للآية</button></div>';
+ m.appendChild(ay);ay.querySelector('h2').onclick=()=>ay.classList.toggle('open');
+ ay.querySelector('#ayb').onclick=e=>{const b=e.target;if(playing===b){stopA();return}playOne(aud(5,6),b);b.textContent='⏸ إيقاف';playing=b;b._t='▶ استمع للآية'};
  const steps=N.wudu.filter(x=>x.id!=='fw-11');
  const pr=document.createElement('div');pr.className='prog';pr.innerHTML='<i></i>';m.appendChild(pr);
  const k='wd|'+today();S.wd=S.wd||{};S.wd[k]=S.wd[k]||{};
  const upd=()=>{const n=steps.filter(x=>S.wd[k][x.id]).length;pr.firstChild.style.width=(100*n/steps.length)+'%'};
- steps.forEach((e,i)=>{const c=document.createElement('div');c.className='card step'+(S.wd[k][e.id]?' ok':'');
-  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}</h2><div class="wi"><svg viewBox="0 0 24 24">${WI[e.id]||''}</svg></div>${paras(e.text)}<div class="src">المصدر: ${e.src}</div><div style="clear:both"></div>`;
+ steps.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold step'+(S.wd[k][e.id]?' ok':'')+(i===0?' open':'');
+  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">▾</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI[e.id]||''}</svg></div>${WSTEPPHOTO[e.id]?photoTag(WSTEPPHOTO[e.id]):''}${paras(e.text)}<div class="src">المصدر: ${e.src}</div><div style="clear:both"></div></div>`;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+  const bd=c.querySelector('.bd');
   const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);
   const ok=document.createElement('button');ok.className='okb';ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';
   ok.onclick=()=>{S.wd[k][e.id]=!S.wd[k][e.id];ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';c.classList.toggle('ok',!!S.wd[k][e.id]);save();upd();
-   if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step'))nx.scrollIntoView({behavior:'smooth',block:'center'})}};
-  c.appendChild(lb);c.appendChild(ok);m.appendChild(c)});
+   if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step')){nx.classList.add('open');nx.scrollIntoView({behavior:'smooth',block:'center'})}}};
+  bd.appendChild(lb);bd.appendChild(ok);m.appendChild(c)});
  upd();
  const nq=N.wudu.find(x=>x.id==='fw-11');
- if(nq){const c=document.createElement('div');c.className='card';c.innerHTML=`<h2>${nq.title}</h2><div class="wi"><svg viewBox="0 0 24 24">${WI['fw-11']}</svg></div>${paras(nq.text)}<div class="src">المصدر: ${nq.src}</div><div style="clear:both"></div>`;
-  const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,nq.clip);c.appendChild(lb);m.appendChild(c)}
+ if(nq){const c=document.createElement('div');c.className='card fold';c.innerHTML=`<h2>${nq.title}<span class="car">▾</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI['fw-11']}</svg></div>${paras(nq.text)}<div class="src">المصدر: ${nq.src}</div><div style="clear:both"></div></div>`;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+  const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,nq.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)}
  const nb=document.createElement('button');nb.className='ab';nb.style.cssText='display:block;margin:18px auto 0';nb.textContent='بعد الوضوء: صلِّ معي';nb.onclick=()=>go('#pray');m.appendChild(nb);
  done(m,'#home')}
 
@@ -426,9 +454,10 @@ function vPray(){head('صلِّ معي','#home');show(1);const m=$('#m');m.inner
 
 function vSahw(){head('لو سهوت؟','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">السهو يقع لكل مصلٍّ. هذه خطوات سريعة لما تفعله، من كتاب «الفقه الميسر» بأدلتها. اقرأ الحالة التي أنت فيها.</div>');
- N.sahw.forEach((e,i)=>{const c=document.createElement('div');c.className='card';
-  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}</h2>${paras(e.text)}<div class="src">المصدر: ${e.src}</div>`;
-  const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);c.appendChild(lb);m.appendChild(c)});
+ N.sahw.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold'+(i===0?' open':'');
+  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">▾</span></h2><div class="bd">${paras(e.text)}<div class="src">المصدر: ${e.src}</div></div>`;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+  const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)});
  m.insertAdjacentHTML('beforeend','<div class="note">عند الاختلاف في موضع السجود، اسأل أهل العلم في بلدك.</div>');
  done(m,'#home')}
 
