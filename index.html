@@ -50,7 +50,10 @@ body.elder .elderhide{display:none}
 .srow{margin-top:1.8dvh}
 .sbtn .ic{width:min(56px,6.6dvh);height:min(56px,6.6dvh)}
 .sbtn svg{width:min(26px,3.2dvh);height:min(26px,3.2dvh)}
-#support{padding-top:1dvh;line-height:1.5}
+#support{padding-top:1dvh;margin-top:1dvh;line-height:1.5}
+#srcl{margin-top:auto;padding:0 8px;font-size:min(.8em,2.1dvh);line-height:1.5;color:var(--muted)}
+#srcl a{color:var(--plum2);font-weight:700;text-decoration:underline}
+#srcl div{margin-top:.6dvh}
 #credit{margin-top:4px;line-height:1.5}
 /* ===== bottom tab bar ===== */
 #tabbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:9;background:#fffaf4;border-top:1px solid var(--line);box-shadow:0 -4px 14px #5e35661a;padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}
@@ -178,6 +181,7 @@ body.hasbar main{padding-bottom:90px}
     <button class="sbtn" id="bInst"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span>تثبيت</button>
     <button class="sbtn" id="bVid"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>فيديو الشرح</button>
   </div>
+  <div id="srcl"><a href="#sources">المصادر والشكر</a><div>الأذكار والأحاديث والآيات والعناوين مشكولة.</div></div>
   <div id="support">التواصل مع الدعم الفني: <a href="https://wa.me/966570057963" target="_blank" rel="noopener">واتساب</a></div>
   <div id="credit">تصميم وتطوير: علي عويس - جميع الحقوق محفوظة</div>
 </section>
