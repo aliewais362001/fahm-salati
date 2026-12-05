@@ -1,5 +1,5 @@
-const C='fahm-salati-v23';
-const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','d_steps.json','d_meta.json','d_new.json','d_quiz.json','d_p2.json','photos/1-rug.jpg','photos/2-mihrab.jpg','photos/3-quran.jpg','photos/4-tasbih.jpg','photos/5-wudu.jpg','photos/6-fajr.jpg','photos/7-masjid.jpg'];
+const C='fahm-salati-v26';
+const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','d_steps.json','d_meta.json','d_new.json','d_quiz.json','d_p2.json','photos/1-rug.jpg','photos/2-mihrab.jpg','photos/3-quran.jpg','photos/4-tasbih.jpg','photos/5-wudu.jpg','photos/6-fajr.jpg','photos/7-masjid.jpg','photos/8-ruku.jpg','photos/9-tash.jpg','photos/10-wudu1.jpg','photos/11-wudu2.jpg','photos/12-jamaa.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
