@@ -250,14 +250,19 @@ const PHOTOS={
  wudu:{src:'photos/5-wudu.jpg',cap:'ميضأة الجامع الكبير في كوزان بتركيا - تصوير Zeynel Cebeci، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Ablution_fountain_of_B%C3%BCy%C3%BCk_Cami,_Kozan_01.JPG'},
  fajr:{src:'photos/6-fajr.jpg',cap:'شروق الشمس من جامع وزير خان بلاهور - تصوير Ehtasham Khan، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Lahore_sunrise_seen_from_Wazir_Khan_Mosque.jpg'},
  masjid:{src:'photos/7-masjid.jpg',cap:'داخلية جامع هدافنديجار ببورصة - تصوير Dosseman، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:H%C3%BCdavendigar_Mosque_Interior_6050.jpg'},
- ruku:{src:'photos/8-ruku.jpg',cap:'رجل يركع في الصلاة (من الخلف) - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Muslim_Performing_Ruk%C5%AB%CA%BF_in_Prayer_During_Ramadan.jpg'},
- tash:{src:'photos/9-tash.jpg',cap:'الجلوس للتشهد (من الخلف) - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Final_Sitting_(Tashahhud)_in_Prayer_with_Finger_Raised.jpg'},
+ ruku:{src:'photos/3-15-ruku.webp',cap:'الركوع من الخلف - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164354/'},
+ tash:{src:'photos/5-17-tash.webp',cap:'الجلوس في الصلاة - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164364/'},
+ takbir:{src:'photos/1-13-takbir.webp',cap:'تكبيرة الإحرام من الخلف - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164357/'},
+ qiyam:{src:'photos/2-14-qiyam.webp',cap:'القيام في الصلاة من الخلف - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164529/'},
+ sujud:{src:'photos/4-16-sujud.webp',cap:'السجود من الخلف - تصوير Defrino Maasy، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/muslim-man-praying-in-mosque-on-red-carpet-31275879/'},
+ hands:{src:'photos/6-18-hands.webp',cap:'الدعاء بيدين مضمومتين مع مسبحة - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164509/'},
+ tasbih2:{src:'photos/7-19-tasbih.webp',cap:'مسبحة في اليد - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164502/'},
  wudu1:{src:'photos/10-wudu1.jpg',cap:'المضمضة في الوضوء - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:A_Muslim_man_performs_ablution_(wudu)_during_the_holy_month_of_Ramadan.jpg'},
  wudu2:{src:'photos/11-wudu2.jpg',cap:'غسل اليدين في الوضوء - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Performing_Ablution_(Wudu)_During_Ramadan.jpg'},
  jamaa:{src:'photos/12-jamaa.jpg',cap:'صفوف المصلين ركوعًا في المسجد - تصوير Ehsanul Siddiq Aranya، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Moments_of_Devotion,_Muslims_in_Ruku_during_Namaz.jpg'}};
 const photoTag=k=>PHOTOS[k]?`<div class="ph"><img loading="lazy" src="${PHOTOS[k].src}" alt="${PHOTOS[k].cap}"><div class="pc">${PHOTOS[k].cap} · <a href="${PHOTOS[k].url}" target="_blank" rel="noopener">المصدر والرخصة</a></div></div>`:'';
 const SECPHOTO={salat:'rug',salat2:'mihrab'};
-const STEPPHOTO={ruku:'ruku',tashahhud:'tash'};
+const STEPPHOTO={qibla:'qiyam',takbir:'takbir',istiftah:'hands',ruku:'ruku',ruku_adhkar:'hands',raf:'qiyam',sujud:'sujud',sujud_adhkar:'tasbih2',sujud_dhikr_4:'tasbih2',sujud_dhikr_5:'tasbih2',julus:'tash',sajda_thaniya:'sujud',tashahhud:'tash',taslim:'tash'};
 const WSTEPPHOTO={'fw-03':'wudu2','fw-04':'wudu1'};
 const ARTCARD={'jz-04':'kafan','jz-06':'takbir4','jz-07':'takbir4','jz-10':'lahd'};
 
@@ -361,7 +366,7 @@ function vFatiha(){head('الفاتحة في العمق','#home');show(1);const 
 function vAdhkar(){head('أذكار الصلاة ومعانيها','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">كل ذكر ودعاء تقوله في صلاتك مرتب بترتيب الصلاة، مع معناه ومصدره، لتقوله وأنت فاهم.</div>');
  D.adhkar.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold'+(i===0?' open':'');
-  let h=`<h2>${e.title}<span class="car">▾</span></h2><div class="bd"><div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
+  let h=`<h2>${e.title}<span class="car">▾</span></h2><div class="bd">${STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):''}<div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
   if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
   h+=`<div class="src">المصدر: ${e.src}</div>`;
   h+=clipBtn(e,'clip','▶ استمع للمعنى')+clipBtn(e,'dclip','▶ استمع للذكر');
@@ -441,7 +446,7 @@ function vPray(){head('صلِّ معي','#home');show(1);const m=$('#m');m.inner
    else if(auto&&i<L.length-1){i++;render();playStep()}};nx()}
  function render(){const e=L[i];box.innerHTML='';const c=document.createElement('div');c.className='card big';
   const first=(e.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,3).join(' ');
-  c.innerHTML=`<div class="pos">الخطوة ${ar(i+1)} من ${ar(L.length)}</div><h2>${e.title}</h2>${poseSvg(e.id)}${e.dhikr?`<div class="dk">${e.dhikr}</div>`:''}${paras(first)}<details><summary style="color:var(--plum2);cursor:pointer">المعنى كاملًا</summary>${paras(e.meaning||'')}${e.hadith?`<div class="hd">${e.hadith}</div>`:''}</details><div class="src">المصدر: ${e.src||''}</div>`;
+  c.innerHTML=`<div class="pos">الخطوة ${ar(i+1)} من ${ar(L.length)}</div><h2>${e.title}</h2>${poseSvg(e.id)}${STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):''}${e.dhikr?`<div class="dk">${e.dhikr}</div>`:''}${paras(first)}<details><summary style="color:var(--plum2);cursor:pointer">المعنى كاملًا</summary>${paras(e.meaning||'')}${e.hadith?`<div class="hd">${e.hadith}</div>`:''}</details><div class="src">المصدر: ${e.src||''}</div>`;
   const pr=document.createElement('div');pr.className='prog';pr.style.marginTop='12px';pr.innerHTML=`<i style="width:${100*(i+1)/L.length}%"></i>`;c.appendChild(pr);
   const ct=document.createElement('div');ct.className='ctl';
   const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='ab'+(cls?' on':'');b.textContent=t;b.onclick=f;ct.appendChild(b);return b};
@@ -492,6 +497,21 @@ function vSurah(n){n=+n;show(1);const m=$('#m');
  fetch(({0:'52-',1:'53-',2:'54-'}[ci]||'')+'d_c'+String(ci).padStart(2,'0')+'.json').then(r=>r.json()).then(d=>{SC=d;drawSurah(n)}).catch(()=>{m.innerHTML='<div class="card" style="text-align:center">تعذر التحميل، تحقق من الاتصال ثم أعد المحاولة</div>'})}
 function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();
  if(d.basmala)m.insertAdjacentHTML('beforeend','<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>');
+ const pb=document.createElement('button');pb.className='ab';pb.style.cssText='display:block;margin:0 auto 14px';pb.textContent='▶ تشغيل السورة كاملة';
+ pb.onclick=()=>{
+  if(playing===pb){stopA();pb.textContent='▶ تشغيل السورة كاملة';return}
+  stopA();playing=pb;pb.textContent='⏸ إيقاف';let i=0;
+  const sname=MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
+  const step=()=>{
+   if(playing!==pb)return;
+   if(i>=d.ayahs.length){pb.textContent='▶ تشغيل السورة كاملة';playing=null;return}
+   const a=d.ayahs[i];i++;
+   const tf=(a.k!=null&&window.TM)?TM[n+'-'+a.k]:null;
+   A.src=aud(n,a.n);ms('سورة '+sname+' - آية '+a.n);
+   A.onended=()=>{if(playing!==pb)return;if(tf){A.src=cu(tf);ms('تفسير آية '+a.n+' - سورة '+sname);A.onended=step;A.play().catch(()=>step())}else step()};
+   A.play().catch(()=>{if(playing===pb){toast('تعذر التشغيل');pb.textContent='▶ تشغيل السورة كاملة';playing=null}})};
+  step()};
+ m.appendChild(pb);
  d.ayahs.forEach(a=>{const c=document.createElement('div');c.className='card';
   let h=`<div class="ay">${a.q} <span style="color:var(--rose);font-size:.7em">﴿${ar(a.n)}﴾</span></div>`;
   h+=`<div class="row"><button class="ab" data-p>▶ استمع</button></div>`;
@@ -668,6 +688,6 @@ $('#fPlus').onclick=()=>{if(S.font<23){S.font++;save();applyF()}};
 $('#fMinus').onclick=()=>{if(S.font>14){S.font--;save();applyF()}};
 applyF();
 
-fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_new.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{N=n}).catch(()=>{}).then(()=>fetch('d_p2.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P2=p}).catch(()=>{}).then(()=>fetch('d_quiz.json',{cache:'no-cache'}).then(r=>r.json()).then(q=>{Q=q}).catch(()=>{})).then(()=>fetch('d_videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{V=v}).catch(()=>{}))).then(()=>fetch('n1map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{CM=j}).catch(()=>{})).then(()=>fetch('d_meta.json'))}).then(r=>r.json()).then(q=>{MQ=q;route()});
+fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_new.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{N=n}).catch(()=>{}).then(()=>fetch('d_p2.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P2=p}).catch(()=>{}).then(()=>fetch('d_quiz.json',{cache:'no-cache'}).then(r=>r.json()).then(q=>{Q=q}).catch(()=>{})).then(()=>fetch('d_videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{V=v}).catch(()=>{}))).then(()=>fetch('n1map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{CM=j}).catch(()=>{})).then(()=>fetch('d_meta.json'))}).then(r=>r.json()).then(q=>{MQ=q;if(location.hash&&location.hash!=='#/')history.replaceState(null,'',location.pathname+location.search);route()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
