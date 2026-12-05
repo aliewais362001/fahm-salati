@@ -62,6 +62,10 @@ main{max-width:680px;margin:0 auto;padding:14px 14px 60px}
 /* cards */
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px #5e35660d}
 .card h2{font-size:1.15em;margin:0 0 4px;color:var(--plum);display:flex;align-items:center;gap:10px}
+.sth{width:44px;height:44px;object-fit:cover;border-radius:12px;flex:0 0 auto;box-shadow:0 2px 8px #5e35661c}
+.secA0>h2{background:#eef4f6}.secA1>h2{background:#f6ecf1}.secA2>h2{background:#f6f1e4}.secA3>h2{background:#f0eef8}.secA4>h2{background:#ecf6ef}
+.secA0>h2,.secA1>h2,.secA2>h2,.secA3>h2,.secA4>h2{margin:-16px -16px 6px;padding:10px 16px;border-radius:17px 17px 0 0}
+.kq>h2,.mnc>h2,.dkc>h2{margin:-16px -16px 6px;padding:10px 16px;border-radius:17px 17px 0 0;background:#f9f0f6}
 .num{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--peach));color:var(--plum);display:inline-flex;align-items:center;justify-content:center;font-size:.85em;font-weight:800}
 .card.fold{padding:0;overflow:hidden;margin-bottom:10px}
 .card.fold>h2{margin:0;padding:13px 16px;cursor:pointer;user-select:none;font-size:1.05em}
@@ -329,11 +333,12 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  const sp=document.createElement('button');sp.className='ab';sp.style.cssText='display:block;width:100%;margin:2px 0 12px;padding:14px;font-size:1.05em;background:linear-gradient(135deg,#6d3a6f,#c0577f);color:#fff;border:0';sp.textContent='ابدأ الصلاة';sp.onclick=()=>go('#pray');m.appendChild(sp);
  const kqi=N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
  if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const kc=document.createElement('div');kc.className='card kq elderhide';
-  kc.innerHTML=`<h2>خشوع اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
+  kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">خشوع اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
   kc.classList.add('fold');
   m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip)}
- secs.forEach(([st,ts],si)=>{const hd=document.createElement('div');hd.className='card fold';
-  hd.innerHTML=`<h2>${st}<span class="car">▾</span></h2><div class="bd"></div>`;
+ const SECTHUMB=['photos/48-5-wudu.webp','photos/44-1-rug.webp','photos/49-6-fajr.webp','photos/50-7-masjid.webp','photos/46-3-quran.webp'];
+ secs.forEach(([st,ts],si)=>{const hd=document.createElement('div');hd.className='card fold secA'+si;
+  hd.innerHTML=`<h2><img class="sth" loading="lazy" src="${SECTHUMB[si]}" alt="">${st}<span class="car">▾</span></h2><div class="bd"></div>`;
   hd.querySelector('h2').onclick=()=>hd.classList.toggle('open');
   const g=document.createElement('div');g.className='grid';hd.querySelector('.bd').appendChild(g);
   ts.forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';
@@ -342,15 +347,15 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
  const pool=D.walk.concat(D.fatiha).concat(D.salat);
  const md=pool[doy%pool.length];
- const mc=document.createElement('div');mc.className='card fold elderhide';
- let mh=`<h2>معنى اليوم<span class="car">▾</span></h2><div class="bd"><div class="pos">${md.title}</div>`;
+ const mc=document.createElement('div');mc.className='card fold elderhide mnc';
+ let mh=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">▾</span></h2><div class="bd"><div class="pos">${md.title}</div>`;
  mh+=paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '));
  mh+='</div>';
  mc.innerHTML=mh;m.appendChild(mc);
  mc.querySelector('h2').onclick=()=>mc.classList.toggle('open');
  const dk0=D.adhkar[doy%D.adhkar.length],td0=today(),dkk='dk|'+td0;
- const dc=document.createElement('div');dc.className='card fold elderhide';
- dc.innerHTML=`<h2>ذكر اليوم<span class="car">▾</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
+ const dc=document.createElement('div');dc.className='card fold elderhide dkc';
+ dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">▾</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
  m.appendChild(dc);
  dc.querySelector('h2').onclick=()=>dc.classList.toggle('open');
  dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()};
