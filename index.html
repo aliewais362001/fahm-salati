@@ -92,7 +92,7 @@ main{max-width:680px;margin:0 auto;padding:14px 14px 60px}
 .num{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--peach));color:var(--plum);display:inline-flex;align-items:center;justify-content:center;font-size:.85em;font-weight:800}
 .card.fold{padding:0;overflow:hidden;margin-bottom:10px}
 .card.fold>h2{margin:0;padding:13px 16px;cursor:pointer;user-select:none;font-size:1.05em}
-.card.fold>h2 .car{margin-inline-start:auto;font-size:.85em;color:var(--plum2);transition:transform .18s;flex:none}
+button svg{width:1.05em;height:1.05em;vertical-align:-.18em;margin-inline-end:.3em;fill:currentColor}#abPlay svg{margin:0;width:19px;height:19px}.car svg{display:block;width:1em;height:1em;fill:currentColor}.chip svg,label svg{width:1em;height:1em;vertical-align:-.15em;fill:currentColor} .card.fold>h2 .car{margin-inline-start:auto;font-size:.85em;color:var(--plum2);transition:transform .18s;flex:none}
 .card.fold.open>h2 .car{transform:rotate(180deg)}
 .card.fold>.bd{display:none;padding:2px 16px 14px}
 .card.fold.open>.bd{display:block}
@@ -199,8 +199,8 @@ body.hasbar main{padding-bottom:90px}
 <main id="m"></main>
 </div>
 <div id="dback"></div>
-<div id="drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">القائمة</h3><button class="hbtn" id="dClose" style="color:var(--plum);background:#f6ecf1">✕</button></div><div id="dBody"></div></div>
-<div id="abar"><button id="abPlay" aria-label="تشغيل/إيقاف">⏸</button><span class="t" id="abT"></span><button id="abSpd" aria-label="السرعة">1×</button></div>
+<div id="drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">القائمة</h3><button class="hbtn" id="dClose" style="color:var(--plum);background:#f6ecf1"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div><div id="dBody"></div></div>
+<div id="abar"><button id="abPlay" aria-label="تشغيل/إيقاف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><span class="t" id="abT"></span><button id="abSpd" aria-label="السرعة">1×</button></div>
 <div id="tabbar">
 <button class="tbi" data-t="wudu" data-h="#t/wudu"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6 5.5-10z"/><path d="M9.5 14.500a2.700 2.700 0 0 0 2.500 2.500"/></svg><span>الوضوء</span></button>
 <button class="tbi" data-t="salat" data-h="#t/salat"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 2.6-6.5 5.6-6.5 9.5V21h13v-8c0-3.9-2.9-6.9-6.5-9.5z"/><path d="M9.5 21v-4.5c0-1.6 1.1-2.7 2.5-3.6 1.4.9 2.5 2 2.5 3.6V21"/></svg><span>الصلاة</span></button>
@@ -234,9 +234,9 @@ const RATES=[1,1.25,1.5,1.75,2,0.75];S.rate=S.rate||1;
 A.defaultPlaybackRate=S.rate;
 function setRate(){A.defaultPlaybackRate=S.rate;A.playbackRate=S.rate;$('#abSpd').textContent=S.rate+'×'}
 A.addEventListener('loadstart',()=>{A.playbackRate=S.rate});
-A.addEventListener('play',()=>{$('#abar').style.display='flex';document.body.classList.add('hasbar');$('#abPlay').textContent='⏸';A.playbackRate=S.rate});
-A.addEventListener('pause',()=>{$('#abPlay').textContent='▶'});
-A.addEventListener('ended',()=>{$('#abPlay').textContent='▶'});
+A.addEventListener('play',()=>{$('#abar').style.display='flex';document.body.classList.add('hasbar');$('#abPlay').innerHTML=I.pause;A.playbackRate=S.rate});
+A.addEventListener('pause',()=>{$('#abPlay').innerHTML=I.play});
+A.addEventListener('ended',()=>{$('#abPlay').innerHTML=I.play});
 function hideBar(){$('#abar').style.display='none';document.body.classList.remove('hasbar')}
 document.addEventListener('DOMContentLoaded',()=>{$('#abPlay').onclick=()=>{if(A.paused)A.play();else A.pause()};
  $('#abSpd').onclick=()=>{const i=RATES.indexOf(S.rate);S.rate=RATES[(i+1)%RATES.length];save();setRate()};setRate()});
@@ -244,17 +244,19 @@ let CM={};const cu=c=>'audio/'+(CM[c]||c)+'.mp3';
 let N={wudu:[],sahw:[],fmist:[],khq:[]},V=[];
 const today=()=>new Date().toLocaleDateString('en-CA');
 let P2=[],Q=[],D=null,SC={},MQ={};
+const I={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>',chevR:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>',chevL:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>',flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>',share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 13.41 12z"/></svg>'};
+function pBtn(b,on,lbl){b.innerHTML=(on?I.pause:I.play)+(lbl?'<span>'+lbl+'</span>':'')}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
-function stopA(){A.pause();A.onended=null;if(playing){playing.textContent=playing._lbl||'▶ استمع';playing=null}}
+function stopA(){A.pause();A.onended=null;if(playing){pBtn(playing,0,playing._lbl||'استمع');playing=null}}
 const aud=(s,a)=>`https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 function playClip(btn,clip){if(playing===btn){stopA();return}
- stopA();A.src=cu(clip);{const cd=btn.closest('.card,.intro');const hh=cd&&cd.querySelector('h2');ms(hh?hh.textContent.replace(/^[٠-٩0-9]+/,''):'فاهم صلاتي')}A.onended=()=>{if(playing===btn){btn.textContent=btn._t;playing=null}};
- btn._t=btn.textContent;
- A.play().then(()=>{btn.textContent='⏸ إيقاف';playing=btn}).catch(()=>{toast('الصوت يصل قريبًا بإذن الله');playing=null})}
+ stopA();A.src=cu(clip);{const cd=btn.closest('.card,.intro');const hh=cd&&cd.querySelector('h2');ms(hh?hh.textContent.replace(/^[٠-٩0-9]+/,''):'فاهم صلاتي')}A.onended=()=>{if(playing===btn){btn.innerHTML=btn._t;playing=null}};
+ btn._t=btn.innerHTML;
+ A.play().then(()=>{pBtn(btn,1,'إيقاف');playing=btn}).catch(()=>{toast('الصوت يصل قريبًا بإذن الله');playing=null})}
 function clipBtn(e,key,label){if(!e[key])return '';
  return `<button class="ab sm" data-k="${key}">${label}</button>`}
-function playOne(url,btn,next){stopA();A.src=url;{const mm=url.match(/(\d{3})(\d{3})\.mp3$/);ms(mm?('سورة '+(MQ.find&&MQ.find(x=>x.n===+mm[1])||{name:''}).name.replace(/^سُورَةُ /,'')+' - آية '+(+mm[2])):'فاهم صلاتي')}A.onended=()=>{if(btn){btn.textContent='▶ استمع';playing=null}if(next)next()};
- A.play().then(()=>{if(btn){btn.textContent='⏸ إيقاف';playing=btn}}).catch(()=>toast('تعذر التشغيل، تحقق من الاتصال'))}
+function playOne(url,btn,next){stopA();A.src=url;{const mm=url.match(/(\d{3})(\d{3})\.mp3$/);ms(mm?('سورة '+(MQ.find&&MQ.find(x=>x.n===+mm[1])||{name:''}).name.replace(/^سُورَةُ /,'')+' - آية '+(+mm[2])):'فاهم صلاتي')}A.onended=()=>{if(btn){pBtn(btn,0,'استمع');playing=null}if(next)next()};
+ A.play().then(()=>{if(btn){pBtn(btn,1,'إيقاف');playing=btn}}).catch(()=>toast('تعذر التشغيل، تحقق من الاتصال'))}
 function paras(t){return t.split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).map(x=>`<p>${x.replace(/\{([^}]*)\}/g,'<b>﴿$1﴾</b>')}</p>`).join('')}
 function go(h){location.hash=h}
 function show(id){$('#start').style.display=id?'none':'flex';$('#app').style.display=id?'block':'none'}
@@ -321,7 +323,7 @@ const ARTCARD={'jz-04':'kafan','jz-06':'takbir4','jz-07':'takbir4','jz-10':'lahd
 function poseSvg(id){const p=POSE[POSEMAP[id]];return p?`<div class="pose"><svg viewBox="0 0 100 80" aria-hidden="true">${p}<path class="gr" d="M8 76h84"/></svg></div>`:''}
 
 function card(e,num){const c=document.createElement('div');c.className='card fold'+(num===1?' open':'');
- let h=`<h2>${num?`<span class="num">${ar(num)}</span>`:''}${e.title}<span class="car">▾</span></h2><div class="bd">`;
+ let h=`<h2>${num?`<span class="num">${ar(num)}</span>`:''}${e.title}<span class="car">${I.chev}</span></h2><div class="bd">`;
   h+=ARTCARD[e.id]?artSvg(ARTCARD[e.id]):poseSvg(e.id);
   h+=STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):'';
  if(e.pos)h+=`<div class="pos">${e.pos}</div>`;
@@ -329,7 +331,7 @@ function card(e,num){const c=document.createElement('div');c.className='card fol
  if(e.dhikr)h+=`<div class="dk">${e.dhikr}</div>`;
  if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
  if(e.src)h+=`<div class="src">المصدر: ${e.src}</div>`;
- h+=clipBtn(e,'clip','▶ استمع للمعنى');h+=clipBtn(e,'dclip','▶ استمع للذكر');
+ h+=clipBtn(e,'clip',I.play+'<span>استمع للمعنى</span>');h+=clipBtn(e,'dclip',I.play+'<span>استمع للذكر</span>');
  h+='</div>';
  c.innerHTML=h;
  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
@@ -364,12 +366,12 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  const sp=document.createElement('button');sp.className='ab';sp.style.cssText='display:block;width:100%;margin:2px 0 12px;padding:14px;font-size:1.05em;background:linear-gradient(135deg,#6d3a6f,#c0577f);color:#fff;border:0';sp.textContent='ابدأ الصلاة';sp.onclick=()=>go('#pray');m.appendChild(sp);
  const kqi=N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
  if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const kc=document.createElement('div');kc.className='card kq elderhide';
-  kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">خشوع اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
+  kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">خشوع اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">${I.play}<span>استمع</span></button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
   kc.classList.add('fold');
   m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip)}
  const SECTHUMB=['photos/48-5-wudu.webp','photos/44-1-rug.webp','photos/49-6-fajr.webp','photos/50-7-masjid.webp','photos/46-3-quran.webp'];
  secs.forEach(([st,ts],si)=>{const hd=document.createElement('div');hd.className='card fold secA'+si;
-  hd.innerHTML=`<h2><img class="sth" loading="lazy" src="${SECTHUMB[si]}" alt="">${st}<span class="car">▾</span></h2><div class="bd"></div>`;
+  hd.innerHTML=`<h2><img class="sth" loading="lazy" src="${SECTHUMB[si]}" alt="">${st}<span class="car">${I.chev}</span></h2><div class="bd"></div>`;
   hd.querySelector('h2').onclick=()=>hd.classList.toggle('open');
   const g=document.createElement('div');g.className='grid';hd.querySelector('.bd').appendChild(g);
   ts.forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';
@@ -379,14 +381,14 @@ function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.inne
  const pool=D.walk.concat(D.fatiha).concat(D.salat);
  const md=pool[doy%pool.length];
  const mc=document.createElement('div');mc.className='card fold elderhide mnc';
- let mh=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">▾</span></h2><div class="bd"><div class="pos">${md.title}</div>`;
+ let mh=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="pos">${md.title}</div>`;
  mh+=paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '));
  mh+='</div>';
  mc.innerHTML=mh;m.appendChild(mc);
  mc.querySelector('h2').onclick=()=>mc.classList.toggle('open');
  const dk0=D.adhkar[doy%D.adhkar.length],td0=today(),dkk='dk|'+td0;
  const dc=document.createElement('div');dc.className='card fold elderhide dkc';
- dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">▾</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
+ dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
  m.appendChild(dc);
  dc.querySelector('h2').onclick=()=>dc.classList.toggle('open');
  dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()};
@@ -405,12 +407,12 @@ function vWalk(){head('رحلة الصلاة','#home');show(1);const m=$('#m');m
 function vFatiha(){head('الفاتحة في العمق','#home');show(1);const m=$('#m');m.innerHTML='';
  const t=document.createElement('div');t.className='intro';
  t.innerHTML='سورة الفاتحة هي أعظم ما تقرؤه في صلاتك، تكررها في كل ركعة. هذه معانيها آية آية من كتاب «أول مرة أصلي».';
- const b=document.createElement('button');b.className='ab';b.textContent='▶ استمع للفاتحة كاملة';
+ const b=document.createElement('button');b.className='ab';pBtn(b,0,'استمع للفاتحة كاملة');
  b.onclick=()=>{if(playing===b){stopA();return}
-  let i=1;const nx=()=>{if(i>7)return;playOne(aud(1,i),null,()=>{i++;nx()});if(playing)playing=null;b.textContent='⏸ إيقاف';playing=b};
-  stopA();A.onended=null;b.textContent='⏸ إيقاف';playing=b;i=1;
-  const step=()=>{if(playing!==b)return;if(i>7){b.textContent='▶ استمع للفاتحة كاملة';playing=null;return}
-   A.src=aud(1,i);ms('سورة الفاتحة - آية '+i);A.onended=()=>{i++;step()};A.play().catch(()=>{toast('تعذر التشغيل');playing=null;b.textContent='▶ استمع للفاتحة كاملة'})};
+  let i=1;const nx=()=>{if(i>7)return;playOne(aud(1,i),null,()=>{i++;nx()});if(playing)playing=null;pBtn(b,1,'إيقاف');playing=b};
+  stopA();A.onended=null;pBtn(b,1,'إيقاف');playing=b;i=1;
+  const step=()=>{if(playing!==b)return;if(i>7){pBtn(b,0,'استمع للفاتحة كاملة');playing=null;return}
+   A.src=aud(1,i);ms('سورة الفاتحة - آية '+i);A.onended=()=>{i++;step()};A.play().catch(()=>{toast('تعذر التشغيل');playing=null;pBtn(b,0,'استمع للفاتحة كاملة')})};
   step()};
  t.appendChild(b);m.appendChild(t);
  D.fatiha.forEach((e,i)=>m.appendChild(card(e,i+1)));
@@ -419,10 +421,10 @@ function vFatiha(){head('الفاتحة في العمق','#home');show(1);const 
 function vAdhkar(){head('أذكار الصلاة ومعانيها','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">كل ذكر ودعاء تقوله في صلاتك مرتب بترتيب الصلاة، مع معناه ومصدره، لتقوله وأنت فاهم.</div>');
  D.adhkar.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold'+(i===0?' open':'');
-  let h=`<h2>${e.title}<span class="car">▾</span></h2><div class="bd">${STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):''}<div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
+  let h=`<h2>${e.title}<span class="car">${I.chev}</span></h2><div class="bd">${STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):''}<div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
   if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
   h+=`<div class="src">المصدر: ${e.src}</div>`;
-  h+=clipBtn(e,'clip','▶ استمع للمعنى')+clipBtn(e,'dclip','▶ استمع للذكر');
+  h+=clipBtn(e,'clip',I.play+'<span>استمع للمعنى</span>')+clipBtn(e,'dclip',I.play+'<span>استمع للذكر</span>');
   h+='</div>';
   c.innerHTML=h;
   c.querySelector('h2').onclick=()=>c.classList.toggle('open');
@@ -464,27 +466,27 @@ const WI={ 'fw-01':'<path d="M12 20s-7-4.300-7-9.500A4 4 0 0 1 12 8a4 4 0 0 1 7 
 function vWudu(){head('الوضوء خطوة بخطوة','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">الوضوء مفتاح الصلاة. اتبع الخطوات واحدة واحدة، واضغط «تمام» بعد كل خطوة. الخطوات من كتاب «الفقه الميسر»، وتذكّر أن تتوضأ بقلب حاضر.</div>'+photoTag('wudu'));
  const ay=document.createElement('div');ay.className='card fold';
- ay.innerHTML='<h2>آية الوضوء<span class="car">▾</span></h2><div class="bd"><div class="ay">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾</div><div class="src">المائدة: ٦ (بصوت الشيخ المنشاوي)</div><button class="ab sm" id="ayb">▶ استمع للآية</button></div>';
+ ay.innerHTML='<h2>آية الوضوء<span class="car">'+I.chev+'</span></h2><div class="bd"><div class="ay">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾</div><div class="src">المائدة: ٦ (بصوت الشيخ المنشاوي)</div><button class="ab sm" id="ayb">${I.play}<span>استمع للآية</span></button></div>';
  m.appendChild(ay);ay.querySelector('h2').onclick=()=>ay.classList.toggle('open');
- ay.querySelector('#ayb').onclick=e=>{const b=e.target;if(playing===b){stopA();return}playOne(aud(5,6),b);b.textContent='⏸ إيقاف';playing=b;b._t='▶ استمع للآية'};
+ ay.querySelector('#ayb').onclick=e=>{const b=e.target;if(playing===b){stopA();return}playOne(aud(5,6),b);pBtn(b,1,'إيقاف');playing=b;b._t=I.play+'<span>استمع للآية</span>'};
  const steps=N.wudu.filter(x=>x.id!=='fw-11');
  const pr=document.createElement('div');pr.className='prog';pr.innerHTML='<i></i>';m.appendChild(pr);
  const k='wd|'+today();S.wd=S.wd||{};S.wd[k]=S.wd[k]||{};
  const upd=()=>{const n=steps.filter(x=>S.wd[k][x.id]).length;pr.firstChild.style.width=(100*n/steps.length)+'%'};
  steps.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold step'+(S.wd[k][e.id]?' ok':'')+(i===0?' open':'');
-  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">▾</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI[e.id]||''}</svg></div>${WSTEPPHOTO[e.id]?photoTag(WSTEPPHOTO[e.id]):''}${paras(e.text)}<div class="src">المصدر: ${e.src}</div><div style="clear:both"></div></div>`;
+  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">${I.chev}</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI[e.id]||''}</svg></div>${WSTEPPHOTO[e.id]?photoTag(WSTEPPHOTO[e.id]):''}${paras(e.text)}<div class="src">المصدر: ${e.src}</div><div style="clear:both"></div></div>`;
   c.querySelector('h2').onclick=()=>c.classList.toggle('open');
   const bd=c.querySelector('.bd');
-  const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);
-  const ok=document.createElement('button');ok.className='okb';ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';
-  ok.onclick=()=>{S.wd[k][e.id]=!S.wd[k][e.id];ok.textContent=S.wd[k][e.id]?'تمّت ✓':'تمام';c.classList.toggle('ok',!!S.wd[k][e.id]);save();upd();
+  const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,e.clip);
+  const ok=document.createElement('button');ok.className='okb';ok.innerHTML=S.wd[k][e.id]?I.check+'<span>تمّت</span>':'تمام';
+  ok.onclick=()=>{S.wd[k][e.id]=!S.wd[k][e.id];ok.innerHTML=S.wd[k][e.id]?I.check+'<span>تمّت</span>':'تمام';c.classList.toggle('ok',!!S.wd[k][e.id]);save();upd();
    if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step')){nx.classList.add('open');nx.scrollIntoView({behavior:'smooth',block:'start'})}}};
   bd.appendChild(lb);bd.appendChild(ok);m.appendChild(c)});
  upd();
  const nq=N.wudu.find(x=>x.id==='fw-11');
- if(nq){const c=document.createElement('div');c.className='card fold';c.innerHTML=`<h2>${nq.title}<span class="car">▾</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI['fw-11']}</svg></div>${paras(nq.text)}<div class="src">المصدر: ${nq.src}</div><div style="clear:both"></div></div>`;
+ if(nq){const c=document.createElement('div');c.className='card fold';c.innerHTML=`<h2>${nq.title}<span class="car">${I.chev}</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI['fw-11']}</svg></div>${paras(nq.text)}<div class="src">المصدر: ${nq.src}</div><div style="clear:both"></div></div>`;
   c.querySelector('h2').onclick=()=>c.classList.toggle('open');
-  const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,nq.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)}
+  const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,nq.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)}
  const nb=document.createElement('button');nb.className='ab';nb.style.cssText='display:block;margin:18px auto 0';nb.textContent='بعد الوضوء: صلِّ معي';nb.onclick=()=>go('#pray');m.appendChild(nb);
  done(m,'#home')}
 
@@ -502,10 +504,10 @@ function vPray(){head('صلِّ معي','#home');show(1);const m=$('#m');m.inner
   c.innerHTML=`<div class="pos">الخطوة ${ar(i+1)} من ${ar(L.length)}</div><h2>${e.title}</h2>${poseSvg(e.id)}${STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):''}${e.dhikr?`<div class="dk">${e.dhikr}</div>`:''}${paras(first)}<details><summary style="color:var(--plum2);cursor:pointer">المعنى كاملًا</summary>${paras(e.meaning||'')}${e.hadith?`<div class="hd">${e.hadith}</div>`:''}</details><div class="src">المصدر: ${e.src||''}</div>`;
   const pr=document.createElement('div');pr.className='prog';pr.style.marginTop='12px';pr.innerHTML=`<i style="width:${100*(i+1)/L.length}%"></i>`;c.appendChild(pr);
   const ct=document.createElement('div');ct.className='ctl';
-  const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='ab'+(cls?' on':'');b.textContent=t;b.onclick=f;ct.appendChild(b);return b};
-  mk('السابق ▶',()=>{if(i>0){i--;tok++;stopA();render()}});
-  mk('▶ تشغيل',()=>playStep(),1);
-  mk('◀ التالي',()=>{if(i<L.length-1){i++;tok++;stopA();render()}});
+  const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='ab'+(cls?' on':'');b.innerHTML=t;b.onclick=f;ct.appendChild(b);return b};
+  mk(I.chevR+'<span>السابق</span>',()=>{if(i>0){i--;tok++;stopA();render()}});
+  mk(I.play+'<span>تشغيل</span>',()=>playStep(),1);
+  mk(I.chevL+'<span>التالي</span>',()=>{if(i<L.length-1){i++;tok++;stopA();render()}});
   const at=mk(auto?'تلقائي: نعم':'تلقائي: لا',()=>{auto=!auto;at.textContent=auto?'تلقائي: نعم':'تلقائي: لا'});
   c.appendChild(ct);box.appendChild(c)}
  render();done(m,'#home')}
@@ -513,9 +515,9 @@ function vPray(){head('صلِّ معي','#home');show(1);const m=$('#m');m.inner
 function vSahw(){head('لو سهوت؟','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro">السهو يقع لكل مصلٍّ. هذه خطوات سريعة لما تفعله، من كتاب «الفقه الميسر» بأدلتها. اقرأ الحالة التي أنت فيها.</div>');
  N.sahw.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold'+(i===0?' open':'');
-  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">▾</span></h2><div class="bd">${paras(e.text)}<div class="src">المصدر: ${e.src}</div></div>`;
+  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">${I.chev}</span></h2><div class="bd">${paras(e.text)}<div class="src">المصدر: ${e.src}</div></div>`;
   c.querySelector('h2').onclick=()=>c.classList.toggle('open');
-  const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)});
+  const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,e.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)});
  m.insertAdjacentHTML('beforeend','<div class="note">عند الاختلاف في موضع السجود، اسأل أهل العلم في بلدك.</div>');
  done(m,'#home')}
 
@@ -525,7 +527,7 @@ function vVideos(){head('حلقات عن الصلاة','#home');show(1);const m=
  const cats=[...new Set(V.map(v=>v.cat))];
  cats.forEach(ct=>{const hd=document.createElement('div');hd.className='sec';hd.textContent=ct;m.appendChild(hd);if(ct==='بودكاست عام')m.insertAdjacentHTML('beforeend','<div class="intro">حلقات عامة من بودكاست، ليست من دروس العلماء ولا من كتبك. تُعرض بمشغّل يوتيوب الرسمي مع نسبتها، فاسمعها بعين الناقد.</div>');
   V.filter(v=>v.cat===ct).forEach(v=>{const c=document.createElement('div');c.className='card';
-   c.innerHTML=`<h2>${v.title}</h2><div class="pos">${v.who}${v.channel?' - قناة '+v.channel:''}</div><div class="vid"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><button aria-label="تشغيل">▶</button></div><div class="row"><a class="ab sm" style="text-decoration:none" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">افتح في يوتيوب</a></div>`;
+   c.innerHTML=`<h2>${v.title}</h2><div class="pos">${v.who}${v.channel?' - قناة '+v.channel:''}</div><div class="vid"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><button aria-label="تشغيل">${I.play}</button></div><div class="row"><a class="ab sm" style="text-decoration:none" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">افتح في يوتيوب</a></div>`;
    c.querySelector('.vid button').onclick=()=>{stopA();c.querySelector('.vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
    m.appendChild(c)})});
  done(m,'#home')}
@@ -539,7 +541,7 @@ function vQuran(){head('القرآن مع التفسير','#home');show(1);const
  const render=f=>{list.innerHTML='';const N=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');const fn=N(f);MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
    if(fn&&!N(nm).includes(fn)&&!N(s.name).includes(fn))return;
    const e=document.createElement('div');e.className='srow2';
-   e.innerHTML=`<span class="sn">${ar(s.n)}</span><b>${nm}${S.tf&&S.tf[s.n]?' <span style="color:#2e7d32">✓</span>':''}</b><small>${ar(s.count)} آية</small>`;
+   e.innerHTML=`<span class="sn">${ar(s.n)}</span><b>${nm}${S.tf&&S.tf[s.n]?' <span style="color:#2e7d32">${I.check}</span>':''}</b><small>${ar(s.count)} آية</small>`;
    e.onclick=()=>go('#s/'+s.n);list.appendChild(e)})};
  q.oninput=()=>render(q.value.trim());render('')}
 
@@ -552,55 +554,55 @@ function vSurah(n){n=+n;S.lastS=n;save();show(1);const m=$('#m');
  fetch(({0:'52-',1:'53-',2:'54-'}[ci]||'')+'d_c'+String(ci).padStart(2,'0')+'.json').then(r=>r.json()).then(d=>{SC=d;drawSurah(n)}).catch(()=>{m.innerHTML='<div class="card" style="text-align:center">تعذر التحميل، تحقق من الاتصال ثم أعد المحاولة</div>'})}
 function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();const sname2=MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
  if(d.basmala)m.insertAdjacentHTML('beforeend','<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>');
- const pb=document.createElement('button');pb.className='ab';pb.style.cssText='display:block;margin:0 auto 14px';pb.textContent='▶ تشغيل السورة كاملة';
+ const pb=document.createElement('button');pb.className='ab';pb.style.cssText='display:block;margin:0 auto 14px';pBtn(pb,0,'تشغيل السورة كاملة');
  pb.onclick=()=>{
-  if(playing===pb){stopA();pb.textContent='▶ تشغيل السورة كاملة';return}
-  stopA();playing=pb;pb.textContent='⏸ إيقاف';let i=0;
+  if(playing===pb){stopA();pBtn(pb,0,'تشغيل السورة كاملة');return}
+  stopA();playing=pb;ppBtn(b,1,'إيقاف');let i=0;
   const sname=MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
   const step=()=>{
    if(playing!==pb)return;
-   if(i>=d.ayahs.length){pb.textContent='▶ تشغيل السورة كاملة';playing=null;return}
+   if(i>=d.ayahs.length){pBtn(pb,0,'تشغيل السورة كاملة');playing=null;return}
    const a=d.ayahs[i];i++;
    const tf=(a.k!=null&&window.TM)?TM[n+'-'+a.k]:null;
    A.src=aud(n,a.n);ms('سورة '+sname+' - آية '+a.n);
    A.onended=()=>{if(playing!==pb)return;if(tf){A.src=cu(tf);ms('تفسير آية '+a.n+' - سورة '+sname);A.onended=step;A.play().catch(()=>step())}else step()};
-   A.play().catch(()=>{if(playing===pb){toast('تعذر التشغيل');pb.textContent='▶ تشغيل السورة كاملة';playing=null}})};
+   A.play().catch(()=>{if(playing===pb){toast('تعذر التشغيل');pBtn(pb,0,'تشغيل السورة كاملة');playing=null}})};
   step()};
  m.appendChild(pb);
  let hasTf=false;for(const a of d.ayahs){if(a.k!=null&&window.TM&&TM[n+'-'+a.k]){hasTf=true;break}}
- if(hasTf){const ptf=document.createElement('button');ptf.className='ab sm';ptf.style.cssText='display:block;margin:-6px auto 14px';ptf.textContent='▶ تشغيل التفسير كاملًا';
+ if(hasTf){const ptf=document.createElement('button');ptf.className='ab sm';ptf.style.cssText='display:block;margin:-6px auto 14px';pBtn(ptf,0,'تشغيل التفسير كاملًا');
   ptf.onclick=()=>{
-   if(playing===ptf){stopA();ptf.textContent='▶ تشغيل التفسير كاملًا';return}
-   stopA();playing=ptf;ptf.textContent='⏸ إيقاف';let i=0;
+   if(playing===ptf){stopA();pBtn(ptf,0,'تشغيل التفسير كاملًا');return}
+   stopA();playing=ptf;pBtn(ptf,1,'إيقاف');let i=0;
    const step=()=>{if(playing!==ptf)return;
     while(i<d.ayahs.length){const a=d.ayahs[i];i++;const tf=(a.k!=null&&window.TM)?TM[n+'-'+a.k]:null;
      if(tf){A.src=cu(tf);ms('تفسير آية '+a.n+' - سورة '+sname2);A.onended=step;A.play().catch(()=>step());return}}
-    ptf.textContent='▶ تشغيل التفسير كاملًا';playing=null;S.tf=S.tf||{};S.tf[n]=1;save();toast('سمعت تفسير السورة ✓')};
+    pBtn(ptf,0,'تشغيل التفسير كاملًا');playing=null;S.tf=S.tf||{};S.tf[n]=1;save();toast('سمعت تفسير السورة')};
    step()};
   m.appendChild(ptf)}
- {const sb=document.createElement('button');sb.className='ab sm';sb._lbl='▶ تفسير السورة بصوت الشيخ السبهان';sb.textContent=sb._lbl;sb.style.cssText='display:block;margin:-6px auto 6px';
+ {const sb=document.createElement('button');sb.className='ab sm';sb._lbl='تفسير السورة بصوت الشيخ السبهان';pBtn(sb,0,sb._lbl);sb.style.cssText='display:block;margin:-6px auto 6px';
   const nt=document.createElement('div');nt.className='src';nt.style.cssText='text-align:center;margin:0 0 14px';nt.textContent='قراءة الشيخ عبد الرحمن السبهان لتفسير السعدي. المصدر: موقع islamhouse.com (مؤسسة تحبير). تُبَثّ مباشرة وتحتاج اتصالًا بالإنترنت.';
   sb.onclick=()=>{if(playing===sb){stopA();return}
    if(!navigator.onLine){toast('هذه القراءة تحتاج اتصالًا بالإنترنت');return}
-   stopA();playing=sb;sb.textContent='⏸ إيقاف';A.src='https://d1.islamhouse.com/data/ar/ih_sounds/chain/Tafceer_Saadi_Al-Ahmad/ar_'+String(n).padStart(3,'0')+'_Tafceer_Saadi_Al-Ahmad.mp3';ms('تفسير سورة '+sname2+' - الشيخ السبهان');
-   A.onended=()=>{if(playing===sb){stopA();S.tf=S.tf||{};S.tf[n]=1;save();toast('سمعت تفسير السورة ✓')}};A.play().catch(()=>{toast('تعذر التشغيل، تحقق من الاتصال');if(playing===sb)stopA()})};
+   stopA();playing=sb;spBtn(b,1,'إيقاف');A.src='https://d1.islamhouse.com/data/ar/ih_sounds/chain/Tafceer_Saadi_Al-Ahmad/ar_'+String(n).padStart(3,'0')+'_Tafceer_Saadi_Al-Ahmad.mp3';ms('تفسير سورة '+sname2+' - الشيخ السبهان');
+   A.onended=()=>{if(playing===sb){stopA();S.tf=S.tf||{};S.tf[n]=1;save();toast('سمعت تفسير السورة')}};A.play().catch(()=>{toast('تعذر التشغيل، تحقق من الاتصال');if(playing===sb)stopA()})};
   m.appendChild(sb);m.appendChild(nt)}
- if(!document.getElementById('rpcss')){const st=document.createElement('style');st.id='rpcss';st.textContent='.card{scroll-margin-top:62px}.card.rp{outline:3px solid var(--rose);outline-offset:-3px;position:relative}.card.rp::before{content:"🔖 آخر موضع";position:absolute;top:-11px;right:14px;background:var(--rose);color:#fff;font-size:.75em;padding:1px 10px;border-radius:999px}';document.head.appendChild(st)}
+ if(!document.getElementById('rpcss')){const st=document.createElement('style');st.id='rpcss';st.textContent='.card{scroll-margin-top:62px}.card.rp{outline:3px solid var(--rose);outline-offset:-3px;position:relative}.card.rp::before{content:"آخر موضع";position:absolute;top:-11px;right:14px;background:var(--rose);color:#fff;font-size:.75em;padding:1px 10px;border-radius:999px}';document.head.appendChild(st)}
  const cards={};const mark=an=>{S.rp=S.rp||{};if(S.rp[n]===an)return;S.rp[n]=an;save();Object.keys(cards).forEach(k=>cards[k].classList.toggle('rp',+k===an))};
- if(S.rp&&S.rp[n]>1&&d.ayahs.some(x=>x.n===S.rp[n])){const rb=document.createElement('button');rb.className='ab sm';rb.style.cssText='display:block;margin:0 auto 14px';rb.textContent='🔖 متابعة من آخر موضع: الآية '+ar(S.rp[n]);rb.onclick=()=>{const c2=cards[S.rp[n]];if(c2)c2.scrollIntoView({behavior:'smooth',block:'center'})};m.appendChild(rb)}
+ if(S.rp&&S.rp[n]>1&&d.ayahs.some(x=>x.n===S.rp[n])){const rb=document.createElement('button');rb.className='ab sm';rb.style.cssText='display:block;margin:0 auto 14px';rb.innerHTML=I.book+'<span>متابعة من آخر موضع: الآية '+ar(S.rp[n])+'</span>';rb.onclick=()=>{const c2=cards[S.rp[n]];if(c2)c2.scrollIntoView({behavior:'smooth',block:'center'})};m.appendChild(rb)}
  d.ayahs.forEach(a=>{const c=document.createElement('div');c.className='card';
   let h=`<div class="ay">${a.q} <span style="color:var(--rose);font-size:.7em">﴿${ar(a.n)}﴾</span></div>`;
-  h+=`<div class="row"><button class="ab" data-p>▶ استمع</button> <button class="ab sm" data-sh>↗ مشاركة</button></div>`;
+  h+=`<div class="row"><button class="ab" data-p>${I.play}<span>استمع</span></button> <button class="ab sm" data-sh>${I.share}<span>مشاركة</span></button></div>`;
   if(a.k!=null){const t=(window.TX&&TX[n+'-'+a.k])||d.taf[String(a.k)];
    if(a.k!==a.n)h+=`<div class="note">تفسيرها مجمّع مع ما قبلها (من الآية ${ar(a.k)})</div>`;
-   if(window.TM&&TM[n+'-'+a.k])h+=`<div class="row"><button class="ab sm" data-tf>▶ استمع للتفسير</button></div>`;
+   if(window.TM&&TM[n+'-'+a.k])h+=`<div class="row"><button class="ab sm" data-tf>${I.play}<span>استمع للتفسير</span></button></div>`;
    h+=`<div class="tf">${paras(t)}</div>`}
   else h+=`<div class="note">لا يوجد تفسير مستقل لهذه الآية في المصدر</div>`;
   h+='<div class="src">التفسير: تيسير الكريم الرحمن - الشيخ عبد الرحمن بن ناصر السعدي</div>';
   c.innerHTML=h;
   const b=c.querySelector('[data-p]');
   b.onclick=()=>{mark(a.n);if(playing===b){stopA()}else playOne(aud(n,a.n),b)};
-  const tb=c.querySelector('[data-tf]');if(tb){tb._t=tb.textContent;tb.onclick=()=>{mark(a.n);playClip(tb,TM[n+'-'+a.k])}}
+  const tb=c.querySelector('[data-tf]');if(tb){tb._t=tb.innerHTML;tb.onclick=()=>{mark(a.n);playClip(tb,TM[n+'-'+a.k])}}
   c.querySelector('[data-sh]').onclick=()=>{const txt=a.q+' ﴿'+ar(a.n)+'﴾ - سورة '+sname2+' | فاهم صلاتي: '+location.origin+location.pathname+'#s/'+n;
    if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('تم نسخ الآية للمشاركة')}};
   cards[a.n]=c;m.appendChild(c)});
@@ -611,13 +613,13 @@ function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();const sname
 function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m');m.innerHTML='';
  const t=D.mujaz,td=today();
  const iv=document.createElement('div');iv.className='intro';iv.innerHTML=t.note;
- const ib=document.createElement('button');ib.className='ab sm';ib.textContent='▶ استمع';
+ const ib=document.createElement('button');ib.className='ab sm';pBtn(ib,0,'استمع');
  ib.onclick=()=>playClip(ib,t.clip);iv.appendChild(ib);m.appendChild(iv);
  t.items.forEach((it,gi)=>{const c=document.createElement('div');c.className='card';
   let h=`<h2><span class="num">${ar(gi+1)}</span>${it.title}</h2>`;
   it.points.forEach((p,pi)=>{const k=td+'|'+gi+'|'+pi,on=S.mj[k];
    h+=`<div class="mj"><label><input type="checkbox" data-k="${k}"${on?' checked':''}><span>${p}</span></label></div>`});
-  h+=clipBtn(it,'clip','▶ استمع');
+  h+=clipBtn(it,'clip',I.play+'<span>استمع</span>');
   c.innerHTML=h;
   c.querySelectorAll('[data-k]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>playClip(b,it.clip)});
   m.appendChild(c)});
@@ -649,11 +651,11 @@ function vQuiz(sec){head('اختبر فهمك','#home');show(1);const m=$('#m');
    const b2=document.createElement('button');b2.className='ab backhome';b2.textContent='كل الاختبارات';b2.onclick=()=>go('#quiz');m.appendChild(b2);return}
   const q=S.qs[i];const c=document.createElement('div');c.className='card';
   c.innerHTML=`<div class="qbar"><i style="width:${i/S.qs.length*100}%"></i></div><div class="pos">${S.title} · سؤال ${ar(i+1)} من ${ar(S.qs.length)}</div><h2>${q.q}</h2>`;
-  if(q.clip){const qb=document.createElement('button');qb.className='ab sm';qb.textContent='▶ استمع للسؤال';qb.onclick=()=>playClip(qb,q.clip);c.appendChild(qb)}
+  if(q.clip){const qb=document.createElement('button');qb.className='ab sm';pBtn(qb,0,'استمع للسؤال');qb.onclick=()=>playClip(qb,q.clip);c.appendChild(qb)}
   q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;
    b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;if(k===q.a){ok++;b.classList.add('ok')}else{b.classList.add('bad');c.querySelectorAll('.qopt')[q.a].classList.add('ok')}
     c.insertAdjacentHTML('beforeend',`<div class="qwhy">${q.why}<div class="src">${q.src}</div></div>`);
-    const qw=c.querySelector('.qwhy');if(q.wclip&&qw){const wb=document.createElement('button');wb.className='ab sm';wb.textContent='▶ استمع للتعليل';wb.onclick=()=>playClip(wb,q.wclip);qw.appendChild(wb)}
+    const qw=c.querySelector('.qwhy');if(q.wclip&&qw){const wb=document.createElement('button');wb.className='ab sm';pBtn(wb,0,'استمع للتعليل');wb.onclick=()=>playClip(wb,q.wclip);qw.appendChild(wb)}
     const n=document.createElement('button');n.className='ab';n.textContent=i+1<S.qs.length?'السؤال التالي':'النتيجة';n.onclick=()=>{i++;draw();scrollTo(0,0)};c.appendChild(n)};c.appendChild(b)});
   m.appendChild(c)};
  draw()}
@@ -731,9 +733,9 @@ function vReview(){head('وِرْدُ الْمُرَاجَعَةِ','#home');sho
   const mean=paras((e.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,3).join(' '));
   c.innerHTML=`<h2>${e.title}</h2>${mean}<div class="src">${e.src||''}</div>`;
   const b=document.createElement('button');b.className='ab sm';
-  const set=()=>{b.textContent=S.rv.done.includes(e.id)?'✓ رَاجَعْتُهَا':'رَاجَعْتُهَا'};set();
+  const set=()=>{b.innerHTML=S.rv.done.includes(e.id)?I.check+'<span>رَاجَعْتُهَا</span>':'رَاجَعْتُهَا'};set();
   b.onclick=()=>{if(!S.rv.done.includes(e.id)){S.rv.done.push(e.id);if(S.rv.done.length===3&&S.rv.last!==today){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.rv.streak=(S.rv.last===y?S.rv.streak:0)+1;S.rv.last=today;toast('مَا شَاءَ اللَّهُ، أَتْمَمْتَ وِرْدَ الْيَوْمِ')}save();set();upd()}};
-  if(e.clip){const lb=document.createElement('button');lb.className='ab sm';lb.textContent='▶ استمع';lb.onclick=()=>playClip(lb,e.clip);c.appendChild(lb)}
+  if(e.clip){const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,e.clip);c.appendChild(lb)}
   c.appendChild(b);m.appendChild(c)});
  upd();
  const r=document.createElement('div');r.className='card';
@@ -777,7 +779,7 @@ function openDrawer(){const d=$('#dBody');d.innerHTML='';
  if(S.lastS&&MQ.find&&MQ.find(x=>x.n===S.lastS)){const nm=MQ.find(x=>x.n===S.lastS).name;
   d.insertAdjacentHTML('beforeend','<div class="chip" id="contChip">كمّل من حيث وقفت: '+nm+'</div>');
   d.querySelector('#contChip').onclick=()=>{closeDrawer();go('#s/'+S.lastS)}}
- d.insertAdjacentHTML('beforeend','<div class="chip" id="eldChip">'+(S.elder?'✓ الوضع المبسّط مفعّل - اضغط للإيقاف':'الوضع المبسّط: أزرار كبيرة وشاشة أوضح')+'</div>');
+ d.insertAdjacentHTML('beforeend','<div class="chip" id="eldChip">'+(S.elder?I.check+' الوضع المبسّط مفعّل - اضغط للإيقاف':'الوضع المبسّط: أزرار كبيرة وشاشة أوضح')+'</div>');
  d.querySelector('#eldChip').onclick=()=>{S.elder=!S.elder;save();applyElder();openDrawer()};
  $('#drawer').classList.add('open');$('#dback').classList.add('open')}
 function closeDrawer(){$('#drawer').classList.remove('open');$('#dback').classList.remove('open')}
@@ -815,21 +817,21 @@ function vTab(k){const H=HUBS[k];if(!H){vTab('salat');return}head(H[0],'#/');sho
  if(k==='more')moreChips(m);
  if(k==='salat'){npAdd(m);const sp=document.createElement('button');sp.className='ab';sp.style.cssText='display:block;width:100%;margin:2px 0 12px;padding:14px;font-size:1.05em;background:linear-gradient(135deg,#6d3a6f,#c0577f);color:#fff;border:0';sp.textContent='ابدأ الصلاة';sp.onclick=()=>go('#pray');m.appendChild(sp);const doy0=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const kqi=N&&N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
   if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const md2=D.walk[doy0%D.walk.length];const dk2=D.adhkar[doy0%D.adhkar.length];const wkey='wrd|'+today();const kc=document.createElement('div');kc.className='card kq elderhide fold';
-   kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">ورد اليوم<span class="car">▾</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">▶ استمع</button><div class="pos" style="margin-top:8px">${md2.title}</div>${paras((md2.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '))}<div class="dk" style="margin-top:8px">${dk2.dhikr}</div><div class="pos">${dk2.title}</div><div class="mj"><label><input type="checkbox" id="wrdChk"${S.mj[wkey]?' checked':''}><span>تمّ ورد اليوم ✓</span></label></div></div>`;
+   kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">ورد اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">${I.play}<span>استمع</span></button><div class="pos" style="margin-top:8px">${md2.title}</div>${paras((md2.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '))}<div class="dk" style="margin-top:8px">${dk2.dhikr}</div><div class="pos">${dk2.title}</div><div class="mj"><label><input type="checkbox" id="wrdChk"${S.mj[wkey]?' checked':''}><span>${I.check} تمّ ورد اليوم</span></label></div></div>`;
    m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip);
-   const stR=()=>{let el=m.querySelector('#streakChip');if(!el){el=document.createElement('div');el.id='streakChip';el.className='chip';el.style.cursor='default';m.insertBefore(el,kc.nextSibling)}const n2=(S.st&&S.st.n)||0;el.textContent=n2>0?('أيام متتالية: '+ar(n2)+' 🔥'):'ابدأ أول يوم في سلسلتك'};
+   const stR=()=>{let el=m.querySelector('#streakChip');if(!el){el=document.createElement('div');el.id='streakChip';el.className='chip';el.style.cursor='default';m.insertBefore(el,kc.nextSibling)}const n2=(S.st&&S.st.n)||0;el.innerHTML=n2>0?('أيام متتالية: '+ar(n2)+' '+I.flame):'ابدأ أول يوم في سلسلتك'};
    kc.querySelector('#wrdChk').onchange=e=>{S.mj[wkey]=e.target.checked;const t=today();S.st=S.st||{n:0,last:''};if(e.target.checked){if(S.st.last!==t){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.st.n=(S.st.last===y)?S.st.n+1:1;S.st.last=t}}else{S.st={n:0,last:''}}save();stR()};stR()}}
  if(k==='salat'&&Q&&Q.length){const dqq=[];Q.forEach(s2=>s2.qs.forEach(q2=>dqq.push({t:s2.title,q:q2})));
   const doy1=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const dqp=[];for(let x=0;x<3;x++)dqp.push(dqq[(doy1*3+x)%dqq.length]);
   const qc=document.createElement('div');qc.className='card fold elderhide';qc.style.marginTop='10px';
   const dDone=(S.dq&&S.dq.d===today())?S.dq.ok:null;
-  qc.innerHTML=`<h2>اختبار اليوم${dDone!==null?` <span class="pos" style="display:inline">${ar(dDone)} من ٣ ✓</span>`:''}<span class="car">▾</span></h2><div class="bd"></div>`;
+  qc.innerHTML=`<h2>اختبار اليوم${dDone!==null?` <span class="pos" style="display:inline">${ar(dDone)} من ٣ ${I.check}</span>`:''}<span class="car">${I.chev}</span></h2><div class="bd"></div>`;
   m.appendChild(qc);const qh=qc.querySelector('h2');qh.onclick=()=>qc.classList.toggle('open');
   const bd=qc.querySelector('.bd');
   if(dDone!==null){bd.innerHTML=`<p>أجبت صوابًا على ${ar(dDone)} من ٣ اليوم.</p>`;const b=document.createElement('button');b.className='ab sm';b.textContent='كل الاختبارات';b.onclick=()=>go('#quiz');bd.appendChild(b)}
   else{let qi=0,qok=0;
    const qdraw=()=>{bd.innerHTML='';
-    if(qi>=3){S.dq={d:today(),ok:qok};save();bd.innerHTML=`<p>نتيجتك: ${ar(qok)} من ${ar(3)}.</p><p>${qok===3?'ما شاء الله، أصبت كل الأسئلة.':'راجع الباب مرة أخرى بهدوء.'}</p>`;qh.innerHTML=`اختبار اليوم <span class="pos" style="display:inline">${ar(qok)} من ٣ ✓</span><span class="car">▾</span>`;const b=document.createElement('button');b.className='ab sm';b.textContent='كل الاختبارات';b.onclick=()=>go('#quiz');bd.appendChild(b);return}
+    if(qi>=3){S.dq={d:today(),ok:qok};save();bd.innerHTML=`<p>نتيجتك: ${ar(qok)} من ${ar(3)}.</p><p>${qok===3?'ما شاء الله، أصبت كل الأسئلة.':'راجع الباب مرة أخرى بهدوء.'}</p>`;qh.innerHTML=`اختبار اليوم <span class="pos" style="display:inline">${ar(qok)} من ٣ ${I.check}</span><span class="car">${I.chev}</span>`;const b=document.createElement('button');b.className='ab sm';b.textContent='كل الاختبارات';b.onclick=()=>go('#quiz');bd.appendChild(b);return}
     const it=dqp[qi];const c=document.createElement('div');c.className='card';c.style.boxShadow='none';
     c.innerHTML=`<div class="pos">${it.t} · سؤال ${ar(qi+1)} من ٣</div><div class="q">${it.q.q}</div>`;
     it.q.o.forEach((t,k2)=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;
@@ -844,11 +846,11 @@ function vTab(k){const H=HUBS[k];if(!H){vTab('salat');return}head(H[0],'#/');sho
  if(k==='adhkar'){const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
   const pool=D.walk.concat(D.fatiha).concat(D.salat);const md=pool[doy%pool.length];
   const mc=document.createElement('div');mc.className='card fold elderhide mnc';mc.style.marginTop='16px';
-  mc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">▾</span></h2><div class="bd"><div class="pos">${md.title}</div>${paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '))}</div>`;
+  mc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="pos">${md.title}</div>${paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '))}</div>`;
   m.appendChild(mc);mc.querySelector('h2').onclick=()=>mc.classList.toggle('open');
   const dk0=D.adhkar[doy%D.adhkar.length],dkk='dk|'+today();
   const dc=document.createElement('div');dc.className='card fold elderhide dkc';
-  dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">▾</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
+  dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
   m.appendChild(dc);dc.querySelector('h2').onclick=()=>dc.classList.toggle('open');
   dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()}}
  if(k==='adhkar')m.insertAdjacentHTML('beforeend','<div class="intro" style="margin-top:16px">المزيد من الأذكار (الصباح والمساء والنوم وغيرها) قادم بإذن الله.</div>');
