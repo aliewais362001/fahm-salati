@@ -156,6 +156,19 @@ body.hasbar main{padding-bottom:150px}
 .qbar{height:6px;border-radius:6px;background:var(--line);margin:8px 0 14px}.qbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--plum),var(--rose))}
 .pose{display:flex;justify-content:center;margin:2px 0 8px}.pose svg{width:116px;height:92px;stroke:var(--plum2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pose .gr{stroke:var(--line);stroke-width:2}
 .ph{margin:4px 0 12px}.ph img{width:100%;border-radius:14px;display:block}.pc{font-size:.68em;color:#8a7386;margin-top:4px;line-height:1.6}.pc a{color:inherit}
+
+.msf{direction:rtl;background:#fffdf6;border:1.5px solid #d9c58a;border-radius:14px;padding:12px 8px;margin:0 auto 12px;max-width:640px}
+.msf .ln{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;line-height:2}
+.msf .ln span{cursor:pointer}
+.msf .ln span.hl{background:#ffe9a8;border-radius:5px}
+.msf .shdr{border:1.5px solid #b89b4a;border-radius:10px;background:#fbf3dc;color:#6d4f16;text-align:center;font-weight:700;padding:5px 8px;margin:10px 2px 4px;font-size:1.02em}
+.msf .bsm{text-align:center;font-family:"Amiri",serif;font-size:1.25em;margin:2px 0 6px;color:#241a2b}
+.pgnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.pgnav .pno{font-size:.88em;color:var(--muted)}
+.sheetWrap{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;max-width:640px;margin:0 auto;border-radius:16px 16px 0 0;padding:16px 16px 20px;max-height:72vh;overflow:auto}
+.sheet .x{float:left;border:0;background:#f2edf4;border-radius:999px;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sheet .ay{font-family:"Amiri",serif;font-size:1.35em;line-height:2.1;margin-top:6px}
 </style></head><body>
 
 <!-- ================= START ================= -->
@@ -531,83 +544,19 @@ function vVideos(){head('حلقات عن الصلاة','#home');show(1);const m=
  done(m,'#home')}
 
 function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
- m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بالرسم العثماني، ومع كل آية تفسيرها المختصر من «تيسير الكريم الرحمن» للشيخ عبد الرحمن السعدي. اسمع الآيات بصوت الشيخ محمد صديق المنشاوي، واسمع التفسير بصوت الشيخ عبد الرحمن السبهان.</div>'+photoTag('quran'));
+ m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بصفحات المصحف المدني: اسحب لتقليب الصفحات، واضغط على أي آية لتقرأ تفسيرها من «المختصر في التفسير» وتسمعها بصوت المنشاوي.</div>'+photoTag('quran'));
  const q=document.createElement('input');q.className='q';q.placeholder='ابحث عن سورة...';m.appendChild(q);
- if(S.lastS&&MQ.find&&MQ.find(x=>x.n===S.lastS)){const cc2=document.createElement('div');cc2.className='chip';cc2.textContent='كمّل من حيث وقفت: '+MQ.find(x=>x.n===S.lastS).name;cc2.onclick=()=>go('#s/'+S.lastS);m.appendChild(cc2)}
+ {const cc2=document.createElement('div');cc2.className='chip';cc2.textContent='كمّل من حيث وقفت: صفحة '+ar(S.lastP||1);cc2.onclick=()=>go('#p/'+(S.lastP||1));m.appendChild(cc2)}
  {const tdn=Object.keys(S.tf||{}).length;if(tdn>0){const tdc=document.createElement('div');tdc.className='chip';tdc.style.cursor='default';tdc.textContent='سمعت التفسير: '+ar(tdn)+' من ١١٤';m.appendChild(tdc)}}
  const list=document.createElement('div');m.appendChild(list);
  const render=f=>{list.innerHTML='';const N=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');const fn=N(f);MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
    if(fn&&!N(nm).includes(fn)&&!N(s.name).includes(fn))return;
    const e=document.createElement('div');e.className='srow2';
    e.innerHTML=`<span class="sn">${ar(s.n)}</span><b>${nm}${S.tf&&S.tf[s.n]?' <span style="color:#2e7d32">${I.check}</span>':''}</b><small>${ar(s.count)} آية</small>`;
-   e.onclick=()=>go('#s/'+s.n);list.appendChild(e)})};
+   e.onclick=()=>go('#p/'+SPAGE[s.n]);list.appendChild(e)})};
  q.oninput=()=>render(q.value.trim());render('')}
 
 window.TX=null;fetch('tafix.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{window.TX=j}).catch(()=>{});window.TM=null;fetch('tafmap.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{window.TM=j}).catch(()=>{});
-function vSurah(n){n=+n;S.lastS=n;save();show(1);const m=$('#m');
- head('سورة '+MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,''),'#quran');
- if(SC[n])return drawSurah(n);
- m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">جاري التحميل...</div>';
- const ci=Math.floor((n-1)/10);
- fetch(({0:'52-',1:'53-',2:'54-'}[ci]||'')+'d_c'+String(ci).padStart(2,'0')+'.json').then(r=>r.json()).then(d=>{SC=d;drawSurah(n)}).catch(()=>{m.innerHTML='<div class="card" style="text-align:center">تعذر التحميل، تحقق من الاتصال ثم أعد المحاولة</div>'})}
-function drawSurah(n){const d=SC[n],m=$('#m');m.innerHTML='';stopA();const sname2=MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
- if(d.basmala)m.insertAdjacentHTML('beforeend','<div class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>');
- const pb=document.createElement('button');pb.className='ab';pb.style.cssText='display:block;margin:0 auto 14px';pBtn(pb,0,'تشغيل السورة كاملة');
- pb.onclick=()=>{
-  if(playing===pb){stopA();pBtn(pb,0,'تشغيل السورة كاملة');return}
-  stopA();playing=pb;ppBtn(b,1,'إيقاف');let i=0;
-  const sname=MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
-  const step=()=>{
-   if(playing!==pb)return;
-   if(i>=d.ayahs.length){pBtn(pb,0,'تشغيل السورة كاملة');playing=null;return}
-   const a=d.ayahs[i];i++;
-   const tf=(a.k!=null&&window.TM)?TM[n+'-'+a.k]:null;
-   A.src=aud(n,a.n);ms('سورة '+sname+' - آية '+a.n);
-   A.onended=()=>{if(playing!==pb)return;if(tf){A.src=cu(tf);ms('تفسير آية '+a.n+' - سورة '+sname);A.onended=step;A.play().catch(()=>step())}else step()};
-   A.play().catch(()=>{if(playing===pb){toast('تعذر التشغيل');pBtn(pb,0,'تشغيل السورة كاملة');playing=null}})};
-  step()};
- m.appendChild(pb);
- let hasTf=false;for(const a of d.ayahs){if(a.k!=null&&window.TM&&TM[n+'-'+a.k]){hasTf=true;break}}
- if(hasTf){const ptf=document.createElement('button');ptf.className='ab sm';ptf.style.cssText='display:block;margin:-6px auto 14px';pBtn(ptf,0,'تشغيل التفسير كاملًا');
-  ptf.onclick=()=>{
-   if(playing===ptf){stopA();pBtn(ptf,0,'تشغيل التفسير كاملًا');return}
-   stopA();playing=ptf;pBtn(ptf,1,'إيقاف');let i=0;
-   const step=()=>{if(playing!==ptf)return;
-    while(i<d.ayahs.length){const a=d.ayahs[i];i++;const tf=(a.k!=null&&window.TM)?TM[n+'-'+a.k]:null;
-     if(tf){A.src=cu(tf);ms('تفسير آية '+a.n+' - سورة '+sname2);A.onended=step;A.play().catch(()=>step());return}}
-    pBtn(ptf,0,'تشغيل التفسير كاملًا');playing=null;S.tf=S.tf||{};S.tf[n]=1;save();toast('سمعت تفسير السورة')};
-   step()};
-  m.appendChild(ptf)}
- {const sb=document.createElement('button');sb.className='ab sm';sb._lbl='تفسير السورة بصوت الشيخ السبهان';pBtn(sb,0,sb._lbl);sb.style.cssText='display:block;margin:-6px auto 6px';
-  const nt=document.createElement('div');nt.className='src';nt.style.cssText='text-align:center;margin:0 0 14px';nt.textContent='قراءة الشيخ عبد الرحمن السبهان لتفسير السعدي. المصدر: موقع islamhouse.com (مؤسسة تحبير). تُبَثّ مباشرة وتحتاج اتصالًا بالإنترنت.';
-  sb.onclick=()=>{if(playing===sb){stopA();return}
-   if(!navigator.onLine){toast('هذه القراءة تحتاج اتصالًا بالإنترنت');return}
-   stopA();playing=sb;spBtn(b,1,'إيقاف');A.src='https://d1.islamhouse.com/data/ar/ih_sounds/chain/Tafceer_Saadi_Al-Ahmad/ar_'+String(n).padStart(3,'0')+'_Tafceer_Saadi_Al-Ahmad.mp3';ms('تفسير سورة '+sname2+' - الشيخ السبهان');
-   A.onended=()=>{if(playing===sb){stopA();S.tf=S.tf||{};S.tf[n]=1;save();toast('سمعت تفسير السورة')}};A.play().catch(()=>{toast('تعذر التشغيل، تحقق من الاتصال');if(playing===sb)stopA()})};
-  m.appendChild(sb);m.appendChild(nt)}
- if(!document.getElementById('rpcss')){const st=document.createElement('style');st.id='rpcss';st.textContent='.card{scroll-margin-top:62px}.card.rp{outline:3px solid var(--rose);outline-offset:-3px;position:relative}.card.rp::before{content:"آخر موضع";position:absolute;top:-11px;right:14px;background:var(--rose);color:#fff;font-size:.75em;padding:1px 10px;border-radius:999px}';document.head.appendChild(st)}
- const cards={};const mark=an=>{S.rp=S.rp||{};if(S.rp[n]===an)return;S.rp[n]=an;save();Object.keys(cards).forEach(k=>cards[k].classList.toggle('rp',+k===an))};
- if(S.rp&&S.rp[n]>1&&d.ayahs.some(x=>x.n===S.rp[n])){const rb=document.createElement('button');rb.className='ab sm';rb.style.cssText='display:block;margin:0 auto 14px';rb.innerHTML=I.book+'<span>متابعة من آخر موضع: الآية '+ar(S.rp[n])+'</span>';rb.onclick=()=>{const c2=cards[S.rp[n]];if(c2)c2.scrollIntoView({behavior:'smooth',block:'center'})};m.appendChild(rb)}
- d.ayahs.forEach(a=>{const c=document.createElement('div');c.className='card';
-  let h=`<div class="ay">${a.q} <span style="color:var(--rose);font-size:.7em">﴿${ar(a.n)}﴾</span></div>`;
-  h+=`<div class="row"><button class="ab" data-p>${I.play}<span>استمع</span></button> <button class="ab sm" data-sh>${I.share}<span>مشاركة</span></button></div>`;
-  if(a.k!=null){const t=(window.TX&&TX[n+'-'+a.k])||d.taf[String(a.k)];
-   if(a.k!==a.n)h+=`<div class="note">تفسيرها مجمّع مع ما قبلها (من الآية ${ar(a.k)})</div>`;
-   if(window.TM&&TM[n+'-'+a.k])h+=`<div class="row"><button class="ab sm" data-tf>${I.play}<span>استمع للتفسير</span></button></div>`;
-   h+=`<div class="tf">${paras(t)}</div>`}
-  else h+=`<div class="note">لا يوجد تفسير مستقل لهذه الآية في المصدر</div>`;
-  h+='<div class="src">التفسير: تيسير الكريم الرحمن - الشيخ عبد الرحمن بن ناصر السعدي</div>';
-  c.innerHTML=h;
-  const b=c.querySelector('[data-p]');
-  b.onclick=()=>{mark(a.n);if(playing===b){stopA()}else playOne(aud(n,a.n),b)};
-  const tb=c.querySelector('[data-tf]');if(tb){tb._t=tb.innerHTML;tb.onclick=()=>{mark(a.n);playClip(tb,TM[n+'-'+a.k])}}
-  c.querySelector('[data-sh]').onclick=()=>{const txt=a.q+' ﴿'+ar(a.n)+'﴾ - سورة '+sname2+' | فاهم صلاتي: '+location.origin+location.pathname+'#s/'+n;
-   if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('تم نسخ الآية للمشاركة')}};
-  cards[a.n]=c;m.appendChild(c)});
- if(S.rp&&cards[S.rp[n]])cards[S.rp[n]].classList.add('rp');
- if(window._rpL)window.removeEventListener('scroll',window._rpL);let rt=null;window._rpL=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!document.body.contains(m)||location.hash!=='#s/'+n)return;let ck=0;for(const k of Object.keys(cards)){const r=cards[k].getBoundingClientRect();if(r.top<=140)ck=+k;else break}if(ck>1)mark(ck)},1500)};window.addEventListener('scroll',window._rpL,{passive:true});
- done(m,'#quran')}
-
 function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m');m.innerHTML='';
  const t=D.mujaz,td=today();
  const iv=document.createElement('div');iv.className='intro';iv.innerHTML=t.note;
@@ -630,7 +579,7 @@ function vSources(){head('المصادر والشكر','#home');show(1);const m=
  <p><b>معاني الصلاة وأذكارها:</b> كتاب «أول مرة أصلي» للدكتور خالد أبوشادي، وهو تيسير لمعاني من روائع ابن القيم، باقتباسات قصيرة موثقة بأرقام صفحاتها وخلاصات أمينة.</p>
  <p><b>التزكية والخشوع في الوضوء والصلاة:</b> «مختصر منهاج القاصدين» للإمام ابن قدامة، تحقيق طارق بن عبد الواحد، دار الحجاز 1441هـ، بخلاصات أمينة موثقة بأرقام صفحاتها.</p>
  <p><b>الاستماع:</b> المعاني والأذكار بصوت علي عويس، وآيات القرآن بصوت الشيخ محمد صديق المنشاوي.</p>
- <p><b>تفسير القرآن:</b> «تيسير الكريم الرحمن في تفسير كلام المنان» للشيخ عبد الرحمن بن ناصر السعدي رحمه الله.</p>
+ <p><b>تفسير القرآن:</b> «المختصر في التفسير» من إصدارات مركز تفسير للدراسات القرآنية.</p>
  <p><b>نص القرآن:</b> بالرسم العثماني (مصدر مفتوح: api.alquran.cloud).</p>
  <p><b>التلاوة الصوتية:</b> الشيخ محمد صديق المنشاوي (everyayah.com).</p>
  <p style="font-size:.85em;color:var(--muted)">الأحاديث منسوبة إلى مصادرها كما وردت في الكتاب. إن وجدت ملاحظة على أي معنى فراسل الدعم الفني من صفحة البداية.</p></div>`);
@@ -750,7 +699,7 @@ function vSearch(q){head('بحث: '+q,'#home');show(1);const m=$('#m');m.innerHT
  const add=(t,fn)=>{n++;const c=document.createElement('div');c.className='chip';c.textContent=t;c.onclick=fn;m.appendChild(c)};
  const nq=t=>t.replace(/[ً-ٰٟـٖ-ۭ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
  const q2=nq(q);
- MQ.forEach(x=>{if(nq(x.name).includes(q2))add(x.name,()=>go('#s/'+x.n))});
+ MQ.forEach(x=>{if(nq(x.name).includes(q2))add(x.name,()=>go('#p/'+SPAGE[x.n]))});
  if(D){D.walk.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من رحلة الصلاة: '+e.title,()=>go('#walk'))});
   D.mistakes.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من أخطاء شائعة: '+e.title,()=>go('#mistakes'))})}
  P2.forEach(e=>{if(nq(e.title+(e.meaning||'')).includes(q2))add(e.title,()=>go('#p2'))});
@@ -854,6 +803,58 @@ function vTab(k){const H=HUBS[k];if(!H){vTab('salat');return}head(H[0],'#/');sho
  if(k==='adhkar')m.insertAdjacentHTML('beforeend','<div class="intro" style="margin-top:16px">المزيد من الأذكار (الصباح والمساء والنوم وغيرها) قادم بإذن الله.</div>');
 }
 
+
+/* ---------- mushaf page viewer ---------- */
+const SPAGE={"1":1,"2":2,"3":50,"4":77,"5":106,"6":128,"7":151,"8":177,"9":187,"10":208,"11":221,"12":235,"13":249,"14":255,"15":262,"16":267,"17":282,"18":293,"19":305,"20":312,"21":322,"22":332,"23":342,"24":350,"25":359,"26":367,"27":377,"28":385,"29":396,"30":404,"31":411,"32":415,"33":418,"34":428,"35":434,"36":440,"37":446,"38":453,"39":458,"40":467,"41":477,"42":483,"43":489,"44":496,"45":499,"46":502,"47":507,"48":511,"49":515,"50":518,"51":520,"52":523,"53":526,"54":528,"55":531,"56":534,"57":537,"58":542,"59":545,"60":549,"61":551,"62":553,"63":554,"64":556,"65":558,"66":560,"67":562,"68":564,"69":566,"70":568,"71":570,"72":572,"73":574,"74":575,"75":577,"76":578,"77":580,"78":582,"79":583,"80":585,"81":586,"82":587,"83":587,"84":589,"85":590,"86":591,"87":591,"88":592,"89":593,"90":594,"91":595,"92":595,"93":596,"94":596,"95":597,"96":597,"97":598,"98":598,"99":599,"100":599,"101":600,"102":600,"103":601,"104":601,"105":601,"106":602,"107":602,"108":602,"109":603,"110":603,"111":603,"112":604,"113":604,"114":604};
+let PG={},PGF={};
+function pgFile(p){return 'pg/pg'+String(Math.floor((p-1)/20)+1).padStart(2,'0')+'.json'}
+function pgLoad(p){const f=pgFile(p);if(!PG[f])PG[f]=fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});return PG[f].then(d=>d.pages.find(x=>x.p===p))}
+function pgFont(p){p=+p;if(!PGF[p]){const f=new FontFace('pgf'+p,"url(https://cdn.jsdelivr.net/gh/quran/quran.com-frontend-next@master/public/fonts/quran/hafs/v1/woff2/p"+p+".woff2)");PGF[p]=f.load().then(ff=>{document.fonts.add(ff);return ff}).catch(()=>null)}return PGF[p]}
+function vPage(p){p=+p||1;if(p<1)p=1;if(p>604)p=604;S.lastP=p;save();show(1);
+ head('القرآن - صفحة '+ar(p),'#quran');const m=$('#m');m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">جاري تحميل الصفحة...</div>';
+ Promise.all([pgLoad(p),pgFont(p)]).then(rs=>{const d=rs[0];if(!d)throw 0;drawPage(m,d)}).catch(()=>{m.innerHTML='<div class="card" style="text-align:center">تعذر التحميل، تحقق من الاتصال ثم أعد المحاولة</div>'})}
+function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
+ const nav=document.createElement('div');nav.className='pgnav';
+ const nx=document.createElement('button');nx.className='ab sm';nx.innerHTML=I.chevR+'<span>التالية</span>';nx.onclick=()=>{if(p<604)go('#p/'+(p+1))};
+ const pv=document.createElement('button');pv.className='ab sm';pv.innerHTML='<span>السابقة</span>'+I.chevL;pv.onclick=()=>{if(p>1)go('#p/'+(p-1))};
+ const mid=document.createElement('span');mid.className='pno';mid.textContent='صفحة '+ar(p)+' من ٦٠٤';
+ nav.append(nx,mid,pv);m.appendChild(nav);
+ const msf=document.createElement('div');msf.className='msf';
+ const lines={};const starts=[];
+ d.v.forEach(v=>{if(v.a===1)starts.push([v.s,v.w[0][1]]);v.w.forEach(w=>{(lines[w[1]]=lines[w[1]]||[]).push({c:w[0],t:w[2],r:v.s+':'+v.a})})});
+ const hdr={},bsm={};
+ starts.forEach(([s,L])=>{if(s===9){hdr[L-1]=s}else if(s===1&&L===2){hdr[L-1]=s}else{hdr[L-2]=s;bsm[L-1]=1}});
+ for(let i=1;i<=15;i++){
+  if(hdr[i]){const s=hdr[i];const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===s).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
+  if(bsm[i]){const b=document.createElement('div');b.className='bsm';b.textContent='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';msf.appendChild(b)}
+  if(!lines[i])continue;
+  const ln=document.createElement('div');ln.className='ln';
+  lines[i].forEach(w=>{const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
+  msf.appendChild(ln)}
+ msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp)return;
+  msf.querySelectorAll('span.hl').forEach(x=>x.classList.remove('hl'));
+  msf.querySelectorAll('span[data-r="'+sp.dataset.r+'"]').forEach(x=>x.classList.add('hl'));
+  openAyah(d,sp.dataset.r)});
+ let tx0=0;msf.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+ msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx<-45&&p<604)go('#p/'+(p+1));else if(dx>45&&p>1)go('#p/'+(p-1))},{passive:true});
+ m.appendChild(msf);
+ done(m,'#quran')}
+function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
+ const sn=MQ.find(x=>x.n===v.s).name.replace(/^سُورَةُ /,'');
+ const w=document.createElement('div');w.className='sheetWrap';
+ w.innerHTML='<div class="sheet"><button class="x" aria-label="إغلاق">'+I.x+'</button>'
+ +'<div class="ay">'+v.q+' <span style="color:var(--rose);font-size:.7em">﴿'+ar(v.a)+'﴾</span></div>'
+ +'<div class="row" style="display:flex;gap:8px;margin:8px 0"><button class="ab" data-p>'+I.play+'<span>استمع للآية</span></button> <button class="ab sm" data-sh>'+I.share+'<span>مشاركة</span></button></div>'
+ +((window.TM&&TM[v.s+'-'+v.a])?'<div class="row" style="margin:8px 0"><button class="ab sm" data-tf>'+I.play+'<span>استمع للتفسير</span></button></div>':'')
+ +'<div class="tf">'+paras(v.t)+'</div>'
+ +'<div class="src">التفسير: «المختصر في التفسير» - مركز تفسير للدراسات القرآنية</div></div>';
+ w.onclick=e=>{if(e.target===w)w.remove()};
+ w.querySelector('.x').onclick=()=>w.remove();
+ const pb=w.querySelector('[data-p]');pb.onclick=()=>{if(playing===pb){stopA()}else playOne(aud(v.s,v.a),pb)};
+ w.querySelector('[data-sh]').onclick=()=>{const txt=v.q+' ﴿'+ar(v.a)+'﴾ - سورة '+sn+' | فاهم صلاتي: '+location.origin+location.pathname+'#p/'+pg.p;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('تم نسخ الآية للمشاركة')}};
+ const tf=w.querySelector('[data-tf]');if(tf){tf._t=tf.innerHTML;tf.onclick=()=>playClip(tf,TM[v.s+'-'+v.a])}
+ document.body.appendChild(w)}
+
 /* ---------- router ---------- */
 function route(){stopA();hideBar();const h=location.hash;
  if(!h||h==='#/'||h==='#start'){document.body.classList.remove('tb');show(0);return}
@@ -862,7 +863,7 @@ function route(){stopA();hideBar();const h=location.hash;
  if(h.startsWith('#t/'))vTab(h.slice(3));else if(h==='#home')vTab('salat');else if(h==='#walk')vWalk();else if(h==='#fatiha')vFatiha();
  else if(h==='#adhkar')vAdhkar();else if(h==='#salat')vSalat();else if(h==='#mistakes')vMistakes();
  else if(h==='#quran')vQuran();else if(h==='#before')vBefore();else if(h==='#wudu')vWudu();else if(h==='#pray')vPray();else if(h==='#sahw')vSahw();else if(h==='#videos')vVideos();else if(h==='#mujaz')vMujaz();
- else if(h==='#sources')vSources();else if(h==='#p2')vP2();else if(h.startsWith('#p2/'))vP2(h.slice(4));else if(h==='#times')vTimes();else if(h==='#review')vReview();else if(h==='#quiz')vQuiz();else if(h.startsWith('#quiz/'))vQuiz(h.slice(6));else if(h.startsWith('#s/'))vSurah(h.slice(3));else if(h.startsWith('#q='))vSearch(decodeURIComponent(h.slice(3)));
+ else if(h==='#sources')vSources();else if(h==='#p2')vP2();else if(h.startsWith('#p2/'))vP2(h.slice(4));else if(h==='#times')vTimes();else if(h==='#review')vReview();else if(h==='#quiz')vQuiz();else if(h.startsWith('#quiz/'))vQuiz(h.slice(6));else if(h.startsWith('#p/'))vPage(h.slice(3));else if(h.startsWith('#s/'))vPage(SPAGE[+h.slice(3)]||1);else if(h.startsWith('#q='))vSearch(decodeURIComponent(h.slice(3)));
  else vTab('salat')}
 
 /* ---------- start screen buttons ---------- */
