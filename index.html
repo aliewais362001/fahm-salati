@@ -932,7 +932,7 @@ function drawHl(){const msf=document.querySelector('.msf');if(!msf)return;msf.qu
  const R=msf.getBoundingClientRect();const by=new Map();
  msf.querySelectorAll('span[data-r="'+msf._hl+'"]').forEach(sp=>{const ln=sp.parentNode;const r=sp.getBoundingClientRect();const o=by.get(ln)||{l:1e9,r:-1e9};o.l=Math.min(o.l,r.left);o.r=Math.max(o.r,r.right);by.set(ln,o)});
  by.forEach((o,ln)=>{const lr=ln.getBoundingClientRect();const d=document.createElement('div');d.className='hlb';
-  d.style.cssText='left:'+(o.l-R.left-5)+'px;width:'+(o.r-o.l+10)+'px;top:'+(lr.top-R.top-lr.height*.1)+'px;height:'+(lr.height*1.2)+'px';msf.appendChild(d)})}
+  d.style.cssText='left:'+(o.l-R.left-5)+'px;width:'+(o.r-o.l+10)+'px;top:'+(lr.top-R.top-lr.height*.2)+'px;height:'+(lr.height*1.3)+'px';msf.appendChild(d)})}
 function layoutPage(){const msf=document.querySelector('.msf');if(!msf||!document.body.classList.contains('pgv'))return;const m=msf.parentNode,p=+msf.dataset.p;
  const hd=document.querySelector('header'),tb=document.getElementById('tabbar');
  const avail=innerHeight-hd.offsetHeight-(tb&&getComputedStyle(tb).display!=='none'?tb.offsetHeight:0);
