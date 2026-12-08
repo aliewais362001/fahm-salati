@@ -848,7 +848,7 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
  m.appendChild(msf);
  const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span>'+ar(p)+'</span>';m.appendChild(pf);
  requestAnimationFrame(()=>{const W=msf.clientWidth-16;
-  msf.querySelectorAll('.ln').forEach(ln=>{const w0=ln.scrollWidth;if(w0>0){const f=Math.min(1.18,Math.max(.85,W/w0));ln.style.fontSize=f.toFixed(3)+'em'}})})}
+  msf.querySelectorAll('.ln').forEach(ln=>{const w0=ln.scrollWidth;if(w0>0){const f=Math.min(1.45,Math.max(.9,W/w0));ln.style.fontSize=f.toFixed(3)+'em'}})})}
 function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
  const sn=MQ.find(x=>x.n===v.s).name.replace(/^سُورَةُ /,'');
  const w=document.createElement('div');w.className='sheetWrap';
