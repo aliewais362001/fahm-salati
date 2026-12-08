@@ -174,19 +174,17 @@ body.hasbar main{padding-bottom:150px}
 .sheet .ay{font-family:"Amiri",serif;font-size:1.35em;line-height:2.1;margin-top:6px}
 
 body.pgv{overflow:hidden}body.pgv main{padding:0!important}
-body.pgv #m{padding:0 9px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
-body.pgv .msf{border:0;background:none;padding:0;margin:0;max-width:none;box-sizing:border-box;border-radius:0;overflow:visible;flex:none}
+body.pgv #m{padding:0 12px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
+body.pgv .msf{border:0;background:none;padding:0;margin:0 12px;max-width:none;box-sizing:border-box;border-radius:0;overflow:visible;flex:none}
+body.pgv.bars0 header{display:none}body.pgv.bars0 #tabbar{display:none!important}
 body.pgv .mhdr{margin:2px 6px 0;font-size:.8em;flex:none;line-height:1.5}
 body.pgv .msf .ln span{word-spacing:0}
-body.pgv .msf .ln{position:relative}
-body.pgv .msf .ln[data-rm]::after{content:attr(data-rm);position:absolute;right:-9px;width:9px;top:50%;transform:translateY(-50%);text-align:center;font-family:"Amiri",serif;color:#2f7a5b;line-height:1}
-body.pgv .msf .ln.rmh::after{font-size:15px}
-body.pgv .msf .ln.rmq::after{font-size:8px;writing-mode:vertical-rl;font-weight:700;height:auto}
 body.pgv .msf .shdr{font-family:"Amiri",serif}
 body.pgv .msf .shdr{padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 body.pgv .pfoot{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 4px;height:26px}
 .pfoot .pn{border:2px solid #2f7a5b;border-radius:4px;min-width:36px;text-align:center;padding:0 8px;line-height:19px;background:#fff;color:#2b2b2b;font-size:.8em}
 .pfoot .orn{width:36px;height:22px}
+.ixt{display:flex;gap:6px;margin:0 0 10px}.ixt button{flex:1;border:1px solid var(--line);background:#fff;color:var(--plum);border-radius:12px;padding:9px 4px;font:inherit;font-weight:700}.ixt button.on{background:var(--plum);color:#fff}
 </style></head><body>
 
 <!-- ================= START ================= -->
@@ -567,7 +565,19 @@ function vQuran(){head('القرآن مع التفسير','#home');show(1);const
  {const cc2=document.createElement('div');cc2.className='chip';cc2.textContent='كمّل من حيث وقفت: صفحة '+ar(S.lastP||1);cc2.onclick=()=>go('#p/'+(S.lastP||1));m.appendChild(cc2)}
  {const tdn=Object.keys(S.tf||{}).length;if(tdn>0){const tdc=document.createElement('div');tdc.className='chip';tdc.style.cursor='default';tdc.textContent='سمعت التفسير: '+ar(tdn)+' من ١١٤';m.appendChild(tdc)}}
  const list=document.createElement('div');m.appendChild(list);
- const render=f=>{list.innerHTML='';const N=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');const fn=N(f);MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
+ const RUBS=[[1,1,1],[5,2,26],[7,2,44],[9,2,60],[11,2,75],[14,2,92],[17,2,106],[19,2,124],[22,2,142],[24,2,158],[27,2,177],[29,2,189],[32,2,203],[34,2,219],[37,2,233],[39,2,243],[42,2,253],[44,2,263],[46,2,272],[49,2,283],[51,3,15],[54,3,33],[56,3,52],[59,3,75],[62,3,93],[64,3,113],[67,3,133],[69,3,153],[72,3,171],[74,3,186],[77,4,1],[79,4,12],[82,4,24],[84,4,36],[87,4,58],[89,4,74],[92,4,88],[94,4,100],[97,4,114],[100,4,135],[102,4,148],[104,4,163],[106,5,1],[109,5,12],[112,5,27],[114,5,41],[117,5,51],[119,5,67],[121,5,82],[124,5,97],[126,5,109],[129,6,13],[132,6,36],[134,6,59],[137,6,74],[140,6,95],[142,6,111],[144,6,127],[146,6,141],[148,6,151],[151,7,1],[154,7,31],[156,7,47],[158,7,65],[162,7,88],[164,7,117],[167,7,142],[170,7,156],[173,7,171],[175,7,189],[177,8,1],[179,8,22],[182,8,41],[184,8,61],[187,9,1],[189,9,19],[192,9,34],[194,9,46],[196,9,60],[199,9,75],[201,9,93],[204,9,111],[206,9,122],[209,10,11],[212,10,26],[214,10,53],[217,10,71],[219,10,90],[222,11,6],[224,11,24],[226,11,41],[228,11,61],[231,11,84],[233,11,108],[236,12,7],[238,12,30],[242,12,53],[244,12,77],[247,12,101],[249,13,5],[252,13,19],[254,13,35],[256,14,10],[259,14,28],[262,15,1],[264,15,49],[267,16,1],[270,16,30],[272,16,51],[275,16,75],[277,16,90],[280,16,111],[282,17,1],[284,17,23],[287,17,50],[289,17,70],[292,17,99],[295,18,17],[297,18,32],[299,18,51],[302,18,75],[304,18,99],[306,19,22],[309,19,59],[312,20,1],[315,20,55],[317,20,83],[319,20,111],[322,21,1],[324,21,29],[326,21,51],[329,21,83],[332,22,1],[334,22,19],[336,22,38],[339,22,60],[342,23,1],[344,23,36],[347,23,75],[350,24,1],[352,24,21],[354,24,35],[356,24,53],[359,25,1],[362,25,21],[364,25,53],[367,26,1],[369,26,52],[371,26,111],[374,26,181],[377,27,1],[379,27,27],[382,27,56],[384,27,82],[386,28,12],[389,28,29],[392,28,51],[394,28,76],[396,29,1],[399,29,26],[402,29,46],[404,30,1],[407,30,31],[410,30,54],[413,31,22],[415,32,11],[418,33,1],[420,33,18],[422,33,31],[425,33,51],[426,33,60],[429,34,10],[431,34,24],[433,34,46],[436,35,15],[439,35,41],[442,36,28],[444,36,60],[446,37,22],[449,37,83],[451,37,145],[454,38,21],[456,38,52],[459,39,8],[462,39,32],[464,39,53],[467,40,1],[469,40,21],[472,40,41],[474,40,66],[477,41,9],[479,41,25],[482,41,47],[484,42,13],[486,42,27],[488,42,51],[491,43,24],[493,43,57],[496,44,17],[499,45,12],[502,46,1],[505,46,21],[507,47,10],[510,47,33],[513,48,18],[515,49,1],[517,49,14],[519,50,27],[522,51,31],[524,52,24],[526,53,26],[529,54,9],[531,55,1],[534,56,1],[536,56,75],[539,57,16],[542,58,1],[544,58,14],[547,59,11],[550,60,7],[553,62,1],[554,63,4],[558,65,1],[560,66,1],[562,67,1],[564,68,1],[566,69,1],[569,70,19],[572,72,1],[575,73,20],[577,75,1],[579,76,19],[582,78,1],[585,80,1],[587,82,1],[589,84,1],[591,87,1],[594,90,1],[596,94,1],[599,100,9]];
+ const JZP=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+ const JN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+ const QN=['','ربع','نصف','ثلاثة أرباع'];
+ let mode='s';
+ const tabs=document.createElement('div');tabs.className='ixt';[['s','السور'],['j','الأجزاء'],['h','الأحزاب'],['r','الأرباع']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{mode=k;q.style.display=k==='s'?'':'none';render(q.value.trim())};tabs.appendChild(b)});m.insertBefore(tabs,q);
+ const sname=n=>MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
+ const ixRow=(num,title,sub,pg)=>{const e=document.createElement('div');e.className='srow2';e.innerHTML='<span class="sn">'+num+'</span><b>'+title+'</b><small>'+sub+'</small>';e.onclick=()=>go('#p/'+pg);list.appendChild(e)};
+ const render=f=>{list.innerHTML='';tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===mode));
+  if(mode==='j'){JZP.forEach((pg,i)=>{const r=RUBS.find(x=>x[0]>=pg)||RUBS[0];ixRow(ar(i+1),'الجزء '+JN[i],'صفحة '+ar(pg),pg)});return}
+  if(mode==='h'){for(let h=0;h<60;h++){const r=RUBS[h*4];ixRow(ar(h+1),'الحزب '+ar(h+1),sname(r[1])+' '+ar(r[2])+' · صفحة '+ar(r[0]),r[0])}return}
+  if(mode==='r'){RUBS.forEach((r,i)=>{const h=Math.floor(i/4)+1,q4=i%4;ixRow(ar(i+1),(q4?QN[q4]+' الحزب ':'بداية الحزب ')+ar(h),sname(r[1])+' '+ar(r[2])+' · صفحة '+ar(r[0]),r[0])});return}
+  const N=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');const fn=N(f);MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
    if(fn&&!N(nm).includes(fn)&&!N(s.name).includes(fn))return;
    const e=document.createElement('div');e.className='srow2';
    e.innerHTML=`<span class="sn">${ar(s.n)}</span><b>${nm}${S.tf&&S.tf[s.n]?' <span style="color:#2e7d32">${I.check}</span>':''}</b><small>${ar(s.count)} آية</small>`;
@@ -848,15 +858,17 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
  const lines={};const starts=[];
  d.v.forEach(v=>{if(v.a===1)starts.push([v.s,v.w[0][1]]);v.w.forEach((w,wi)=>{(lines[w[1]]=lines[w[1]]||[]).push({c:w[0],t:w[2],r:v.s+':'+v.a,rb:wi===0?(RB[v.s+':'+v.a]||0):0})})});
  const hdr={},bsm={};
- starts.forEach(([s,L])=>{if(s===1||s===9){hdr[Math.max(1,L-1)]=s}else{hdr[Math.max(1,L-2)]=s;bsm[L-1]=1}});
+ const TB={"498":45,"366":26,"376":27,"414":32,"417":33,"76":4,"525":53,"341":23,"349":24,"445":37,"452":38,"506":47,"331":22,"207":10,"584":80,"548":60,"555":64,"557":65};
+ starts.forEach(([s,L])=>{if(s===1||s===9){hdr[Math.max(1,L-1)]=s}else{if(L>2)hdr[L-2]=s;bsm[L-1]=1}});
  for(let i=1;i<=15;i++){
   if(hdr[i]){const s=hdr[i];const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===s).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
   if(bsm[i]){const b=document.createElement('div');b.className='bsm';b.textContent='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';msf.appendChild(b)}
   if(!lines[i])continue;
   const ln=document.createElement('div');ln.className='ln';ln.style.fontFamily='pgf'+p;
-  lines[i].forEach((w,wi)=>{if(w.rb&&!ln.dataset.rm){const q=w.rb%4;ln.dataset.rm=q===1?'\u06de':q===2?'ربع':q===3?'نصف':'ثلاثة أرباع';ln.classList.add(q===1?'rmh':'rmq')}if(wi)ln.appendChild(document.createTextNode(' '));const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
+  lines[i].forEach((w,wi)=>{if(wi)ln.appendChild(document.createTextNode(' '));const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
   msf.appendChild(ln)}
- msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp)return;
+ if(TB[p]){const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===TB[p]).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
+ msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp){document.body.classList.toggle('bars0');requestAnimationFrame(()=>{layoutPage();requestAnimationFrame(layoutPage)});return}
   msf.querySelectorAll('span.hl').forEach(x=>x.classList.remove('hl'));
   msf.querySelectorAll('span[data-r="'+sp.dataset.r+'"]').forEach(x=>x.classList.add('hl'));
   openAyah(d,sp.dataset.r)});
@@ -877,7 +889,7 @@ function layoutPage(){const msf=document.querySelector('.msf');if(!msf||!documen
  lns.forEach(l=>{l.style.height=slot+'px';l.style.lineHeight=slot+'px'});
  msf.querySelectorAll('.shdr').forEach(e=>{e.style.height=slot*.8+'px';e.style.lineHeight=slot*.8+'px';e.style.margin=slot*.1+'px 0'});
  msf.querySelectorAll('.bsm').forEach(e=>{e.style.height=slot+'px';e.style.lineHeight=slot+'px';e.style.margin='0'});
- msf.style.paddingInline='0';const W0=msf.clientWidth-2;
+ msf.style.paddingInline='2px';const W0=msf.clientWidth-4;
  const base=parseFloat(getComputedStyle(msf).fontSize)||18;
  const fit=W=>{const ms=lns.map(ln=>{ln.style.fontSize='1em';ln.style.wordSpacing='0';ln.style.textAlign='right';const r=document.createRange();r.selectNodeContents(ln);return r.getBoundingClientRect().width});
   const fs=ms.map(w=>w>0?W/w:1);const so=fs.slice().sort((a,b)=>a-b);const med=so[Math.floor(so.length/2)];
@@ -888,7 +900,7 @@ function layoutPage(){const msf=document.querySelector('.msf');if(!msf||!documen
    if(p<=2){ln.style.textAlign='center';return}
    const n=ln.querySelectorAll('span').length-1;const gap=W-w0*s;if(n>0)ln.style.wordSpacing=(gap/n).toFixed(2)+'px'});return smax};
  let W=W0;let smax=fit(W);const maxPx=slot/1.45;
- if(smax*base>maxPx){W=W0*maxPx/(smax*base);msf.style.paddingInline=((W0+2-W)/2).toFixed(1)+'px';fit(W)}}
+ if(smax*base>maxPx){W=W0*maxPx/(smax*base);msf.style.paddingInline=((W0+4-W)/2+0).toFixed(1)+'px';fit(W)}}
 addEventListener('resize',()=>{clearTimeout(window._lpT);window._lpT=setTimeout(layoutPage,120)});
 function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
  const sn=MQ.find(x=>x.n===v.s).name.replace(/^سُورَةُ /,'');
@@ -907,7 +919,7 @@ function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
  document.body.appendChild(w)}
 
 /* ---------- router ---------- */
-function route(){stopA();hideBar();const h=location.hash;if(!(h.startsWith('#p/')||h.startsWith('#s/'))){document.body.classList.remove('pgv');const _m=document.getElementById('m');if(_m)_m.style.height=''}
+function route(){stopA();hideBar();const h=location.hash;if(!(h.startsWith('#p/')||h.startsWith('#s/'))){document.body.classList.remove('pgv');document.body.classList.remove('bars0');const _m=document.getElementById('m');if(_m)_m.style.height=''}
  if(!h||h==='#/'||h==='#start'){document.body.classList.remove('tb');show(0);return}
  document.body.classList.add('tb');setTab(h);
  scrollTo(0,0);
