@@ -176,7 +176,7 @@ body.hasbar main{padding-bottom:150px}
 body.pgv{overflow:hidden}body.pgv main{padding:0!important}
 body.pgv #m{padding:0 12px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
 body.pgv .msf{border:0;background:none;padding:0;margin:0 12px;max-width:none;box-sizing:border-box;border-radius:0;overflow:visible;flex:none}
-body.pgv.bars0 header{display:none}body.pgv.bars0 #tabbar{display:none!important}
+body.pgv.bars0 header{visibility:hidden}body.pgv.bars0 #tabbar{visibility:hidden}
 body.pgv .mhdr{margin:2px 6px 0;font-size:.8em;flex:none;line-height:1.5}
 body.pgv .msf .ln span{word-spacing:0}
 body.pgv .msf .shdr{font-family:"Amiri",serif}
@@ -838,12 +838,12 @@ let PG={},PGF={};
 function pgFile(p){return 'pg/pg'+String(Math.floor((p-1)/20)+1).padStart(2,'0')+'.json'}
 function pgLoad(p){const f=pgFile(p);if(!PG[f])PG[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});return PG[f].then(d=>d.pages.find(x=>x.p===p))}
 function pgPrefetch(p){const kick=()=>{if(p>1){pgLoad(p-1);pgFont(p-1)}if(p<604){pgLoad(p+1);pgFont(p+1)}if(p<603){setTimeout(()=>{pgLoad(p+2);pgFont(p+2)},1500)}};if('requestIdleCallback' in window)requestIdleCallback(kick,{timeout:800});else setTimeout(kick,200)}
-function pgFont(p){p=+p;if(!PGF[p]){const f=new FontFace('pgf'+p,"url(https://cdn.jsdelivr.net/gh/quran/quran.com-frontend-next@master/public/fonts/quran/hafs/v2/woff2/p"+p+".woff2)");PGF[p]=f.load().then(ff=>{document.fonts.add(ff);return ff}).catch(()=>null)}return PGF[p]}
+function pgFont(p){p=+p;if(!PGF[p]){const url='https://cdn.jsdelivr.net/gh/quran/quran.com-frontend-next@master/public/fonts/quran/hafs/v2/woff2/p'+p+'.woff2';const tryLoad=n=>{const f=new FontFace('pgf'+p,'url('+url+')');return f.load().then(ff=>{if(!ff||ff.status!=='loaded')throw 0;document.fonts.add(ff);return ff}).catch(()=>n>0?new Promise(r=>setTimeout(r,600*(4-n))).then(()=>tryLoad(n-1)):null)};PGF[p]=tryLoad(3).then(ff=>{if(!ff)delete PGF[p];return ff})}return PGF[p]}
 function vPage(p){p=+p||1;if(p<1)p=1;if(p>604)p=604;S.lastP=p;save();show(1);document.body.classList.add('pgv');document.querySelectorAll('.sheetWrap').forEach(x=>x.remove());
  head('القرآن - صفحة '+ar(p),'#quran');const m=$('#m');
  if(!m.querySelector('.msf'))m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">جاري تحميل الصفحة...</div>';
  else m.style.opacity='.45';
- Promise.all([pgLoad(p),pgFont(p)]).then(rs=>{const d=rs[0];if(!d)throw 0;m.style.opacity='';drawPage(m,d);pgPrefetch(p)}).catch(()=>{m.style.opacity='';if(!m.querySelector('.msf'))m.innerHTML='<div class="card" style="text-align:center">تعذر التحميل، تحقق من الاتصال ثم أعد المحاولة</div>'})}
+ Promise.all([pgLoad(p),pgFont(p)]).then(rs=>{const d=rs[0];if(!d||!rs[1])throw 0;m.style.opacity='';drawPage(m,d);pgPrefetch(p)}).catch(()=>{m.style.opacity='';if(location.hash!=='#p/'+p)return;m.innerHTML='<div class="card" style="text-align:center">تعذر تحميل خط الصفحة، سنعيد المحاولة تلقائيًا... تحقق من الاتصال<br><button class="ab sm" id="pgRetry">إعادة المحاولة الآن</button></div>';document.body.classList.remove('pgv');const rt=()=>{if(location.hash==='#p/'+p)vPage(p)};const bt=document.getElementById('pgRetry');if(bt)bt.onclick=rt;setTimeout(()=>{if(location.hash==='#p/'+p&&!m.querySelector('.msf'))rt()},4000)})}
 function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
  const JZS=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
  const JZN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
@@ -868,7 +868,7 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
   lines[i].forEach((w,wi)=>{if(wi)ln.appendChild(document.createTextNode(' '));const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
   msf.appendChild(ln)}
  if(TB[p]){const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===TB[p]).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
- msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp){document.body.classList.toggle('bars0');requestAnimationFrame(()=>{layoutPage();requestAnimationFrame(layoutPage)});return}
+ msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp){document.body.classList.toggle('bars0');return}
   msf.querySelectorAll('span.hl').forEach(x=>x.classList.remove('hl'));
   msf.querySelectorAll('span[data-r="'+sp.dataset.r+'"]').forEach(x=>x.classList.add('hl'));
   openAyah(d,sp.dataset.r)});
@@ -884,10 +884,10 @@ function layoutPage(){const msf=document.querySelector('.msf');if(!msf||!documen
  m.style.height=avail+'px';
  const mh=m.querySelector('.mhdr'),pf=m.querySelector('.pfoot');
  const msfH=Math.max(200,avail-mh.offsetHeight-pf.offsetHeight-8);msf.style.height=msfH+'px';
- const nItems=msf.querySelectorAll('.ln,.shdr,.bsm').length;const slot=msfH/(p<=2?Math.max(6,nItems):Math.max(15,nItems));
+ const nItems=msf.querySelectorAll('.ln,.shdr,.bsm').length;const slot=msfH/Math.max(15,nItems);
  const lns=[...msf.querySelectorAll('.ln')];
  lns.forEach(l=>{l.style.height=slot+'px';l.style.lineHeight=slot+'px'});
- msf.querySelectorAll('.shdr').forEach(e=>{e.style.height=slot*.8+'px';e.style.lineHeight=slot*.8+'px';e.style.margin=slot*.1+'px 0'});
+ msf.querySelectorAll('.shdr').forEach(e=>{e.style.height=slot*.56+'px';e.style.lineHeight=slot*.56+'px';e.style.margin=slot*.22+'px auto';e.style.width='74%';e.style.fontSize=Math.min(slot*.36,17).toFixed(1)+'px'});
  msf.querySelectorAll('.bsm').forEach(e=>{e.style.height=slot+'px';e.style.lineHeight=slot+'px';e.style.margin='0'});
  msf.style.paddingInline='2px';const W0=msf.clientWidth-4;
  const base=parseFloat(getComputedStyle(msf).fontSize)||18;
