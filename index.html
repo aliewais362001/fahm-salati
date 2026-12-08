@@ -158,7 +158,7 @@ body.hasbar main{padding-bottom:150px}
 .ph{margin:4px 0 12px}.ph img{width:100%;border-radius:14px;display:block}.pc{font-size:.68em;color:#8a7386;margin-top:4px;line-height:1.6}.pc a{color:inherit}
 
 .msf{direction:rtl;background:#fffdf6;border:1.5px solid #d9c58a;border-radius:14px;padding:12px 8px;margin:0 auto 12px;max-width:640px}
-.msf .ln{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;line-height:2.15}
+.msf .ln{display:block;white-space:pre;text-align:right;line-height:2.1}
 .mhdr{display:flex;justify-content:space-between;font-family:"Amiri",serif;font-weight:700;color:#3d2b1f;font-size:1em;margin:0 4px 4px}
 .pfoot{text-align:center;font-family:"Amiri",serif;font-weight:700;color:#6d4f16;margin-top:4px}
 .pfoot span{border:1.5px solid #b89b4a;border-radius:50%;padding:1px 10px;background:#fbf3dc;font-size:.95em}
@@ -813,7 +813,7 @@ let PG={},PGF={};
 function pgFile(p){return 'pg/pg'+String(Math.floor((p-1)/20)+1).padStart(2,'0')+'.json'}
 function pgLoad(p){const f=pgFile(p);if(!PG[f])PG[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});return PG[f].then(d=>d.pages.find(x=>x.p===p))}
 function pgPrefetch(p){const kick=()=>{if(p>1){pgLoad(p-1);pgFont(p-1)}if(p<604){pgLoad(p+1);pgFont(p+1)}if(p<603){setTimeout(()=>{pgLoad(p+2);pgFont(p+2)},1500)}};if('requestIdleCallback' in window)requestIdleCallback(kick,{timeout:800});else setTimeout(kick,200)}
-function pgFont(p){p=+p;if(!PGF[p]){const f=new FontFace('pgf'+p,"url(https://cdn.jsdelivr.net/gh/quran/quran.com-frontend-next@master/public/fonts/quran/hafs/v1/woff2/p"+p+".woff2)");PGF[p]=f.load().then(ff=>{document.fonts.add(ff);return ff}).catch(()=>null)}return PGF[p]}
+function pgFont(p){p=+p;if(!PGF[p]){const f=new FontFace('pgf'+p,"url(https://cdn.jsdelivr.net/gh/mustafa0x/qpc-fonts@master/mushaf-v2/QCF2"+String(p).padStart(3,'0')+".ttf)");PGF[p]=f.load().then(ff=>{document.fonts.add(ff);return ff}).catch(()=>null)}return PGF[p]}
 function vPage(p){p=+p||1;if(p<1)p=1;if(p>604)p=604;S.lastP=p;save();show(1);document.querySelectorAll('.sheetWrap').forEach(x=>x.remove());
  head('القرآن - صفحة '+ar(p),'#quran');const m=$('#m');
  if(!m.querySelector('.msf'))m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">جاري تحميل الصفحة...</div>';
@@ -831,13 +831,13 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
  const lines={};const starts=[];
  d.v.forEach(v=>{if(v.a===1)starts.push([v.s,v.w[0][1]]);v.w.forEach(w=>{(lines[w[1]]=lines[w[1]]||[]).push({c:w[0],t:w[2],r:v.s+':'+v.a})})});
  const hdr={},bsm={};
- starts.forEach(([s,L])=>{if(s===9){hdr[L-1]=s}else if(s===1&&L===2){hdr[L-1]=s}else{hdr[L-2]=s;bsm[L-1]=1}});
+ starts.forEach(([s,L])=>{if(s===1||s===9){hdr[Math.max(1,L-1)]=s}else{hdr[Math.max(1,L-2)]=s;bsm[L-1]=1}});
  for(let i=1;i<=15;i++){
   if(hdr[i]){const s=hdr[i];const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===s).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
   if(bsm[i]){const b=document.createElement('div');b.className='bsm';b.textContent='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';msf.appendChild(b)}
   if(!lines[i])continue;
   const ln=document.createElement('div');ln.className='ln';
-  lines[i].forEach(w=>{const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
+  lines[i].forEach((w,wi)=>{if(wi)ln.appendChild(document.createTextNode(' '));const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
   msf.appendChild(ln)}
  msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp)return;
   msf.querySelectorAll('span.hl').forEach(x=>x.classList.remove('hl'));
@@ -848,8 +848,7 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
  m.appendChild(msf);
  const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span>'+ar(p)+'</span>';m.appendChild(pf);
  requestAnimationFrame(()=>{const W=msf.clientWidth-16;
-  msf.querySelectorAll('.ln').forEach(ln=>{let w=0;ln.querySelectorAll('span').forEach(sp=>w+=sp.offsetWidth);
-   if(w>0){const f=Math.min(1.28,Math.max(.8,(W/w)));if(Math.abs(f-1)>.02)ln.style.fontSize=f.toFixed(3)+'em'}})})}
+  msf.querySelectorAll('.ln').forEach(ln=>{const w0=ln.scrollWidth;if(w0>0){const f=Math.min(1.18,Math.max(.85,W/w0));ln.style.fontSize=f.toFixed(3)+'em'}})})}
 function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
  const sn=MQ.find(x=>x.n===v.s).name.replace(/^سُورَةُ /,'');
  const w=document.createElement('div');w.className='sheetWrap';
