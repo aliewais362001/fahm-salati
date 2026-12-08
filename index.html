@@ -163,7 +163,9 @@ body.hasbar main{padding-bottom:150px}
 .pfoot{text-align:center;font-family:"Amiri",serif;font-weight:700;color:#6d4f16;margin-top:4px}
 .pfoot span{border:1.5px solid #b89b4a;border-radius:50%;padding:1px 10px;background:#fbf3dc;font-size:.95em}
 .msf .ln span{cursor:pointer}
-.msf .ln span.hl{background:#ffe9a8;border-radius:5px}
+.msf{position:relative;isolation:isolate}.msf .hlb{position:absolute;background:#ffe9a8;border-radius:9px;z-index:-1;pointer-events:none}
+.abr{display:flex;gap:10px;justify-content:center;margin:10px 0}.cb{flex:1;max-width:120px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;color:var(--plum);cursor:pointer}.cb .ci{width:56px;height:56px;border-radius:50%;background:#f8f2e3;display:flex;align-items:center;justify-content:center;color:#2e7d32}.cb .ci svg{width:30px;height:30px;fill:currentColor}.cb .ci svg[fill=none]{fill:none}.cb.on .ci{background:#e1efe1}.cb b{font-size:.95em}.cb i{font-style:normal;font-size:.62em;color:var(--muted);text-align:center;line-height:1.3}
+.sheet .src{font-size:.6em;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
 .msf .shdr{border:1.5px solid #b89b4a;border-radius:10px;background:#fbf3dc;color:#6d4f16;text-align:center;font-weight:700;padding:5px 8px;margin:10px 2px 4px;font-size:1.02em}
 .msf .bsm{text-align:center;font-family:"Amiri",serif;font-size:1.25em;margin:2px 0 6px;color:#241a2b}
 .pgnav{display:flex;align-items:center;justify-content:center;margin:0 0 10px}
@@ -271,7 +273,7 @@ let CM={};const cu=c=>'audio/'+(CM[c]||c)+'.mp3';
 let N={wudu:[],sahw:[],fmist:[],khq:[]},V=[];
 const today=()=>new Date().toLocaleDateString('en-CA');
 let P2=[],Q=[],D=null,SC={},MQ={};
-const I={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>',chevR:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>',chevL:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>',flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>',share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 13.41 12z"/></svg>'};
+const I={book:'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path style="fill:none" d="M4 9c7-2 14-1 20 3v26c-6-4-13-5-20-3zM44 9c-7-2-14-1-20 3v26c6-4 13-5 20-3z"/><circle style="fill:#fff" cx="24" cy="31" r="9"/><path style="fill:currentColor;stroke:none" d="M21 27v8l7-4z"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>',chevR:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>',chevL:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>',flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>',share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 13.41 12z"/></svg>'};
 function pBtn(b,on,lbl){b.innerHTML=(on?I.pause:I.play)+(lbl?'<span>'+lbl+'</span>':'')}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function stopA(){A.pause();A.onended=null;if(playing){pBtn(playing,0,playing._lbl||'استمع');playing=null}}
@@ -560,7 +562,7 @@ function vVideos(){head('حلقات عن الصلاة','#home');show(1);const m=
  done(m,'#home')}
 
 function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
- m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بصفحات المصحف المدني: اسحب لتقليب الصفحات، واضغط على أي آية لتقرأ تفسيرها من «المختصر في التفسير» وتسمعها بصوت المنشاوي.</div>'+photoTag('quran'));
+ m.insertAdjacentHTML('beforeend','<div class="intro">القرآن الكريم كاملًا بصفحات المصحف المدني. اسحب لتقليب الصفحات، واضغط على أي آية لتسمعها بصوت الشيخ المنشاوي، وتسمع تفسيرها بصوت الشيخ سعد الغامدي.</div><div class="ph" style="max-width:46%;margin:4px auto 12px"><img loading="lazy" src="'+PHOTOS.quran.src+'" alt="مصحف"></div>');
  const q=document.createElement('input');q.className='q';q.placeholder='ابحث عن سورة...';m.appendChild(q);
  {const cc2=document.createElement('div');cc2.className='chip';cc2.textContent='كمّل من حيث وقفت: صفحة '+ar(S.lastP||1);cc2.onclick=()=>go('#p/'+(S.lastP||1));m.appendChild(cc2)}
  {const tdn=Object.keys(S.tf||{}).length;if(tdn>0){const tdc=document.createElement('div');tdc.className='chip';tdc.style.cursor='default';tdc.textContent='سمعت التفسير: '+ar(tdn)+' من ١١٤';m.appendChild(tdc)}}
@@ -609,6 +611,7 @@ function vSources(){head('المصادر والشكر','#home');show(1);const m=
  <p><b>الاستماع:</b> المعاني والأذكار بصوت علي عويس، وآيات القرآن بصوت الشيخ محمد صديق المنشاوي.</p>
  <p><b>تفسير القرآن:</b> «المختصر في التفسير» من إصدارات مركز تفسير للدراسات القرآنية.</p>
  <p><b>نص القرآن:</b> بالرسم العثماني (مصدر مفتوح: api.alquran.cloud).</p>
+ <p><b>صورة المصحف في صفحة القرآن:</b> «مصحف على كرسي»، تصوير سيد شهاب الدين وجدي، رخصة CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Qur%27an_and_Rehal.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a>).</p>
  <p><b>التلاوة الصوتية:</b> الشيخ محمد صديق المنشاوي (everyayah.com).</p>
  <p style="font-size:.85em;color:var(--muted)">الأحاديث منسوبة إلى مصادرها كما وردت في الكتاب. إن وجدت ملاحظة على أي معنى فراسل الدعم الفني من صفحة البداية.</p></div>`);
  done(m,'#home')}
@@ -869,8 +872,7 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
   msf.appendChild(ln)}
  if(TB[p]){const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===TB[p]).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
  msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp){document.body.classList.toggle('bars0');return}
-  msf.querySelectorAll('span.hl').forEach(x=>x.classList.remove('hl'));
-  msf.querySelectorAll('span[data-r="'+sp.dataset.r+'"]').forEach(x=>x.classList.add('hl'));
+  msf._hl=sp.dataset.r;drawHl();
   openAyah(d,sp.dataset.r)});
  let tx0=0;msf.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
  msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx>45&&p<604)go('#p/'+(p+1));else if(dx<-45&&p>1)go('#p/'+(p-1))},{passive:true});
@@ -878,6 +880,11 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
  const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span class="pn">'+ar(p)+'</span>';m.appendChild(pf);
  msf.dataset.p=p;document.body.classList.add('pgv');
  requestAnimationFrame(()=>{layoutPage();(document.fonts&&document.fonts.load?document.fonts.load('20px pgf'+p,'\ufb51').catch(()=>{}):Promise.resolve()).then(()=>document.fonts&&document.fonts.ready).then(()=>requestAnimationFrame(layoutPage))})}
+function drawHl(){const msf=document.querySelector('.msf');if(!msf)return;msf.querySelectorAll('.hlb').forEach(x=>x.remove());if(!msf._hl)return;
+ const R=msf.getBoundingClientRect();const by=new Map();
+ msf.querySelectorAll('span[data-r="'+msf._hl+'"]').forEach(sp=>{const ln=sp.parentNode;const r=sp.getBoundingClientRect();const o=by.get(ln)||{l:1e9,r:-1e9};o.l=Math.min(o.l,r.left);o.r=Math.max(o.r,r.right);by.set(ln,o)});
+ by.forEach((o,ln)=>{const lr=ln.getBoundingClientRect();const d=document.createElement('div');d.className='hlb';
+  d.style.cssText='left:'+(o.l-R.left-3)+'px;width:'+(o.r-o.l+6)+'px;top:'+(lr.top-R.top+lr.height*.08)+'px;height:'+(lr.height*.84)+'px';msf.appendChild(d)})}
 function layoutPage(){const msf=document.querySelector('.msf');if(!msf||!document.body.classList.contains('pgv'))return;const m=msf.parentNode,p=+msf.dataset.p;
  const hd=document.querySelector('header'),tb=document.getElementById('tabbar');
  const avail=innerHeight-hd.offsetHeight-(tb&&getComputedStyle(tb).display!=='none'?tb.offsetHeight:0);
@@ -900,22 +907,36 @@ function layoutPage(){const msf=document.querySelector('.msf');if(!msf||!documen
    if(p<=2){ln.style.textAlign='center';return}
    const n=ln.querySelectorAll('span').length-1;const gap=W-w0*s;if(n>0)ln.style.wordSpacing=(gap/n).toFixed(2)+'px'});return smax};
  let W=W0;let smax=fit(W);const maxPx=slot/1.45;
- if(smax*base>maxPx){W=W0*maxPx/(smax*base);msf.style.paddingInline=((W0+4-W)/2+0).toFixed(1)+'px';fit(W)}}
+ if(smax*base>maxPx){W=W0*maxPx/(smax*base);msf.style.paddingInline=((W0+4-W)/2+0).toFixed(1)+'px';fit(W)}
+ drawHl()}
 addEventListener('resize',()=>{clearTimeout(window._lpT);window._lpT=setTimeout(layoutPage,120)});
 function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
  const sn=MQ.find(x=>x.n===v.s).name.replace(/^سُورَةُ /,'');
  const w=document.createElement('div');w.className='sheetWrap';
  w.innerHTML='<div class="sheet"><button class="x" aria-label="إغلاق">'+I.x+'</button>'
  +'<div class="ay">'+v.q+' <span style="color:var(--rose);font-size:.7em">﴿'+ar(v.a)+'﴾</span></div>'
- +'<div class="row" style="display:flex;gap:8px;margin:8px 0"><button class="ab" data-p>'+I.play+'<span>استمع للآية</span></button> <button class="ab sm" data-sh>'+I.share+'<span>مشاركة</span></button></div>'
- +((window.TM&&TM[v.s+'-'+v.a])?'<div class="row" style="margin:8px 0"><button class="ab sm" data-tf>'+I.play+'<span>استمع للتفسير</span></button></div>':'')
+ +'<div class="abr">'
+ +'<button class="cb" data-p><span class="ci">'+I.play+'</span><b>الآية</b><i>بصوت الشيخ المنشاوي</i></button>'
+ +'<button class="cb" data-c><span class="ci">'+I.book+'</span><b>استمرار</b><i>بصوت الشيخ المنشاوي</i></button>'
+ +'<button class="cb" data-tf><span class="ci">'+I.play+'</span><b>التفسير</b><i>بصوت الشيخ سعد الغامدي</i></button></div>'
  +'<div class="tf">'+paras(v.t)+'</div>'
  +'<div class="src">التفسير: «المختصر في التفسير» - مركز تفسير للدراسات القرآنية</div></div>';
- w.onclick=e=>{if(e.target===w)w.remove()};
- w.querySelector('.x').onclick=()=>w.remove();
- const pb=w.querySelector('[data-p]');pb.onclick=()=>{if(playing===pb){stopA()}else playOne(aud(v.s,v.a),pb)};
- w.querySelector('[data-sh]').onclick=()=>{const txt=v.q+' ﴿'+ar(v.a)+'﴾ - سورة '+sn+' | فاهم صلاتي: '+location.origin+location.pathname+'#p/'+pg.p;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast('تم نسخ الآية للمشاركة')}};
- const tf=w.querySelector('[data-tf]');if(tf){tf._t=tf.innerHTML;tf.onclick=()=>playClip(tf,TM[v.s+'-'+v.a])}
+ w.onclick=e=>{if(e.target===w){window._cont=0;w.remove()}};
+ const setI=(btn,on)=>{btn.querySelector('.ci').innerHTML=on?I.pause:(btn.hasAttribute('data-c')?I.book:I.play);btn.classList.toggle('on',!!on)};
+ const pb=w.querySelector('[data-p]'),cb=w.querySelector('[data-c]'),tf=w.querySelector('[data-tf]');
+ const reset=()=>{setI(pb,0);setI(cb,0);setI(tf,0)};
+ w._reset=reset;
+ pb.onclick=()=>{if(pb.classList.contains('on')){A.pause();A.onended=null;reset();return}
+  stopA();reset();A.src=aud(v.s,v.a);A.onended=()=>reset();A.play().then(()=>setI(pb,1)).catch(()=>{toast('تعذر التشغيل');reset()})};
+ cb.onclick=()=>{if(cb.classList.contains('on')){A.pause();A.onended=null;reset();window._cont=0;return}
+  stopA();reset();const n=(MQ.find(x=>x.n===v.s)||{}).ayahs||(MQ.find(x=>x.n===v.s)||{}).count;let i=v.a;window._cont=1;
+  const step=()=>{if(!window._cont||!w.isConnected)return;if(n&&i>n){reset();window._cont=0;return}
+   A.src=aud(v.s,i);ms('سورة '+sn+' - آية '+ar(i));A.onended=()=>{i++;step()};
+   A.onerror=()=>{if(n&&i>=n){reset();window._cont=0}};
+   A.play().then(()=>{setI(cb,1);const ref=v.s+':'+i;const sp=document.querySelector('.msf span[data-r="'+ref+'"]');if(sp){const m=document.querySelector('.msf');m._hl=ref;drawHl()}}).catch(()=>{toast('تعذر التشغيل');reset();window._cont=0})};
+  step()};
+ tf.onclick=()=>{toast('صوت الشيخ سعد الغامدي للتفسير قيد الإعداد، يصل قريبًا بإذن الله')};
+ w.querySelector('.x').onclick=()=>{window._cont=0;w.remove()};
  document.body.appendChild(w)}
 
 /* ---------- router ---------- */
