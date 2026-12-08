@@ -630,7 +630,7 @@ function vQuran(){head('القرآن مع التفسير','#home');show(1);const
   if(fn.length>=2)ayahSearch(f,list)};
  q.oninput=()=>render(q.value.trim());render('')}
 
-window.TX=null;fetch('tafix.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{window.TX=j}).catch(()=>{});window.TM=null;fetch('tafmap.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{window.TM=j}).catch(()=>{});
+
 function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m');m.innerHTML='';
  const t=D.mujaz,td=today();
  const iv=document.createElement('div');iv.className='intro';iv.innerHTML=t.note;
