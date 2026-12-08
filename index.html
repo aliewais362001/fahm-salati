@@ -844,16 +844,17 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
   msf.querySelectorAll('span[data-r="'+sp.dataset.r+'"]').forEach(x=>x.classList.add('hl'));
   openAyah(d,sp.dataset.r)});
  let tx0=0;msf.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
- msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx<-45&&p<604)go('#p/'+(p+1));else if(dx>45&&p>1)go('#p/'+(p-1))},{passive:true});
+ msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx>45&&p<604)go('#p/'+(p+1));else if(dx<-45&&p>1)go('#p/'+(p-1))},{passive:true});
  m.appendChild(msf);
  const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span>'+ar(p)+'</span>';m.appendChild(pf);
- requestAnimationFrame(()=>{const pgn=p;const W=msf.clientWidth-16;const lns=[...msf.querySelectorAll('.ln')];
+ const fitPg=()=>{if(!msf.isConnected)return;const pgn=p;const W=msf.clientWidth-16;const lns=[...msf.querySelectorAll('.ln')];
   const ms=lns.map(ln=>{ln.style.fontSize='1em';ln.style.wordSpacing='0';const r=document.createRange();r.selectNodeContents(ln);return r.getBoundingClientRect().width});
   const fs=ms.map(w=>w>0?W/w:1);const so=fs.slice().sort((a,b)=>a-b);const med=so[Math.floor(so.length/2)];
   lns.forEach((ln,k)=>{const w0=ms[k];if(!(w0>0))return;const f=fs[k];
    if(f>med*1.45){ln.style.fontSize=(pgn<=2?Math.min(...fs.filter(x=>x<=med*1.45)):med).toFixed(3)+'em';ln.style.textAlign='center';return}
    const s=pgn<=2?Math.min(f,Math.min(...fs.filter(x=>x<=med*1.45))):Math.min(f,med*1.07,Math.max(med*.93,f));ln.style.fontSize=s.toFixed(3)+'em';
-   const n=(ln.textContent.match(/ /g)||[]).length;const gap=W-w0*s;if(n>0)ln.style.wordSpacing=(gap/n).toFixed(2)+'px'})})}
+   const n=(ln.textContent.match(/ /g)||[]).length;const gap=W-w0*s;if(n>0)ln.style.wordSpacing=(gap/n).toFixed(2)+'px'})};
+ requestAnimationFrame(()=>{fitPg();(document.fonts&&document.fonts.load?document.fonts.load('20px pgf'+p,'\ufb51').catch(()=>{}):Promise.resolve()).then(()=>document.fonts&&document.fonts.ready).then(()=>requestAnimationFrame(fitPg))})}
 function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
  const sn=MQ.find(x=>x.n===v.s).name.replace(/^سُورَةُ /,'');
  const w=document.createElement('div');w.className='sheetWrap';
