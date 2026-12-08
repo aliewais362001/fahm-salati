@@ -601,13 +601,13 @@ function ayahSearch(f,list){const fn=NQ(f);if(!QT){const info=document.createEle
   let en2=en;while(en2<txt.length&&/[\u064B-\u065F\u0670\u06D6-\u06ED\u0653-\u0655]/.test(txt[en2]))en2++;
   const ctxS=Math.max(0,st-40);const pre=(ctxS>0?'…':'')+txt.slice(ctxS,st);const post=txt.slice(en2,en2+80)+(en2+80<txt.length?'…':'');
   e.innerHTML='<span class="sn">'+ar(r.a)+'</span><b>'+nm+'</b><div class="ayt">'+pre+'<mark>'+txt.slice(st,en2)+'</mark>'+post+'</div>';
-  e.onclick=()=>{window._goAy=r.s+':'+r.a;go('#p/'+r.p)};list.appendChild(e)});
+  e.onclick=()=>{window._goAy=r.s+':'+r.a;goPre(r.p)};list.appendChild(e)});
   if(from+60<hits.length){const mb=document.createElement('button');mb.className='ab sm';mb.textContent='عرض المزيد';mb.onclick=()=>{mb.remove();show(from+60)};list.appendChild(mb)}};
  show(0)}
 function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
  m.insertAdjacentHTML('beforeend','<div class="intro" style="font-size:.85em">القرآن الكريم كاملًا بصفحات المصحف المدني. اسحب لتقليب الصفحات، واضغط على أي آية لتسمعها بصوت الشيخ المنشاوي، وتسمع تفسيرها من المختصر في التفسير.</div><div class="ph" style="max-width:46%;margin:4px auto 12px"><img loading="lazy" src="'+PHOTOS.quran.src+'" alt="مصحف"></div>');
  const q=document.createElement('input');q.className='q';q.placeholder='ابحث';m.appendChild(q);
- {const cc2=document.createElement('div');cc2.className='chip';cc2.textContent='كمّل من حيث وقفت: صفحة '+ar(S.lastP||1);cc2.onclick=()=>go('#p/'+(S.lastP||1));m.appendChild(cc2)}
+ {const cc2=document.createElement('div');cc2.className='chip';cc2.textContent='كمّل من حيث وقفت: صفحة '+ar(S.lastP||1);cc2.onclick=()=>goPre(S.lastP||1);m.appendChild(cc2)}
  {const tdn=Object.keys(S.tf||{}).length;if(tdn>0){const tdc=document.createElement('div');tdc.className='chip';tdc.style.cursor='default';tdc.textContent='سمعت التفسير: '+ar(tdn)+' من ١١٤';m.appendChild(tdc)}}
  const list=document.createElement('div');m.appendChild(list);
  const RUBS=[[1,1,1],[5,2,26],[7,2,44],[9,2,60],[11,2,75],[14,2,92],[17,2,106],[19,2,124],[22,2,142],[24,2,158],[27,2,177],[29,2,189],[32,2,203],[34,2,219],[37,2,233],[39,2,243],[42,2,253],[44,2,263],[46,2,272],[49,2,283],[51,3,15],[54,3,33],[56,3,52],[59,3,75],[62,3,93],[64,3,113],[67,3,133],[69,3,153],[72,3,171],[74,3,186],[77,4,1],[79,4,12],[82,4,24],[84,4,36],[87,4,58],[89,4,74],[92,4,88],[94,4,100],[97,4,114],[100,4,135],[102,4,148],[104,4,163],[106,5,1],[109,5,12],[112,5,27],[114,5,41],[117,5,51],[119,5,67],[121,5,82],[124,5,97],[126,5,109],[129,6,13],[132,6,36],[134,6,59],[137,6,74],[140,6,95],[142,6,111],[144,6,127],[146,6,141],[148,6,151],[151,7,1],[154,7,31],[156,7,47],[158,7,65],[162,7,88],[164,7,117],[167,7,142],[170,7,156],[173,7,171],[175,7,189],[177,8,1],[179,8,22],[182,8,41],[184,8,61],[187,9,1],[189,9,19],[192,9,34],[194,9,46],[196,9,60],[199,9,75],[201,9,93],[204,9,111],[206,9,122],[209,10,11],[212,10,26],[214,10,53],[217,10,71],[219,10,90],[222,11,6],[224,11,24],[226,11,41],[228,11,61],[231,11,84],[233,11,108],[236,12,7],[238,12,30],[242,12,53],[244,12,77],[247,12,101],[249,13,5],[252,13,19],[254,13,35],[256,14,10],[259,14,28],[262,15,1],[264,15,49],[267,16,1],[270,16,30],[272,16,51],[275,16,75],[277,16,90],[280,16,111],[282,17,1],[284,17,23],[287,17,50],[289,17,70],[292,17,99],[295,18,17],[297,18,32],[299,18,51],[302,18,75],[304,18,99],[306,19,22],[309,19,59],[312,20,1],[315,20,55],[317,20,83],[319,20,111],[322,21,1],[324,21,29],[326,21,51],[329,21,83],[332,22,1],[334,22,19],[336,22,38],[339,22,60],[342,23,1],[344,23,36],[347,23,75],[350,24,1],[352,24,21],[354,24,35],[356,24,53],[359,25,1],[362,25,21],[364,25,53],[367,26,1],[369,26,52],[371,26,111],[374,26,181],[377,27,1],[379,27,27],[382,27,56],[384,27,82],[386,28,12],[389,28,29],[392,28,51],[394,28,76],[396,29,1],[399,29,26],[402,29,46],[404,30,1],[407,30,31],[410,30,54],[413,31,22],[415,32,11],[418,33,1],[420,33,18],[422,33,31],[425,33,51],[426,33,60],[429,34,10],[431,34,24],[433,34,46],[436,35,15],[439,35,41],[442,36,28],[444,36,60],[446,37,22],[449,37,83],[451,37,145],[454,38,21],[456,38,52],[459,39,8],[462,39,32],[464,39,53],[467,40,1],[469,40,21],[472,40,41],[474,40,66],[477,41,9],[479,41,25],[482,41,47],[484,42,13],[486,42,27],[488,42,51],[491,43,24],[493,43,57],[496,44,17],[499,45,12],[502,46,1],[505,46,21],[507,47,10],[510,47,33],[513,48,18],[515,49,1],[517,49,14],[519,50,27],[522,51,31],[524,52,24],[526,53,26],[529,54,9],[531,55,1],[534,56,1],[536,56,75],[539,57,16],[542,58,1],[544,58,14],[547,59,11],[550,60,7],[553,62,1],[554,63,4],[558,65,1],[560,66,1],[562,67,1],[564,68,1],[566,69,1],[569,70,19],[572,72,1],[575,73,20],[577,75,1],[579,76,19],[582,78,1],[585,80,1],[587,82,1],[589,84,1],[591,87,1],[594,90,1],[596,94,1],[599,100,9]];
@@ -617,7 +617,7 @@ function vQuran(){head('القرآن مع التفسير','#home');show(1);const
  let mode='s';
  const tabs=document.createElement('div');tabs.className='ixt';[['s','السور'],['j','الأجزاء'],['h','الأحزاب'],['r','الأرباع']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{mode=k;q.style.display=k==='s'?'':'none';render(q.value.trim())};tabs.appendChild(b)});m.insertBefore(tabs,q);
  const sname=n=>MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
- const ixRow=(num,title,sub,pg)=>{const e=document.createElement('div');e.className='srow2';e.className='srow2 ix2';e.innerHTML='<span class="sn">'+num+'</span><div class="ixc"><b>'+title+'</b><small>'+sub+'</small></div>';e.onclick=()=>go('#p/'+pg);list.appendChild(e)};
+ const ixRow=(num,title,sub,pg)=>{const e=document.createElement('div');e.className='srow2';e.className='srow2 ix2';e.innerHTML='<span class="sn">'+num+'</span><div class="ixc"><b>'+title+'</b><small>'+sub+'</small></div>';e.onclick=()=>goPre(pg);list.appendChild(e)};
  const render=f=>{list.innerHTML='';tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===mode));
   if(mode==='j'){JZP.forEach((pg,i)=>{const r=RUBS.find(x=>x[0]>=pg)||RUBS[0];ixRow(ar(i+1),'الجزء '+JN[i],'صفحة '+ar(pg),pg)});return}
   if(mode==='h'){for(let h=0;h<60;h++){const r=RUBS[h*4];ixRow(ar(h+1),'الحزب '+ar(h+1),sname(r[1])+' '+ar(r[2])+' · صفحة '+ar(r[0]),r[0])}return}
@@ -626,7 +626,7 @@ function vQuran(){head('القرآن مع التفسير','#home');show(1);const
    if(fn&&!NQ(nm).includes(fn)&&!NQ(s.name).includes(fn))return;
    const e=document.createElement('div');e.className='srow2';
    e.innerHTML=`<span class="sn">${ar(s.n)}</span><b>${nm}${S.tf&&S.tf[s.n]?' <span style="color:#2e7d32">${I.check}</span>':''}</b><small>${ar(s.count)} آية</small>`;
-   e.onclick=()=>go('#p/'+SPAGE[s.n]);list.appendChild(e)});
+   e.onclick=()=>goPre(SPAGE[s.n]);list.appendChild(e)});
   if(fn.length>=2)ayahSearch(f,list)};
  q.oninput=()=>render(q.value.trim());render('')}
 
@@ -774,7 +774,7 @@ function vSearch(q){head('بحث: '+q,'#home');show(1);const m=$('#m');m.innerHT
  const add=(t,fn)=>{n++;const c=document.createElement('div');c.className='chip';c.textContent=t;c.onclick=fn;m.appendChild(c)};
  const nq=t=>t.replace(/[ً-ٰٟـٖ-ۭ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
  const q2=nq(q);
- MQ.forEach(x=>{if(nq(x.name).includes(q2))add(x.name,()=>go('#p/'+SPAGE[x.n]))});
+ MQ.forEach(x=>{if(nq(x.name).includes(q2))add(x.name,()=>goPre(SPAGE[x.n]))});
  if(D){D.walk.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من رحلة الصلاة: '+e.title,()=>go('#walk'))});
   D.mistakes.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من أخطاء شائعة: '+e.title,()=>go('#mistakes'))})}
  P2.forEach(e=>{if(nq(e.title+(e.meaning||'')).includes(q2))add(e.title,()=>go('#p2'))});
@@ -884,6 +884,7 @@ function vTab(k){const H=HUBS[k];if(!H){vTab('salat');return}head(H[0],'#/');sho
 /* ---------- mushaf page viewer ---------- */
 const SPAGE={"1":1,"2":2,"3":50,"4":77,"5":106,"6":128,"7":151,"8":177,"9":187,"10":208,"11":221,"12":235,"13":249,"14":255,"15":262,"16":267,"17":282,"18":293,"19":305,"20":312,"21":322,"22":332,"23":342,"24":350,"25":359,"26":367,"27":377,"28":385,"29":396,"30":404,"31":411,"32":415,"33":418,"34":428,"35":434,"36":440,"37":446,"38":453,"39":458,"40":467,"41":477,"42":483,"43":489,"44":496,"45":499,"46":502,"47":507,"48":511,"49":515,"50":518,"51":520,"52":523,"53":526,"54":528,"55":531,"56":534,"57":537,"58":542,"59":545,"60":549,"61":551,"62":553,"63":554,"64":556,"65":558,"66":560,"67":562,"68":564,"69":566,"70":568,"71":570,"72":572,"73":574,"74":575,"75":577,"76":578,"77":580,"78":582,"79":583,"80":585,"81":586,"82":587,"83":587,"84":589,"85":590,"86":591,"87":591,"88":592,"89":593,"90":594,"91":595,"92":595,"93":596,"94":596,"95":597,"96":597,"97":598,"98":598,"99":599,"100":599,"101":600,"102":600,"103":601,"104":601,"105":601,"106":602,"107":602,"108":602,"109":603,"110":603,"111":603,"112":604,"113":604,"114":604};
 let PG={},PGF={};
+function goPre(p){p=+p||1;if(window._gp)return;window._gp=1;const t=document.getElementById('m');if(t)t.style.opacity='.6';Promise.race([Promise.all([pgLoad(p),pgFont(p)]).catch(()=>0),new Promise(r=>setTimeout(r,3000))]).then(()=>{window._gp=0;if(t)t.style.opacity='';go('#p/'+p)})}
 function pgFile(p){return 'pg/pg'+String(Math.floor((p-1)/20)+1).padStart(2,'0')+'.json'}
 function pgLoad(p){const f=pgFile(p);if(!PG[f])PG[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});return PG[f].then(d=>d.pages.find(x=>x.p===p))}
 function pgPrefetch(p){const kick=()=>{if(p>1){pgLoad(p-1);pgFont(p-1)}if(p<604){pgLoad(p+1);pgFont(p+1)}if(p<603){setTimeout(()=>{pgLoad(p+2);pgFont(p+2)},1500)}};if('requestIdleCallback' in window)requestIdleCallback(kick,{timeout:800});else setTimeout(kick,200)}
