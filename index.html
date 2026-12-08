@@ -824,7 +824,8 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
  const JZN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
  let jz=1;for(let i=0;i<30;i++){if(p>=JZS[i])jz=i}
  const mh=document.createElement('div');mh.className='mhdr';
- mh.innerHTML='<span>'+MQ.find(x=>x.n===d.v[0].s).name.replace(/^سُورَةُ /,'')+'</span><span>الجزء '+JZN[jz]+'</span>';
+ const hz=Math.min(60,Math.ceil(p*60/604));
+ mh.innerHTML='<span>'+MQ.find(x=>x.n===d.v[0].s).name.replace(/^سُورَةُ /,'')+'</span><span>الجزء '+JZN[jz]+'، الحزب '+ar(hz)+'</span>';
  m.appendChild(mh);
  const msf=document.createElement('div');msf.className='msf';
  const lines={};const starts=[];
