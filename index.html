@@ -836,7 +836,7 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
   if(hdr[i]){const s=hdr[i];const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===s).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
   if(bsm[i]){const b=document.createElement('div');b.className='bsm';b.textContent='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';msf.appendChild(b)}
   if(!lines[i])continue;
-  const ln=document.createElement('div');ln.className='ln';
+  const ln=document.createElement('div');ln.className='ln';ln.style.fontFamily='pgf'+p;
   lines[i].forEach((w,wi)=>{if(wi)ln.appendChild(document.createTextNode(' '));const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
   msf.appendChild(ln)}
  msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp)return;
