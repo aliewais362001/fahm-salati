@@ -813,7 +813,7 @@ let PG={},PGF={};
 function pgFile(p){return 'pg/pg'+String(Math.floor((p-1)/20)+1).padStart(2,'0')+'.json'}
 function pgLoad(p){const f=pgFile(p);if(!PG[f])PG[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});return PG[f].then(d=>d.pages.find(x=>x.p===p))}
 function pgPrefetch(p){const kick=()=>{if(p>1){pgLoad(p-1);pgFont(p-1)}if(p<604){pgLoad(p+1);pgFont(p+1)}if(p<603){setTimeout(()=>{pgLoad(p+2);pgFont(p+2)},1500)}};if('requestIdleCallback' in window)requestIdleCallback(kick,{timeout:800});else setTimeout(kick,200)}
-function pgFont(p){p=+p;if(!PGF[p]){const f=new FontFace('pgf'+p,"url(https://cdn.jsdelivr.net/gh/mustafa0x/qpc-fonts@master/mushaf-v2/QCF2"+String(p).padStart(3,'0')+".ttf)");PGF[p]=f.load().then(ff=>{document.fonts.add(ff);return ff}).catch(()=>null)}return PGF[p]}
+function pgFont(p){p=+p;if(!PGF[p]){const f=new FontFace('pgf'+p,"url(https://cdn.jsdelivr.net/gh/quran/quran.com-frontend-next@master/public/fonts/quran/hafs/v2/woff2/p"+p+".woff2)");PGF[p]=f.load().then(ff=>{document.fonts.add(ff);return ff}).catch(()=>null)}return PGF[p]}
 function vPage(p){p=+p||1;if(p<1)p=1;if(p>604)p=604;S.lastP=p;save();show(1);document.querySelectorAll('.sheetWrap').forEach(x=>x.remove());
  head('القرآن - صفحة '+ar(p),'#quran');const m=$('#m');
  if(!m.querySelector('.msf'))m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">جاري تحميل الصفحة...</div>';
