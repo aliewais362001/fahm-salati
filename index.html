@@ -873,7 +873,7 @@ function drawPage(m,d){m.innerHTML='';stopA();const p=d.p;
   msf.querySelectorAll('span[data-r="'+sp.dataset.r+'"]').forEach(x=>x.classList.add('hl'));
   openAyah(d,sp.dataset.r)});
  let tx0=0;msf.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
- msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx<-45&&p<604)go('#p/'+(p+1));else if(dx>45&&p>1)go('#p/'+(p-1))},{passive:true});
+ msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx>45&&p<604)go('#p/'+(p+1));else if(dx<-45&&p>1)go('#p/'+(p-1))},{passive:true});
  m.appendChild(msf);
  const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span class="pn">'+ar(p)+'</span>';m.appendChild(pf);
  msf.dataset.p=p;document.body.classList.add('pgv');
