@@ -1019,7 +1019,7 @@ $('#bShare').onclick=async()=>{const d={title:'فاهم صلاتي',text:'تطب
 $('#bVid').onclick=()=>go('#videos');
 
 /* ---------- font size ---------- */
-const applyF=()=>document.documentElement.style.setProperty('--fs',S.font+'px');
+const applyF=()=>{document.documentElement.style.setProperty('--fs',S.font+'px');if(typeof layoutPage==='function'){requestAnimationFrame(()=>{layoutPage();setTimeout(layoutPage,150)})}};
 const applyElder=()=>document.body.classList.toggle('elder',!!S.elder);
 
 $('#fPlus').onclick=()=>{if(S.font<23){S.font++;save();applyF()}};
