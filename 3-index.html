@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#5e3566">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>فاهم صلاتي</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#5e3566;--plum2:#7c4a85;--rose:#e58ca0;--peach:#f6c9a8;--bg:#fdf8f3;--ink:#3a2b3f;--muted:#8b7791;--line:#efe2e8;--fs:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:18px;line-height:1.9}
+#m,#start{font-size:var(--fs)}
+body.elder{--fs:22px}
+body.elder .ab{min-height:56px;font-size:1.15em}
+body.elder .tile{padding:18px 10px;font-size:1.1em}
+body.elder .chip{padding:16px 14px;font-size:1.1em}
+body.elder .card h2{font-size:1.3em;padding:16px}
+body.elder .elderhide{display:none}
+#dback{position:fixed;inset:0;background:#3a2b3f55;z-index:19;display:none}
+#dback.open{display:block}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:82%;max-width:330px;background:var(--bg);z-index:20;transform:translateX(105%);transition:transform .22s ease;box-shadow:-4px 0 20px #5e356622;padding:18px 16px;overflow:auto}
+#drawer.open{transform:none}
+#drawer h3{margin:0 0 14px;color:var(--plum)}
+.amiri{font-family:"Amiri",serif}
+/* ===== start screen ===== */
+#start{min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 22px;background:linear-gradient(180deg,#f6e4d9 0%,#f9ece0 30%,var(--bg) 75%)}
+#start h1{font-family:"Amiri",serif;font-size:2.5em;margin:14px 0 2px;color:var(--plum)}
+#start .tag{color:var(--muted);margin:0 0 18px;font-size:1.02em}
+#illus{width:min(240px,62vw);filter:drop-shadow(0 10px 24px #5e356622)}
+#go{margin:26px 0 6px;font-size:1.35em;font-weight:800;padding:14px 64px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;cursor:pointer;box-shadow:0 8px 20px #5e356644}
+#go:active{transform:scale(.97)}
+.srow{display:flex;gap:14px;margin-top:22px}
+.sbtn{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;color:var(--plum);font-family:inherit;font-size:.85em;font-weight:700}
+.sbtn .ic{width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #5e35661a}
+.sbtn svg{width:26px;height:26px;stroke:var(--plum);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#support{margin-top:auto;padding-top:26px;font-size:.9em}
+#support a{color:var(--plum2);text-decoration:none;font-weight:700;border-bottom:1px dashed var(--rose)}
+#credit{margin-top:10px;font-size:.78em;color:var(--muted)}
+#start{height:100vh;height:100dvh;min-height:0;overflow:hidden;box-sizing:border-box;width:100%;max-width:100vw;padding:2.5dvh 16px 1.5dvh}
+#start h1{margin:1dvh 0 0;font-size:min(2.5em,6dvh)}
+#start .tag{margin:0 0 1.2dvh;padding:0 4px;max-width:100%;font-size:min(1.02em,2.5dvh);line-height:1.6;overflow-wrap:anywhere}
+#illus{width:auto;height:min(28dvh,244px);max-width:62vw}
+#go{margin:1.8dvh 0 0;padding:1.2dvh 64px}
+.srow{margin-top:1.8dvh}
+.sbtn .ic{width:min(56px,6.6dvh);height:min(56px,6.6dvh)}
+.sbtn svg{width:min(26px,3.2dvh);height:min(26px,3.2dvh)}
+#support{padding-top:1dvh;margin-top:1dvh;line-height:1.5}
+#srcl{margin-top:auto;padding:0 8px;font-size:min(.8em,2.1dvh);line-height:1.5;color:var(--muted)}
+#srcl a{color:var(--plum2);font-weight:700;text-decoration:underline}
+#srcl div{margin-top:.6dvh}
+#credit{margin-top:4px;line-height:1.5}
+/* ===== bottom tab bar ===== */
+#tabbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:9;background:#fffaf4;border-top:1px solid var(--line);box-shadow:0 -4px 14px #5e35661a;padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}
+body.tb #tabbar{display:flex}
+.tbi{flex:1;max-width:96px;border:0;background:none;font:inherit;font-size:.74em;font-weight:700;color:#7d6f80;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:20px;cursor:pointer;line-height:1.3}
+.tbi svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tbi.on{background:#f3e4d8;color:var(--plum)}
+body.tb main{padding-bottom:100px}
+body.tb #abar{bottom:calc(66px + env(safe-area-inset-bottom));padding-bottom:8px}
+body.tb.hasbar main{padding-bottom:150px}
+body.tb #toast{bottom:90px}
+/* ===== app shell ===== */
+#app{display:none;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px;box-shadow:0 2px 10px #5e356633}
+header h1{font-size:1.12em;margin:0;flex:1;text-align:center;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{border:0;background:#ffffff22;color:#fff;border-radius:10px;min-width:38px;height:38px;font-size:1em;font-weight:800;cursor:pointer;font-family:inherit}
+.hbtn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+main{max-width:680px;margin:0 auto;padding:14px 14px 60px}
+/* tiles */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;box-shadow:0 3px 12px #5e35660f;text-align:center}
+.tile:active{transform:scale(.98)}
+.tile .c{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--plum),var(--rose));display:flex;align-items:center;justify-content:center}
+.tile .c svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1.02em;color:var(--ink)}
+.tile small{color:var(--muted);font-size:.78em;line-height:1.5}
+.tile.wide{grid-column:1/-1;flex-direction:row;text-align:right;gap:14px;padding:14px 18px}
+.tile.wide .c{width:52px;height:52px;flex:none}.tile.wide .c svg{width:26px;height:26px}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px #5e35660d}
+.card h2{font-size:1.15em;margin:0 0 4px;color:var(--plum);display:flex;align-items:center;gap:10px}
+.sth{width:44px;height:44px;object-fit:cover;border-radius:12px;flex:0 0 auto;box-shadow:0 2px 8px #5e35661c}
+.secA0>h2{background:#eef4f6}.secA1>h2{background:#f6ecf1}.secA2>h2{background:#f6f1e4}.secA3>h2{background:#f0eef8}.secA4>h2{background:#ecf6ef}
+.secA0>h2,.secA1>h2,.secA2>h2,.secA3>h2,.secA4>h2{margin:-16px -16px 6px;padding:10px 16px;border-radius:17px 17px 0 0}
+.kq>h2,.mnc>h2,.dkc>h2{margin:-16px -16px 6px;padding:10px 16px;border-radius:17px 17px 0 0;background:#f9f0f6}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--peach));color:var(--plum);display:inline-flex;align-items:center;justify-content:center;font-size:.85em;font-weight:800}
+.card.fold{padding:0;overflow:hidden;margin-bottom:10px}
+.card.fold>h2{margin:0;padding:13px 16px;cursor:pointer;user-select:none;font-size:1.05em}
+button svg{width:1.05em;height:1.05em;vertical-align:-.18em;margin-inline-end:.3em;fill:currentColor}#abPlay svg{margin:0;width:19px;height:19px}.car svg{display:block;width:1em;height:1em;fill:currentColor}.chip svg,label svg{width:1em;height:1em;vertical-align:-.15em;fill:currentColor} .card.fold>h2 .car{margin-inline-start:auto;font-size:.85em;color:var(--plum2);transition:transform .18s;flex:none}
+.card.fold.open>h2 .car{transform:rotate(180deg)}
+.card.fold>.bd{display:none;padding:2px 16px 14px}
+.card.fold.open>.bd{display:block}
+.pos{font-size:.78em;color:var(--muted);font-weight:500}
+.card p{margin:.4em 0}
+.dk{background:#fdf3ee;border:1px solid #f3d9c9;border-radius:14px;padding:12px 14px;margin:10px 0;font-family:"Amiri",serif;font-size:1.18em;line-height:2.1;color:#6b3a2a}
+.hd{background:#f8f2f9;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:.92em;color:#5c4a63}
+.hd b{color:var(--plum2)}
+.src{font-size:.75em;color:var(--muted);margin-top:8px}
+.ay{font-family:"Amiri",serif;font-size:1.5em;line-height:2.2;margin:6px 0;color:#23201A}
+.tf{font-size:.95em;color:#463549}
+.tf b{color:var(--plum)}
+.note{font-size:.78em;color:var(--plum2);background:#f8f2f9;border-radius:8px;padding:4px 10px;display:inline-block;margin-bottom:6px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+button.ab{font:inherit;font-size:.85em;} .ab.sm{font-size:.8em;padding:4px 12px;margin-top:8px;margin-inline-end:6px} button.ab{font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 16px;background:#fff;color:var(--plum);cursor:pointer}
+button.ab.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.basmala{font-family:"Amiri",serif;font-size:1.7em;text-align:center;color:var(--plum);margin:18px 0 6px}
+input.q{width:100%;font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-bottom:12px}
+.srow2{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-bottom:8px;cursor:pointer;gap:10px}
+.srow2 .sn{width:34px;height:34px;flex:none;border-radius:50%;background:#f8f2f9;color:var(--plum);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em}
+.srow2 b{flex:1;font-family:"Amiri",serif;font-size:1.1em}
+.srow2 small{color:var(--muted)}.srow2 b,.srow2 small{white-space:nowrap}.ix2{min-height:64px;box-sizing:border-box;padding:8px 16px}.ixc{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ixc b{font-size:1.02em;line-height:1.45;overflow:hidden;text-overflow:ellipsis}.ixc small{font-size:.78em;line-height:1.4;overflow:hidden;text-overflow:ellipsis}
+.mj{border-bottom:1px solid var(--line);padding:8px 0}
+.mj:last-child{border:0}
+.mj label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:.95em}
+.mj input{width:20px;height:20px;accent-color:var(--plum);margin-top:6px;flex:none}
+.mj b{color:var(--plum)}
+#toast{position:fixed;bottom:26px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-size:.9em;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:88vw;text-align:center}
+.intro{background:linear-gradient(135deg,#f8f2f9,#fdf3ee);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px;font-size:.95em;color:#5c4a63}
+.backhome{display:block;margin:26px auto 0}
+
+/* ===== v8 ===== */
+.chip{display:block;background:#f6ecf1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-weight:700;color:var(--plum);cursor:pointer;text-align:center}
+.chip input{font:inherit;color:var(--ink)}
+#abar{position:fixed;bottom:0;left:0;right:0;z-index:8;display:none;flex-direction:column;gap:4px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px #5e35661a}#abar .r1,#abar .r2{display:flex;align-items:center;gap:10px;width:100%}#abSeek{flex:1;direction:ltr;accent-color:var(--plum);height:28px}#abTm{font-size:.75em;color:var(--plum2);direction:ltr;white-space:nowrap;font-weight:700}#abBwd,#abFwd{width:38px;background:#f8f2f9;color:var(--plum);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}#abBwd svg,#abFwd svg{width:20px;height:20px;fill:currentColor;margin:0}
+#abar .t{flex:1;font-size:.82em;color:var(--plum);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#abar button{border:0;font:inherit;font-weight:800;cursor:pointer;border-radius:999px;height:38px}
+#abPlay{width:46px;background:var(--plum);color:#fff}
+#abSpd{min-width:64px;padding:0 10px;background:#f8f2f9;color:var(--plum);border:0;border-radius:999px;height:38px;font:inherit;font-weight:800}
+body.hasbar main{padding-bottom:150px}
+.sec{font-family:"Amiri",serif;font-size:1.25em;color:var(--plum);margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec:first-child{margin-top:4px}
+.step{position:relative}
+.step .wi{float:left;margin:0 10px 6px 0;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#f8f2f9,#fdf3ee);display:flex;align-items:center;justify-content:center}
+.step .wi svg{width:40px;height:40px;stroke:var(--plum);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step.ok{border-color:var(--rose);background:#fffafb}
+.okb{font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 26px;background:var(--plum);color:#fff;cursor:pointer;margin-top:10px}
+.step.ok .okb{background:#e8d7ec;color:var(--plum)}
+.prog{height:8px;background:#efe2e8;border-radius:99px;overflow:hidden;margin:0 0 16px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--plum),var(--rose));transition:width .3s}
+.big{text-align:center}.big h2{justify-content:center;font-size:1.4em}
+.ctl{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.vid{position:relative;aspect-ratio:16/9;background:#2a1d2e;border-radius:14px;overflow:hidden;margin:8px 0}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85}.vid iframe{width:100%;height:100%;border:0}
+.vid button{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fffc;color:var(--plum);font-size:1.6em;cursor:pointer}
+.kq{background:linear-gradient(135deg,#f8f2f9,#fdf3ee)}
+.kq .q{font-family:"Amiri",serif;font-size:1.3em;color:var(--plum);line-height:2}
+.qopt{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.qopt.ok{border-color:#4a8f6a;background:#eaf6ef}.qopt.bad{border-color:#c0566b;background:#fbeaee}
+.qwhy{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f7eef3;font-size:.92em}
+.qbar{height:6px;border-radius:6px;background:var(--line);margin:8px 0 14px}.qbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--plum),var(--rose))}
+.pose{display:flex;justify-content:center;margin:2px 0 8px}.pose svg{width:116px;height:92px;stroke:var(--plum2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pose .gr{stroke:var(--line);stroke-width:2}
+.ph{margin:4px 0 12px}.ph img{width:100%;border-radius:14px;display:block}.pc{font-size:.68em;color:#8a7386;margin-top:4px;line-height:1.6}.pc a{color:inherit}
+
+.msf{direction:rtl;background:#FBF5E6;border:1.5px solid #D8C89A;border-radius:14px;padding:12px 8px;margin:0 auto 12px;max-width:640px}
+.msf .ln{display:block;white-space:pre;text-align:right;line-height:2.1;color:#23201A}
+.mhdr{display:flex;justify-content:space-between;font-family:"Amiri",serif;font-weight:700;color:#3d2b1f;font-size:1em;margin:0 4px 4px}
+.pfoot{text-align:center;font-family:"Amiri",serif;font-weight:700;color:#6d4f16;margin-top:4px}
+.pfoot span{border:1.5px solid #b89b4a;border-radius:50%;padding:1px 10px;background:#fbf3dc;font-size:.95em}
+.msf .ln span{cursor:pointer}
+.msf{position:relative;isolation:isolate}.msf .hlb{position:absolute;background:#ffe9a8;border-radius:9px;z-index:-1;pointer-events:none}
+.ayr{display:block!important;text-align:right}.ayr .sn{float:right;margin-left:8px}.ayr b{margin-inline-start:8px}.ayt{font-family:Amiri,serif;font-size:1.15em;line-height:2;margin-top:4px;clear:both}.ayt mark{background:#ffe9a8;border-radius:4px;padding:0 2px}
+#contPill{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:70;display:flex;align-items:center;gap:8px;background:#2e7d32;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:.85em;box-shadow:0 4px 14px #0004;max-width:92vw}#contPill svg{width:20px;height:20px;fill:#fff}
+.abr{display:flex;gap:4px;justify-content:space-between;margin:6px 0}.cb{flex:1 1 0;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--plum);cursor:pointer;padding:2px 1px}.cb .ci{width:34px;height:34px;border-radius:50%;background:#f8f2e3;display:flex;align-items:center;justify-content:center;color:#2e7d32}.cb .ci svg{width:21px;height:21px;margin:0;fill:currentColor}.cb .ci svg[fill=none]{fill:none}.cb.on .ci{background:#e1efe1}.cb b{font-size:.74em;white-space:nowrap}.cb i{font-style:normal;font-size:.5em;color:var(--muted);text-align:center;line-height:1.25}
+.sheet .src{font-size:.55em;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.msf .shdr{border:1.5px solid #C8AE6E;border-radius:10px;background:#F6EBCB;color:#5E4A16;text-align:center;font-weight:700;padding:5px 8px;margin:10px 2px 4px;font-size:1.02em}
+.msf .bsm{text-align:center;font-family:pgf1,"Amiri",serif;font-size:1.25em;margin:2px 0 6px;color:#23201A}
+.pgnav{display:flex;align-items:center;justify-content:center;margin:0 0 10px}
+.pgnav .pno{font-size:.92em;font-weight:700;color:var(--plum2)}
+.sheetWrap{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;max-width:640px;margin:0 auto;border-radius:16px 16px 0 0;padding:16px 16px 20px;max-height:72vh;overflow:auto}
+.sheet .x{float:left;border:0;background:#f2edf4;border-radius:999px;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sheet .ay{font-family:"Amiri",serif;font-size:1.0em;line-height:1.9;margin:2px 0 6px;padding-top:8px;overflow:visible}
+
+body.pgv{overflow:hidden;background:#EFE6D0}body.pgv main{padding:0!important}
+body.pgv #m{padding:0 12px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
+body.pgv .msf{border:0;background:#FBF5E6;padding:5px 0 0;margin:0 12px;max-width:none;box-sizing:border-box;border-radius:0;overflow:visible;flex:none;box-shadow:0 0 0 1px #E4D5AE inset}
+body.pgv.bars0 #abar{visibility:hidden}body.pgv.bars0 header{visibility:hidden}body.pgv.bars0 #tabbar{visibility:hidden}
+body.pgv .mhdr{margin:2px 8px 3px;font-size:.62em;flex:none;line-height:1.45;align-items:baseline;gap:10px}body.pgv .mhdr .mh-j{font-weight:700}body.pgv .mhdr .mh-s{font-size:.8em;opacity:.85}
+body.pgv .msf .ln span{word-spacing:0}
+body.pgv .msf .shdr{font-family:"Amiri",serif}
+body.pgv .msf .shdr{padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+body.pgv .pfoot{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 4px;height:26px}
+.pfoot .pn{border:1.5px solid #2f7a5b;border-radius:4px;min-width:30px;text-align:center;padding:0 6px;line-height:17px;background:#FBF5E6;color:#23201A;font-size:.68em}
+.pfoot .orn{width:36px;height:22px}
+.ixt{display:flex;gap:6px;margin:0 0 10px}.ixt button{flex:1;border:1px solid var(--line);background:#fff;color:var(--plum);border-radius:12px;padding:9px 4px;font:inherit;font-weight:700}.ixt button.on{background:var(--plum);color:#fff}
+#abar{gap:0;padding:4px 12px calc(4px + env(safe-area-inset-bottom))}#abar .r1,#abar .r2{gap:8px}#abar button{height:28px}#abPlay{width:34px;padding:0}#abPlay svg{width:15px;height:15px}#abSpd{height:26px;font-size:.78em;padding:0 4px}#abar .t{font-size:.76em}#abSeek{height:20px}#abTm{font-size:.7em}#abBwd,#abFwd{width:28px;height:28px}#abBwd svg,#abFwd svg{width:17px;height:17px}body.tb #abar{padding-bottom:4px}body.hasbar main,body.tb.hasbar main{padding-bottom:100px}
+</style></head><body>
+<script>
+(function(){function T(m){if(window.toast)toast(m)}
+window.addEventListener('offline',function(){T('لا يوجد اتصال بالإنترنت — يعمل التطبيق من النسخة المحفوظة')});
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='AUDIO'&&!navigator.onLine)T('هذا المقطع الصوتي غير محفوظ — يحتاج اتصالًا بالإنترنت أول مرة')},true);
+})();
+</script>
+
+<!-- ================= START ================= -->
+<section id="start">
+  <svg id="illus" viewBox="0 0 200 244" aria-label="رسم لمصلٍّ خاشع">
+    <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e3566"/><stop offset=".45" stop-color="#7c4a85"/>
+      <stop offset=".78" stop-color="#e58ca0"/><stop offset="1" stop-color="#f6c9a8"/></linearGradient></defs>
+    <path d="M100 6 C 38 6 20 62 20 112 L20 236 L180 236 L180 112 C180 62 162 6 100 6 Z" fill="url(#dawn)"/>
+    <circle cx="100" cy="168" r="30" fill="#fdf8f3" opacity=".92"/>
+    <ellipse cx="100" cy="232" rx="58" ry="7" fill="#fdf8f3" opacity=".35"/>
+    <g fill="#3a2b3f">
+      <circle cx="100" cy="128" r="13.5"/>
+      <path d="M100 143 c-17 0 -25 8 -27 23 l-5 55 c0 7 4 10 10 10 l44 0 c6 0 10 -3 10 -10 l-5 -55 c-2 -15 -10 -23 -27 -23 z"/>
+    </g>
+    <path d="M84 176 q16 10 32 0" stroke="#5e3566" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <h1>فاهم صلاتي</h1>
+  <p class="tag">افهم صلاتك وقرآنك وأذكارك خطوة بخطوة</p>
+  <button id="go">ابدأ</button>
+  <div class="srow">
+    <button class="sbtn" id="bShare"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7"/><path d="M21 12h-9a6 6 0 0 0-6 6v1"/></svg></span>مشاركة</button>
+    <button class="sbtn" id="bInst"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span>تثبيت</button>
+    <button class="sbtn" id="bVid"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>فيديو الشرح</button>
+  </div>
+  <div id="srcl"><a href="#sources">المصادر والشكر</a></div>
+  <div id="support">التواصل مع الدعم الفني: <a href="https://wa.me/966570057963" target="_blank" rel="noopener">واتساب</a></div>
+  <div id="credit">تصميم وتطوير: علي عويس - جميع الحقوق محفوظة</div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app">
+<header>
+  <button class="hbtn" id="hMenu" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="hbtn" id="hBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h1 id="hTitle">فاهم صلاتي</h1>
+  <button class="hbtn" id="hStart" aria-label="صفحة البداية" title="صفحة البداية"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></svg></button>
+  <button class="hbtn" id="fMinus">أ-</button>
+  <button class="hbtn" id="fPlus">أ+</button>
+</header>
+<main id="m"></main>
+</div>
+<div id="dback"></div>
+<div id="drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">القائمة</h3><button class="hbtn" id="dClose" style="color:var(--plum);background:#f6ecf1"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div><div id="dBody"></div></div>
+<div id="abar"><div class="r1"><button id="abPlay" aria-label="تشغيل/إيقاف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><span class="t" id="abT"></span><select id="abSpd" aria-label="السرعة"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><div class="r2"><button id="abBwd" aria-label="رجوع ١٠ ثوانٍ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 7l5 5V8c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5c0 3.87 3.13 7 7 7s7-3.13 7-7-3.13-7-7-7z"/><text x="12" y="16.4" font-size="7.5" text-anchor="middle" fill="currentColor">10</text></svg></button><input type="range" id="abSeek" min="0" max="1000" value="0" aria-label="شريط التقدم"><span id="abTm">0:00 / 0:00</span><button id="abFwd" aria-label="تقديم ١٠ ثوانٍ"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24,0) scale(-1,1)"><path d="M12 5V2L7 7l5 5V8c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5c0 3.87 3.13 7 7 7s7-3.13 7-7-3.13-7-7-7z"/></g><text x="12" y="16.4" font-size="7.5" text-anchor="middle" fill="currentColor">10</text></svg></button></div></div>
+<div id="tabbar">
+<button class="tbi" data-t="quran" data-h="#quran"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7c1.8 1.6 1.8 1.6 3.5 2.4-1.7.8-1.7.8-3.5 2.4-1.8-1.6-1.8-1.6-3.5-2.4 1.7-.8 1.7-.8 3.5-2.4z"/><path d="M9 16h6"/></svg><span>القرآن</span></button>
+<button class="tbi" data-t="wudu" data-h="#t/wudu"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6 5.5-10z"/><path d="M9.5 14.500a2.700 2.700 0 0 0 2.500 2.500"/></svg><span>الوضوء</span></button>
+<button class="tbi" data-t="salat" data-h="#t/salat"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 2.6-6.5 5.6-6.5 9.5V21h13v-8c0-3.9-2.9-6.9-6.5-9.5z"/><path d="M9.5 21v-4.5c0-1.6 1.1-2.7 2.5-3.6 1.4.9 2.5 2 2.5 3.6V21"/></svg><span>الصلاة</span></button>
+<button class="tbi" data-t="adhkar" data-h="#t/adhkar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="1.5 3.1"/><circle cx="12" cy="20.6" r="1.6"/></svg><span>الأذكار</span></button>
+<button class="tbi" data-t="more" data-h="#t/more"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg><span>المزيد</span></button>
+</div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const LS='fahmsalati_fajr';
+let S=JSON.parse(localStorage.getItem(LS)||'{}'); S.font=S.font||18; S.mj=S.mj||{};
+const save=()=>localStorage.setItem(LS,JSON.stringify(S));
+const $=q=>document.querySelector(q);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const A=new Audio();A.preload='auto';let playing=null;
+function ms(t){{const e=document.getElementById('abT');if(e)e.textContent=t||''}if(!('mediaSession' in navigator))return;try{
+ navigator.mediaSession.metadata=new MediaMetadata({title:t||'فاهم صلاتي',artist:'فاهم صلاتي',album:'فاهم صلاتي',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+if('mediaSession' in navigator){const M=navigator.mediaSession;
+ const h=(a,f)=>{try{M.setActionHandler(a,f)}catch(e){}};
+ h('play',()=>A.play());h('pause',()=>A.pause());
+ h('stop',()=>{A.pause()});
+ h('seekbackward',()=>{A.currentTime=Math.max(0,A.currentTime-10)});
+ h('seekforward',()=>{A.currentTime=Math.min(A.duration||1e9,A.currentTime+10)});
+ A.addEventListener('play',()=>{M.playbackState='playing'});
+ A.addEventListener('pause',()=>{M.playbackState='paused'});
+ A.addEventListener('ended',()=>{M.playbackState='none'})}
+
+const RATES=[0.75,1,1.25,1.5,2];S.rate=S.rate||1;if(RATES.indexOf(S.rate)<0)S.rate=1; A.defaultPlaybackRate=S.rate; function setRate(){A.defaultPlaybackRate=S.rate;A.playbackRate=S.rate;$('#abSpd').value=String(S.rate)}function fmtT(x){x=Math.max(0,Math.round(x||0));return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}let abDrag=false;A.addEventListener('timeupdate',()=>{if(abDrag)return;const d=A.duration||0;$('#abSeek').value=d?Math.round(A.currentTime/d*1000):0;$('#abTm').textContent=fmtT(A.currentTime)+' / '+fmtT(d)});
+A.addEventListener('loadstart',()=>{A.playbackRate=S.rate});
+A.addEventListener('play',()=>{$('#abar').style.display='flex';document.body.classList.add('hasbar');$('#abPlay').innerHTML=I.pause;A.playbackRate=S.rate});
+A.addEventListener('pause',()=>{$('#abPlay').innerHTML=I.play});
+A.addEventListener('ended',()=>{$('#abPlay').innerHTML=I.play});
+function hideBar(){$('#abar').style.display='none';document.body.classList.remove('hasbar')}
+document.addEventListener('DOMContentLoaded',()=>{$('#abPlay').onclick=()=>{if(A.paused)A.play();else A.pause()};
+ $('#abSpd').onchange=function(){S.rate=parseFloat(this.value);save();setRate()};$('#abBwd').onclick=()=>{A.currentTime=Math.max(0,(A.currentTime||0)-10)};$('#abFwd').onclick=()=>{const d=A.duration||0;A.currentTime=Math.min(d,(A.currentTime||0)+10)};$('#abSeek').addEventListener('input',function(){abDrag=true;const d=A.duration||0;$('#abTm').textContent=fmtT(this.value/1000*d)+' / '+fmtT(d)});$('#abSeek').addEventListener('change',function(){const d=A.duration||0;if(d)A.currentTime=this.value/1000*d;abDrag=false});setRate()});
+let CM={};const cu=c=>'audio/'+(CM[c]||c)+'.mp3';
+let N={wudu:[],sahw:[],fmist:[],khq:[]},V=[];
+const today=()=>new Date().toLocaleDateString('en-CA');
+let P2=[],Q=[],D=null,SC={},MQ={};
+const I={bookP:'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path style="fill:none" d="M4 9c7-2 14-1 20 3v26c-6-4-13-5-20-3zM44 9c-7-2-14-1-20 3v26c6-4 13-5 20-3z"/><circle style="fill:#fff" cx="24" cy="31" r="9"/><path style="fill:currentColor;stroke:none" d="M21 27v8l7-4z"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>',chevR:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>',chevL:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>',flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>',share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 13.41 12z"/></svg>'};
+window.CONT=null;
+function contClear(){window._cont=0;CONT=null;const e=document.getElementById('contPill');if(e)e.remove();document.querySelectorAll('.sheet [data-c]').forEach(b=>{b.classList.remove('on');const c=b.querySelector('.ci');if(c)c.innerHTML=I.bookP});document.querySelectorAll('.sheet [data-p],.sheet [data-tf]').forEach(b=>b.classList.remove('on'))}
+function contPill(){let e=document.getElementById('contPill');if(!e){e=document.createElement('button');e.id='contPill';e.onclick=()=>{stopA()};document.body.appendChild(e)}return e}
+function contShow(s,i,bsm){const sn=(MQ.find(x=>x.n===s)||{name:''}).name.replace(/^سُورَةُ /,''); document.querySelectorAll('.sheet [data-c]').forEach(b=>{b.classList.add('on');b.querySelector('.ci').innerHTML=I.pause})}
+function contFollow(s,i){const ref=s+':'+i;const m=document.querySelector('.msf');if(!m||!QT)return;const r=QT.find(x=>x.s===s&&x.a===i);if(!r)return;
+ if(+m.dataset.p===r.p){m._hl=ref;drawHl()}else{window._goAy=ref;flip(r.p)}}
+function contPlay(s,i,bsm,tries){if(!CONT||CONT.id!==window._cont)return;const my=CONT.id;const n=(MQ.find(x=>x.n===s)||{}).count||286;
+ if(!bsm&&i>n){contClear();return}
+ CONT.s=s;CONT.i=i;A.onerror=null;A.src=bsm?aud(1,1):aud(s,i);contShow(s,i,bsm);ms('سورة '+(MQ.find(x=>x.n===s)||{name:''}).name.replace(/^سُورَةُ /,'')+(bsm?' - البسملة':' - آية '+ar(i)));
+ A.onended=()=>{if(CONT&&CONT.id===my)contPlay(s,bsm?i:i+1,0,0)};
+ A.onerror=()=>{if(!CONT||CONT.id!==my)return;if((tries||0)<2)setTimeout(()=>{if(CONT&&CONT.id===my){A.load();A.play().catch(()=>{})}},800*((tries||0)+1)),tries=(tries||0)+1;else{toast('تعذر تحميل آية، ننتقل للتالية');A.onended()}};
+ if(!bsm)contFollow(s,i);
+ A.play().catch(()=>{if(CONT&&CONT.id===my&&A.error==null&&A.paused&&A.readyState<2){/* wait for events */}})}
+function contStart(s,a){stopA();const id=Date.now();window._cont=id;CONT={id:id,s:s,i:a};const bs=(a===1&&s!==1&&s!==9);
+ const go1=()=>contPlay(s,a,bs,0);if(!QT)loadQT().then(()=>{if(CONT&&CONT.id===id)contFollow(s,a)}).catch(()=>{});go1()}
+let TAFC=null;
+function tafContStart(list,btn){stopA();const id=Date.now();window._tfId=id;TAFC={id:id,list:list,i:0,btn:btn};tafContNext()}
+function tafContNext(){if(!TAFC||TAFC.id!==window._tfId)return;const k=TAFC.list[TAFC.i];if(!k){if(TAFC&&TAFC.btn)TAFC.btn.classList.remove('on');TAFC=null;return}
+ A.src='taf/'+k+'.mp3';ms('قراءة المختصر - الآية '+k);
+ A.onended=()=>{if(TAFC&&TAFC.id===window._tfId){TAFC.i++;tafContNext()}};
+ A.onerror=()=>{if(TAFC&&TAFC.id===window._tfId){TAFC.i++;tafContNext()}};
+ A.play().catch(()=>{})}
+function pBtn(b,on,lbl){b.innerHTML=(on?I.pause:I.play)+(lbl?'<span>'+lbl+'</span>':'')}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
+function stopA(){A.pause();A.onended=null;A.onerror=null;if(TAFC&&TAFC.btn)TAFC.btn.classList.remove('on');TAFC=null;window._tfId=0;contClear();if(playing){pBtn(playing,0,playing._lbl||'استمع');playing=null}}
+const aud=(s,a)=>`https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+function playClip(btn,clip){if(playing===btn){stopA();return}
+ stopA();A.src=cu(clip);{const cd=btn.closest('.card,.intro');const hh=cd&&cd.querySelector('h2');ms(hh?hh.textContent.replace(/^[٠-٩0-9]+/,''):'فاهم صلاتي')}A.onended=()=>{if(playing===btn){btn.innerHTML=btn._t;playing=null}};
+ btn._t=btn.innerHTML;
+ A.play().then(()=>{pBtn(btn,1,'إيقاف');playing=btn}).catch(()=>{toast('الصوت يصل قريبًا بإذن الله');playing=null})}
+function clipBtn(e,key,label){if(!e[key])return '';
+ return `<button class="ab sm" data-k="${key}">${label}</button>`}
+function playOne(url,btn,next){stopA();A.src=url;{const mm=url.match(/(\d{3})(\d{3})\.mp3$/);ms(mm?('سورة '+(MQ.find&&MQ.find(x=>x.n===+mm[1])||{name:''}).name.replace(/^سُورَةُ /,'')+' - آية '+(+mm[2])):'فاهم صلاتي')}A.onended=()=>{if(btn){pBtn(btn,0,'استمع');playing=null}if(next)next()};
+ A.play().then(()=>{if(btn){pBtn(btn,1,'إيقاف');playing=btn}}).catch(()=>toast('تعذر التشغيل، تحقق من الاتصال'))}
+function paras(t){return t.split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).map(x=>`<p>${x.replace(/\{([^}]*)\}/g,'<b>﴿$1﴾</b>')}</p>`).join('')}
+const lvl=h=>{h=h||'';return(!h||h==='#/'||h==='#start')?0:(h==='#quran'||h==='#home'||h.startsWith('#t/'))?1:2};
+try{if(!history.state||history.state.d==null)history.replaceState({d:0,m:null},'')}catch(e){}
+function go(h){const c=location.hash,lc=lvl(c),ln=lvl(h),st=history.state||{d:0,m:null},d=st.d||0;if(h===c)return;
+ const push=m=>{history.pushState({d:d+1,m:m},'',h);route()},rep=m=>{history.replaceState({d:d,m:m},'',h);route()};
+ if(ln===0){if(d>0){history.go(-d);return}rep(null);return}
+ if(ln===1){if(lc===0)push(null);else if(lc===1)rep(st.m);else{if(st.m===h){history.back();return}rep(null)}return}
+ if(lc===0)push(null);else if(lc===1)push(c);else rep(st.m)}
+function flip(n){window._flipping=1;try{history.replaceState(history.state,'','#p/'+n);route()}finally{window._flipping=0}}
+function show(id){$('#start').style.display=id?'none':'flex';$('#app').style.display=id?'block':'none'}
+function head(t,back){$('#hTitle').textContent=t;if(back==='#home'){const tb=tabOf(location.hash);back=tb==='quran'?'#quran':'#t/'+(tb||'salat')}$('#hBack').onclick=()=>go(back)}
+$('#hStart').onclick=()=>go('#/')
+window.addEventListener('hashchange',route);
+
+/* ---------- entry card ---------- */
+
+const POSE={
+ stand:'<circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-8 20M50 28l8 20"/>',
+ fold:'<circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-8 10 12-1M50 28l8 10-14-1"/>',
+ up:'<circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-12-8-2-10M50 28l12-8 2-10"/>',
+ ruku:'<circle cx="24" cy="44" r="7"/><path d="M31 46h31M62 46l-2 28M38 46l20 14"/>',
+ sujud:'<circle cx="24" cy="66" r="6"/><path d="M30 64l30-12M60 52l6 20h18M32 66l10 6"/>',
+ sit:'<circle cx="56" cy="16" r="7"/><path d="M56 24v34M56 58l-18 2M38 60l16 12h-22M56 32l-12 22"/>',
+ finger:'<circle cx="56" cy="16" r="7"/><path d="M56 24v34M56 58l-18 2M38 60l16 12h-22M56 32l-12 20 0-12"/>',
+ turn:'<circle cx="56" cy="16" r="7"/><path d="M56 24v34M56 58l-18 2M38 60l16 12h-22M56 32l-12 22M42 8l-8 4 8 4"/>',
+ qibla:'<rect x="34" y="22" width="32" height="30" rx="2"/><path d="M42 52v-12h8v12M34 30h32M50 62v10M44 68l6 6 6-6"/>'};
+const POSEMAP={qibla:'qibla',takbir:'up',istiftah:'fold',istiadha:'fold',ruku:'ruku',ruku_adhkar:'ruku',raf:'stand',sujud:'sujud',sujud_adhkar:'sujud',sujud_dhikr_4:'sujud',sujud_dhikr_5:'sujud',julus:'sit',sajda_thaniya:'sujud',takrar:'stand',tashahhud:'finger',shahadatayn:'finger',salat_nabi:'sit',hamid_majid:'sit',taawwudh:'sit',dua_before_salam:'sit',taslim:'turn'};
+
+/* ---------- faceless illustrations (inline, work offline) ---------- */
+const ART={
+ ghusl:'<path d="M30 10h40M50 10v8"/><path d="M38 22l-3 8M46 24l-2 10M54 24l2 10M62 22l3 8" /><circle cx="50" cy="44" r="6"/><path d="M50 50v14M50 54l-9 8M50 54l9 8M50 64l-6 11M50 64l6 11"/>',
+ tayammum:'<path d="M14 62q36-10 72 0"/><path d="M28 54v-18q0-4 4-4t4 4v10M36 46v-18q0-4 4-4t4 4v18M44 46v-16q0-4 4-4t4 4v18M52 48v-12q0-4 4-4t4 4v14q0 12-12 16l-12 2q-8 0-10-8"/><path d="M20 70h4M40 72h4M60 70h4M76 72h4"/>',
+ najasa:'<path d="M22 20h44l10 10v36H22z"/><path d="M66 20v10h10"/><path d="M34 40q6-6 12 0t10 6-8 8-14-4z"/><path d="M82 14q4 6 0 10-4-4 0-10z"/>',
+ hayd:'<rect x="22" y="16" width="56" height="52" rx="8"/><path d="M22 30h56M36 10v10M64 10v10"/><path d="M56 40a9 9 0 1 0 6 14 7 7 0 0 1-6-14z"/>',
+ jumua:'<path d="M18 68V40h14V30l10-10 10 10v10h8V28q0-14 14-18 14 4 14 18v40z"/><path d="M60 68V50a7 7 0 0 1 14 0v18M30 68v-10"/><path d="M60 12v-6"/>',
+ janaza:'<path d="M14 54h72v8H14z"/><path d="M20 54c0-14 12-18 30-18s30 4 30 18"/><path d="M34 54V40M50 54V36M66 54V40"/><path d="M26 70v4M74 70v4"/>',
+ kafan:'<path d="M12 40h76"/><path d="M14 46h72v8H14zM18 36h64v8H18z"/><path d="M22 28h56v8H22z"/><path d="M30 60h40"/>',
+ takbir4:'<g transform="translate(-8 0) scale(.62)"><circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-10 14M50 28l10 14"/></g><g transform="translate(40 0) scale(.62)"><circle cx="50" cy="14" r="7"/><path d="M50 22v28M50 50l-6 24M50 50l6 24M50 28l-10 14M50 28l10 14"/></g><path d="M20 62h44M20 66h44" /><path d="M66 24l8-8M66 34h12M66 44l8 8"/>',
+ salat:'<path d="M24 12h52v56H24z"/><path d="M32 20h36M32 62h36"/><path d="M50 24c-8 6-12 12-12 20h24c0-8-4-14-12-20z"/><path d="M42 44v10h16V44"/>',
+ salat2:'<path d="M24 14h52v52H24z"/><path d="M32 22h36M32 58h36"/><path d="M50 30a13 13 0 1 1-9.2 22.2"/><path d="M34 45l6.8 7 4-9"/>',
+ lahd:'<path d="M12 22h76v50H12z"/><path d="M12 46h40q14 0 14 12v14M52 46q-14 0-14 12v14"/><path d="M60 52h22M76 46l6 6-6 6"/><path d="M18 30h20M18 36h14"/>',
+ times:'<path d="M12 64h76"/><path d="M18 64a32 32 0 0 1 64 0"/><circle cx="50" cy="34" r="6"/><path d="M50 22v-6M32 30l-4-4M68 30l4-4M24 46h-6M76 46h6"/>',
+ review:'<path d="M26 26a26 26 0 0 1 46-4l4 4"/><path d="M76 14v14H62"/><path d="M74 54a26 26 0 0 1-46 4l-4-4"/><path d="M24 66V52h14"/><path d="M42 38h16v20H42z"/><path d="M46 44h8M46 50h8"/>',
+ quiz:'<circle cx="50" cy="40" r="26"/><path d="M41 32a9 9 0 1 1 13 8c-3 2-4 4-4 8"/><circle cx="50" cy="58" r="1.6"/>'
+};
+const artSvg=k=>ART[k]?`<div class="pose"><svg viewBox="0 0 100 80" aria-hidden="true">${ART[k]}</svg></div>`:'';
+const PHOTOS={
+ rug:{src:'photos/44-1-rug.webp',cap:'سجادة صلاة إيرانية (القرن ١٦) - متحف الميتروبوليتان للفنون، ملك عام CC0',url:'https://commons.wikimedia.org/wiki/File:Prayer_Rug_-_Iran_-_16th_century_-_MET_-_Inventory_number_17.120.124.jpg'},
+ mihrab:{src:'photos/54-2-mihrab.webp',cap:'محراب الجامع الأموي بدمشق - تصوير Dosseman، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Damascus_Umayyad_Mosque_interior_mihrab_area_1490.jpg'},
+ quran:{src:'photos/46-3-quran.webp',cap:'مصحف على كرسي - تصوير سيد شهاب الدين وجدي، رخصة CC BY 4.0',url:'https://commons.wikimedia.org/wiki/File:Qur%27an_and_Rehal.jpg'},
+ tasbih:{src:'photos/47-4-tasbih.webp',cap:'مسبحة - تصوير Frank C. Müller، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Tespih_(fcm).jpg'},
+ wudu:{src:'photos/48-5-wudu.webp',cap:'ميضأة الجامع الكبير في كوزان بتركيا - تصوير Zeynel Cebeci، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Ablution_fountain_of_B%C3%BCy%C3%BCk_Cami,_Kozan_01.JPG'},
+ fajr:{src:'photos/49-6-fajr.webp',cap:'شروق الشمس من جامع وزير خان بلاهور - تصوير Ehtasham Khan، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Lahore_sunrise_seen_from_Wazir_Khan_Mosque.jpg'},
+ masjid:{src:'photos/50-7-masjid.webp',cap:'داخلية جامع هدافنديجار ببورصة - تصوير Dosseman، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:H%C3%BCdavendigar_Mosque_Interior_6050.jpg'},
+ ruku:{src:'photos/3-15-ruku.webp',cap:'الركوع من الخلف - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164354/'},
+ tash:{src:'photos/5-17-tash.webp',cap:'الجلوس في الصلاة - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164364/'},
+ takbir:{src:'photos/1-13-takbir.webp',cap:'تكبيرة الإحرام من الخلف - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164357/'},
+ qiyam:{src:'photos/2-14-qiyam.webp',cap:'القيام في الصلاة من الخلف - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164529/'},
+ sujud:{src:'photos/4-16-sujud.webp',cap:'السجود من الخلف - تصوير Defrino Maasy، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/muslim-man-praying-in-mosque-on-red-carpet-31275879/'},
+ hands:{src:'photos/6-18-hands.webp',cap:'الدعاء بيدين مضمومتين مع مسبحة - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164509/'},
+ tasbih2:{src:'photos/7-19-tasbih.webp',cap:'مسبحة في اليد - تصوير Alena Darmel، رخصة Pexels المجانية',url:'https://www.pexels.com/photo/8164502/'},
+ wudu1:{src:'photos/51-10-wudu1.webp',cap:'المضمضة في الوضوء - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:A_Muslim_man_performs_ablution_(wudu)_during_the_holy_month_of_Ramadan.jpg'},
+ wudu2:{src:'photos/52-11-wudu2.webp',cap:'غسل اليدين في الوضوء - تصوير Pharouqenr، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Performing_Ablution_(Wudu)_During_Ramadan.jpg'},
+ jamaa:{src:'photos/53-12-jamaa.webp',cap:'صفوف المصلين ركوعًا في المسجد - تصوير Ehsanul Siddiq Aranya، رخصة CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Moments_of_Devotion,_Muslims_in_Ruku_during_Namaz.jpg'}};
+const photoTag=k=>PHOTOS[k]?`<div class="ph"><img loading="lazy" src="${PHOTOS[k].src}" alt="${PHOTOS[k].cap}"><div class="pc">${PHOTOS[k].cap} · <a href="${PHOTOS[k].url}" target="_blank" rel="noopener">المصدر والرخصة</a></div></div>`:'';
+const SECPHOTO={salat:'rug',salat2:'mihrab'};
+const STEPPHOTO={qibla:'qiyam',takbir:'takbir',istiftah:'hands',ruku:'ruku',ruku_adhkar:'hands',raf:'qiyam',sujud:'sujud',sujud_adhkar:'tasbih2',sujud_dhikr_4:'tasbih2',sujud_dhikr_5:'tasbih2',julus:'tash',sajda_thaniya:'sujud',tashahhud:'tash',taslim:'tash'};
+const WSTEPPHOTO={'fw-03':'wudu2','fw-04':'wudu1'};
+const ARTCARD={'jz-04':'kafan','jz-06':'takbir4','jz-07':'takbir4','jz-10':'lahd'};
+
+function poseSvg(id){const p=POSE[POSEMAP[id]];return p?`<div class="pose"><svg viewBox="0 0 100 80" aria-hidden="true">${p}<path class="gr" d="M8 76h84"/></svg></div>`:''}
+
+function card(e,num){const c=document.createElement('div');c.className='card fold'+(num===1?' open':'');
+ let h=`<h2>${num?`<span class="num">${ar(num)}</span>`:''}${e.title}<span class="car">${I.chev}</span></h2><div class="bd">`;
+  h+=ARTCARD[e.id]?artSvg(ARTCARD[e.id]):poseSvg(e.id);
+  h+=STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):'';
+ if(e.pos)h+=`<div class="pos">${e.pos}</div>`;
+ h+=paras(e.meaning||'');
+ if(e.dhikr)h+=`<div class="dk">${e.dhikr}</div>`;
+ if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
+ if(e.src)h+=`<div class="src">المصدر: ${e.src}</div>`;
+ h+=clipBtn(e,'clip',I.play+'<span>استمع للمعنى</span>');h+=clipBtn(e,'dclip',I.play+'<span>استمع للذكر</span>');
+ h+='</div>';
+ c.innerHTML=h;
+ c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+ c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playClip(b,e[b.dataset.k]));
+ return c}
+
+/* ---------- views ---------- */
+function vHome(){head('فاهم صلاتي','#/');show(1);const m=$('#m');m.innerHTML='';const doy0=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+ const ic={
+  walk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.5c-2.6 0-3.8 1.2-4.1 3.4l-.7 6.6c0 1 .6 1.5 1.4 1.5h6.8c.8 0 1.4-.5 1.4-1.5l-.7-6.6c-.3-2.2-1.5-3.4-4.1-3.4z"/><path d="M8.6 13.5q3.4 1.6 6.8 0"/></svg>',
+  fatiha:'<svg viewBox="0 0 24 24"><path d="M12 5c-2-1.4-4.5-1.8-8-1.8v14c3.5 0 6 .4 8 1.8 2-1.4 4.5-1.8 8-1.8v-14c-3.5 0-6 .4-8 1.8z"/><path d="M12 5v14"/></svg>',
+  adhkar:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="1.5 3.1"/><circle cx="12" cy="20.6" r="1.6"/></svg>',
+  adh2:'<svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>',
+  quran:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7c1.8 1.6 1.8 1.6 3.5 2.4-1.7.8-1.7.8-3.5 2.4-1.8-1.6-1.8-1.6-3.5-2.4 1.7-.8 1.7-.8 3.5-2.4z"/><path d="M9 16h6"/></svg>',
+  salat:'<svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 2.6-6.5 5.6-6.5 9.5V21h13v-8c0-3.9-2.9-6.9-6.5-9.5z"/><path d="M9.5 21v-4.5c0-1.6 1.1-2.7 2.5-3.6 1.4.9 2.5 2 2.5 3.6V21"/></svg>',
+  mistakes:'<svg viewBox="0 0 24 24"><path d="M12 3.8L2.8 20h18.4z"/><path d="M12 9.8v5"/><circle cx="12" cy="17.3" r=".9"/></svg>',
+  mj:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8.5 12l2.5 2.5 5-5"/></svg>',
+  before:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.600-7.500 10.200-7.500 10.200z"/></svg>',
+  wudu:'<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.500-6 5.500-10z"/><path d="M9.500 14.500a2.700 2.700 0 0 0 2.500 2.500"/></svg>',
+  pray:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></svg>',
+  sahw:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700"/><circle cx="12" cy="16.800" r=".9"/></svg>',
+  p2:'<svg viewBox="0 0 24 24"><path d="M5 4.500h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 12.500h5"/></svg>',
+  times:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/><path d="M12 2.500v1.500"/></svg>',
+  review:'<svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 0 1 13-5l2 2"/><path d="M19.500 4.500V9H15"/><path d="M19.500 12a7.500 7.500 0 0 1-13 5l-2-2"/></svg>',
+  videos:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>'};
+ const secs=[
+ ['الطهارة',[['before','قبل الوضوء'],['wudu','الوضوء خطوة بخطوة']]],
+ ['الصلاة',[['pray','صلِّ معي'],['walk','رحلة الصلاة'],['fatiha','الفاتحة في العمق'],['adhkar','أذكار الصلاة ومعانيها'],['salat','صلاتك الخمس والنوافل'],['sahw','لو سهوت؟']]],
+ ['مواقيت وتنبيه',[['times','مواقيت الصلاة'],['mistakes','أخطاء شائعة']]],
+ ['فقه وتثبيت',[['p2','مسائل من الفقه الميسر'],['quiz','اختبر فهمك'],['review','ورد المراجعة'],['mujaz','موجز الأسرار']]],
+ ['القرآن والحلقات',[['quran','القرآن مع التفسير'],['videos','حلقات عن الصلاة']]]];
+ const sp=document.createElement('button');sp.className='ab';sp.style.cssText='display:block;width:100%;margin:2px 0 12px;padding:14px;font-size:1.05em;background:linear-gradient(135deg,#6d3a6f,#c0577f);color:#fff;border:0';sp.textContent='ابدأ الصلاة';sp.onclick=()=>go('#pray');m.appendChild(sp);
+ const kqi=N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
+ if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const kc=document.createElement('div');kc.className='card kq elderhide';
+  kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">خشوع اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">${I.play}<span>استمع</span></button><div class="src">سؤال تأمل من وضعنا، مرتبط بمصدره في الكتب</div></div>`;
+  kc.classList.add('fold');
+  m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip)}
+ const SECTHUMB=['photos/48-5-wudu.webp','photos/44-1-rug.webp','photos/49-6-fajr.webp','photos/50-7-masjid.webp','photos/46-3-quran.webp'];
+ secs.forEach(([st,ts],si)=>{const hd=document.createElement('div');hd.className='card fold secA'+si;
+  hd.innerHTML=`<h2><img class="sth" loading="lazy" src="${SECTHUMB[si]}" alt="">${st}<span class="car">${I.chev}</span></h2><div class="bd"></div>`;
+  hd.querySelector('h2').onclick=()=>hd.classList.toggle('open');
+  const g=document.createElement('div');g.className='grid';hd.querySelector('.bd').appendChild(g);
+  ts.forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';
+   e.innerHTML=`<span class="c">${ic[id]}</span><b>${t}</b>`;e.onclick=()=>go('#'+id);g.appendChild(e)});
+  m.appendChild(hd)});
+ const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+ const pool=D.walk.concat(D.fatiha).concat(D.salat);
+ const md=pool[doy%pool.length];
+ const mc=document.createElement('div');mc.className='card fold elderhide mnc';
+ let mh=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="pos">${md.title}</div>`;
+ mh+=paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '));
+ mh+='</div>';
+ mc.innerHTML=mh;m.appendChild(mc);
+ mc.querySelector('h2').onclick=()=>mc.classList.toggle('open');
+ const dk0=D.adhkar[doy%D.adhkar.length],td0=today(),dkk='dk|'+td0;
+ const dc=document.createElement('div');dc.className='card fold elderhide dkc';
+ dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
+ m.appendChild(dc);
+ dc.querySelector('h2').onclick=()=>dc.classList.toggle('open');
+ dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()};
+ const f=document.createElement('div');f.style.cssText='text-align:center;margin-top:26px;font-size:.82em';
+ f.innerHTML='<a href="#sources" style="color:var(--plum2)">المصادر والشكر</a><div style="color:var(--muted);margin-top:8px">الأذكار والأحاديث والآيات والعناوين مشكولة. تشكيل الشروح قيد المراجعة اللغوية.</div>';m.appendChild(f)}
+
+function vWalk(){head('رحلة الصلاة','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">معنى كل خطوة من خطوات الصلاة، من إقبالك عليها حتى تسليمك منها، بأذكارها وأدلتها من كتاب «أول مرة أصلي» و«مختصر منهاج القاصدين».</div>');
+ let i=0;const q0=D.walk.findIndex(x=>x.id==='qibla');D.walk.slice(q0).forEach(e=>{i++;
+  if(e.id==='ruku'){const f=document.createElement('div');f.className='card';f.style.textAlign='center';
+   f.innerHTML='<b style="color:var(--plum)">ثم قراءة سورة الفاتحة</b><div class="pos">لها باب كامل هنا</div>';
+   const b=document.createElement('button');b.className='ab';b.textContent='ادخل باب الفاتحة في العمق';b.onclick=()=>go('#fatiha');f.appendChild(b);m.appendChild(f)}
+  m.appendChild(card(e,i))});
+ done(m,'#home')}
+
+function vFatiha(){head('الفاتحة في العمق','#home');show(1);const m=$('#m');m.innerHTML='';
+ const t=document.createElement('div');t.className='intro';
+ t.innerHTML='سورة الفاتحة هي أعظم ما تقرؤه في صلاتك، تكررها في كل ركعة. هذه معانيها آية آية من كتاب «أول مرة أصلي».';
+ const b=document.createElement('button');b.className='ab';pBtn(b,0,'استمع للفاتحة كاملة');
+ b.onclick=()=>{if(playing===b){stopA();return}
+  let i=1;const nx=()=>{if(i>7)return;playOne(aud(1,i),null,()=>{i++;nx()});if(playing)playing=null;pBtn(b,1,'إيقاف');playing=b};
+  stopA();A.onended=null;pBtn(b,1,'إيقاف');playing=b;i=1;
+  const step=()=>{if(playing!==b)return;if(i>7){pBtn(b,0,'استمع للفاتحة كاملة');playing=null;return}
+   A.src=aud(1,i);ms('سورة الفاتحة - آية '+i);A.onended=()=>{i++;step()};A.play().catch(()=>{toast('تعذر التشغيل');playing=null;pBtn(b,0,'استمع للفاتحة كاملة')})};
+  step()};
+ t.appendChild(b);m.appendChild(t);
+ D.fatiha.forEach((e,i)=>m.appendChild(card(e,i+1)));
+ done(m,'#home')}
+
+function vAdhkar(){head('أذكار الصلاة ومعانيها','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">كل ذكر ودعاء تقوله في صلاتك مرتب بترتيب الصلاة، مع معناه ومصدره، لتقوله وأنت فاهم.</div>');
+ D.adhkar.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold'+(i===0?' open':'');
+  let h=`<h2>${e.title}<span class="car">${I.chev}</span></h2><div class="bd">${STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):''}<div class="dk">${e.dhikr}</div>${paras(e.meaning||'')}`;
+  if(e.hadith)h+=`<div class="hd">${e.hadith}</div>`;
+  h+=`<div class="src">المصدر: ${e.src}</div>`;
+  h+=clipBtn(e,'clip',I.play+'<span>استمع للمعنى</span>')+clipBtn(e,'dclip',I.play+'<span>استمع للذكر</span>');
+  h+='</div>';
+  c.innerHTML=h;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+  c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playClip(b,e[b.dataset.k]));
+  m.appendChild(c)});
+ done(m,'#home')}
+
+function vAdh2(cat){const m=$('#m');
+ if(!AD){head('جسم الأذكار','#home');show(1);m.innerHTML='<div class="card"><div class="pos">تعذر تحميل بيانات الأذكار، أعد المحاولة بعد لحظات.</div></div>';return}
+ if(!cat){head('جسم الأذكار','#home');show(1);m.innerHTML='';
+  m.insertAdjacentHTML('beforeend','<div class="intro">الأذكار والأدعية المتعلقة بعمل اليوم والليلة، كما جاءت في كتاب «فقه الأدعية والأذكار» للشيخ عبد الرزاق بن عبد المحسن البدر: نصُّ الذكر مشكولًا، ثم معناه، ثم دليله وتخريجه.</div>');
+  const g=document.createElement('div');g.className='grid';
+  AD.cats.forEach(c=>{const n=AD.items.filter(x=>x.c===c.id).length;if(!n)return;
+   const e=document.createElement('div');e.className='tile';
+   e.innerHTML='<span class="c">'+I.chev+'</span><b>'+c.t+'</b><i style="display:block;font-size:.7em;color:var(--muted);font-style:normal">'+ar(n)+' ذكر</i>';
+   e.onclick=()=>go('#adh2/'+c.id);g.appendChild(e)});
+  m.appendChild(g);done(m,'#home');return}
+ const c=AD.cats.find(x=>x.id===cat);if(!c){go('#adh2');return}
+ head(c.t,'#home');show(1);m.innerHTML='';
+ if(c.sub)m.insertAdjacentHTML('beforeend','<div class="intro">'+c.sub+'</div>');
+ AD.items.filter(x=>x.c===cat).forEach((e,i)=>{const k=document.createElement('div');k.className='card fold'+(i===0?' open':'');
+  let h=`<h2>${e.t}<span class="car">${I.chev}</span></h2><div class="bd"><div class="dk">${e.dk}</div>`;
+  if(e.mn)h+=paras(e.mn);
+  if(e.hd)h+=`<div class="hd">${e.hd}</div>`;
+  h+=`<div class="src">المصدر: ${e.src}</div></div>`;
+  k.innerHTML=h;k.querySelector('h2').onclick=()=>k.classList.toggle('open');m.appendChild(k)});
+ done(m,'#adh2');}
+
+function vSalat(){head('صلاتك الخمس والنوافل','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">لكل صلاة من الصلوات الخمس وقتها ومعناها وتجليها، ومعها قيام الليل وصلاة الضحى، من كتاب «قناديل الصلاة» لفريد الأنصاري و«مختصر منهاج القاصدين»، بأدلتها موثقة بأرقام صفحاتها.</div>'+photoTag('jamaa'));
+ D.salat.forEach((e,i)=>m.appendChild(card(e,i+1)));
+ done(m,'#home')}
+
+function vMistakes(){head('أخطاء شائعة','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">تنبيهات على أخطاء تذهب بخشوع الوضوء والصلاة، من «مختصر منهاج القاصدين»، لتتجنبها فيعمر قلبك في صلاتك.</div>');
+ D.mistakes.forEach((e,i)=>m.appendChild(card(e,i+1)));
+ if(N.fmist&&N.fmist.length){const hd=document.createElement('div');hd.className='sec';hd.textContent='أخطاء في أحكام الوضوء';m.appendChild(hd);
+  N.fmist.forEach((e,i)=>m.appendChild(card({title:e.title,meaning:e.text,src:e.src,clip:e.clip},i+1)))}
+ done(m,'#home')}
+
+
+function vBefore(){head('قبل الوضوء','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">قبل أن تمسّ الماء، هيّئ قلبك. هذه محطات تسبق الوضوء والصلاة، من «مختصر منهاج القاصدين» و«أول مرة أصلي».</div>');
+ const q0=D.walk.findIndex(x=>x.id==='qibla');
+ D.walk.slice(0,q0).forEach((e,i)=>m.appendChild(card(e,i+1)));
+ const b=document.createElement('button');b.className='ab';b.style.cssText='display:block;margin:18px auto 0';b.textContent='ابدأ الوضوء خطوة بخطوة';b.onclick=()=>go('#wudu');m.appendChild(b);
+ done(m,'#home')}
+
+const WI={ 'fw-01':'<path d="M12 20s-7-4.300-7-9.500A4 4 0 0 1 12 8a4 4 0 0 1 7 2.500C19 15.700 12 20 12 20z"/>',
+ 'fw-02':'<path d="M7 9c0-2 2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2 3 5 3 5-1 5-3"/>',
+ 'fw-03':'<path d="M7 20v-7M10 20V8M13 20V7M16 20V10M19 20v-5"/><path d="M5 20h16"/>',
+ 'fw-04':'<path d="M12 4c2.500 3 4.500 5 4.500 8a4.500 4.500 0 0 1-9 0c0-3 2-5 4.500-8z"/>',
+ 'fw-05':'<ellipse cx="12" cy="12" rx="6" ry="8"/><path d="M4 6c1 1 2 2 2 4M20 6c-1 1-2 2-2 4"/>',
+ 'fw-06':'<path d="M4 18c3-6 7-9 16-9"/><path d="M4 18h4"/><circle cx="19" cy="9" r="1.500"/>',
+ 'fw-07':'<path d="M5 14a7 7 0 0 1 14 0"/><path d="M8 11c1-2 3-3 4-3s3 1 4 3"/><path d="M12 17v3"/>',
+ 'fw-08':'<path d="M8 4v10c0 2 1 3 3 3h5c2 0 3 1 3 3"/><path d="M8 20h12"/>',
+ 'fw-09':'<path d="M5 6h14M5 12h14M5 18h14"/><path d="M9 4v4M13 10v4M17 16v4"/>',
+ 'fw-10':'<path d="M12 3l2.200 5 5.300.5-4 3.600 1.200 5.300L12 14.500 7.300 17.400 8.500 12 4.500 8.500 9.800 8z"/>',
+ 'fw-11':'<circle cx="12" cy="12" r="8"/><path d="M8 8l8 8M16 8l-8 8"/>'};
+function vWudu(){head('الوضوء خطوة بخطوة','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">الوضوء مفتاح الصلاة. اتبع الخطوات واحدة واحدة، واضغط «تمام» بعد كل خطوة. الخطوات من كتاب «الفقه الميسر»، وتذكّر أن تتوضأ بقلب حاضر.</div>'+photoTag('wudu'));
+ const ay=document.createElement('div');ay.className='card fold';
+ ay.innerHTML='<h2>آية الوضوء<span class="car">'+I.chev+'</span></h2><div class="bd"><div class="ay">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾</div><div class="src">المائدة: ٦ (بصوت الشيخ المنشاوي)</div><button class="ab sm" id="ayb">${I.play}<span>استمع للآية</span></button></div>';
+ m.appendChild(ay);ay.querySelector('h2').onclick=()=>ay.classList.toggle('open');
+ ay.querySelector('#ayb').onclick=e=>{const b=e.target;if(playing===b){stopA();return}playOne(aud(5,6),b);pBtn(b,1,'إيقاف');playing=b;b._t=I.play+'<span>استمع للآية</span>'};
+ const steps=N.wudu.filter(x=>x.id!=='fw-11');
+ const pr=document.createElement('div');pr.className='prog';pr.innerHTML='<i></i>';m.appendChild(pr);
+ const k='wd|'+today();S.wd=S.wd||{};S.wd[k]=S.wd[k]||{};
+ const upd=()=>{const n=steps.filter(x=>S.wd[k][x.id]).length;pr.firstChild.style.width=(100*n/steps.length)+'%'};
+ steps.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold step'+(S.wd[k][e.id]?' ok':'')+(i===0?' open':'');
+  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">${I.chev}</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI[e.id]||''}</svg></div>${WSTEPPHOTO[e.id]?photoTag(WSTEPPHOTO[e.id]):''}${paras(e.text)}<div class="src">المصدر: ${e.src}</div><div style="clear:both"></div></div>`;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+  const bd=c.querySelector('.bd');
+  const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,e.clip);
+  const ok=document.createElement('button');ok.className='okb';ok.innerHTML=S.wd[k][e.id]?I.check+'<span>تمّت</span>':'تمام';
+  ok.onclick=()=>{S.wd[k][e.id]=!S.wd[k][e.id];ok.innerHTML=S.wd[k][e.id]?I.check+'<span>تمّت</span>':'تمام';c.classList.toggle('ok',!!S.wd[k][e.id]);save();upd();
+   if(S.wd[k][e.id]){const nx=c.nextElementSibling;if(nx&&nx.classList.contains('step')){nx.classList.add('open');nx.scrollIntoView({behavior:'smooth',block:'start'})}}};
+  bd.appendChild(lb);bd.appendChild(ok);m.appendChild(c)});
+ upd();
+ const nq=N.wudu.find(x=>x.id==='fw-11');
+ if(nq){const c=document.createElement('div');c.className='card fold';c.innerHTML=`<h2>${nq.title}<span class="car">${I.chev}</span></h2><div class="bd"><div class="wi"><svg viewBox="0 0 24 24">${WI['fw-11']}</svg></div>${paras(nq.text)}<div class="src">المصدر: ${nq.src}</div><div style="clear:both"></div></div>`;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+  const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,nq.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)}
+ const nb=document.createElement('button');nb.className='ab';nb.style.cssText='display:block;margin:18px auto 0';nb.textContent='بعد الوضوء: صلِّ معي';nb.onclick=()=>go('#pray');m.appendChild(nb);
+ done(m,'#home')}
+
+function vPray(){head('صلِّ معي','#home');show(1);const m=$('#m');m.innerHTML='';
+ const q0=D.walk.findIndex(x=>x.id==='qibla'),q1=D.walk.findIndex(x=>x.id==='taslim');
+ const L=D.walk.slice(q0,q1+1);let i=0,auto=true,tok=0;
+ m.insertAdjacentHTML('beforeend','<div class="intro">صلِّ وأنا معك. في كل خطوة تسمع ما يُقال ومعناه. اضغط «تشغيل» وسيمضي بك خطوة بعد خطوة، أو تنقّل بنفسك.</div>');
+ const box=document.createElement('div');m.appendChild(box);
+ const clips=e=>[e.dclip,e.clip].filter(Boolean);
+ function playStep(){const my=++tok;const cl=clips(L[i]);let j=0;stopA();
+  const nx=()=>{if(my!==tok)return;if(j<cl.length){A.src=cu(cl[j]);ms(L[i].title.replace(/[\u064B-\u0652]/g,''));j++;A.onended=nx;A.play().catch(()=>toast('الصوت يصل قريبًا بإذن الله'))}
+   else if(auto&&i<L.length-1){i++;render();playStep()}};nx()}
+ function render(){const e=L[i];box.innerHTML='';const c=document.createElement('div');c.className='card big';
+  const first=(e.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,3).join(' ');
+  c.innerHTML=`<div class="pos">الخطوة ${ar(i+1)} من ${ar(L.length)}</div><h2>${e.title}</h2>${poseSvg(e.id)}${STEPPHOTO[e.id]?photoTag(STEPPHOTO[e.id]):''}${e.dhikr?`<div class="dk">${e.dhikr}</div>`:''}${paras(first)}<details><summary style="color:var(--plum2);cursor:pointer">المعنى كاملًا</summary>${paras(e.meaning||'')}${e.hadith?`<div class="hd">${e.hadith}</div>`:''}</details><div class="src">المصدر: ${e.src||''}</div>`;
+  const pr=document.createElement('div');pr.className='prog';pr.style.marginTop='12px';pr.innerHTML=`<i style="width:${100*(i+1)/L.length}%"></i>`;c.appendChild(pr);
+  const ct=document.createElement('div');ct.className='ctl';
+  const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='ab'+(cls?' on':'');b.innerHTML=t;b.onclick=f;ct.appendChild(b);return b};
+  mk(I.chevR+'<span>السابق</span>',()=>{if(i>0){i--;tok++;stopA();render()}});
+  mk(I.play+'<span>تشغيل</span>',()=>playStep(),1);
+  mk(I.chevL+'<span>التالي</span>',()=>{if(i<L.length-1){i++;tok++;stopA();render()}});
+  const at=mk(auto?'تلقائي: نعم':'تلقائي: لا',()=>{auto=!auto;at.textContent=auto?'تلقائي: نعم':'تلقائي: لا'});
+  c.appendChild(ct);box.appendChild(c)}
+ render();done(m,'#home')}
+
+function vSahw(){head('لو سهوت؟','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">السهو يقع لكل مصلٍّ. هذه خطوات سريعة لما تفعله، من كتاب «الفقه الميسر» بأدلتها. اقرأ الحالة التي أنت فيها.</div>');
+ N.sahw.forEach((e,i)=>{const c=document.createElement('div');c.className='card fold'+(i===0?' open':'');
+  c.innerHTML=`<h2><span class="num">${ar(i+1)}</span>${e.title}<span class="car">${I.chev}</span></h2><div class="bd">${paras(e.text)}<div class="src">المصدر: ${e.src}</div></div>`;
+  c.querySelector('h2').onclick=()=>c.classList.toggle('open');
+  const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,e.clip);c.querySelector('.bd').appendChild(lb);m.appendChild(c)});
+ m.insertAdjacentHTML('beforeend','<div class="note">عند الاختلاف في موضع السجود، اسأل أهل العلم في بلدك.</div>');
+ done(m,'#home')}
+
+function vVideos(){head('حلقات عن الصلاة','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro">حلقات عن الصلاة لعلماء ودعاة، تُعرض بمشغّل يوتيوب الرسمي مع نسبتها لأصحابها. لا نحمّل الفيديو ولا نعيد رفعه.</div>');
+ if(!V.length){m.insertAdjacentHTML('beforeend','<div class="card">القائمة قيد الاعتماد، وتُضاف قريبًا بإذن الله.</div>')}
+ const cats=[...new Set(V.map(v=>v.cat))];
+ cats.forEach(ct=>{const hd=document.createElement('div');hd.className='sec';hd.textContent=ct;m.appendChild(hd);if(ct==='بودكاست عام')m.insertAdjacentHTML('beforeend','<div class="intro">حلقات عامة من بودكاست، ليست من دروس العلماء ولا من كتبك. تُعرض بمشغّل يوتيوب الرسمي مع نسبتها، فاسمعها بعين الناقد.</div>');
+  V.filter(v=>v.cat===ct).forEach(v=>{const c=document.createElement('div');c.className='card';
+   c.innerHTML=`<h2>${v.title}</h2><div class="pos">${v.who}${v.channel?' - قناة '+v.channel:''}</div><div class="vid"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><button aria-label="تشغيل">${I.play}</button></div><div class="row"><a class="ab sm" style="text-decoration:none" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">افتح في يوتيوب</a></div>`;
+   c.querySelector('.vid button').onclick=()=>{stopA();c.querySelector('.vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
+   m.appendChild(c)})});
+ done(m,'#home')}
+
+const NQ=t=>t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/ء/g,'').replace(/\s+/g,' ').trim();
+let QT=null,QTp=null;
+function loadQT(){if(QT)return Promise.resolve(QT);if(!QTp)QTp=Promise.all([1,2,3,4].map(i=>fetch('qtext'+i+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(a=>[].concat(...a)).then(j=>{QT=j.map(r=>{let n='';for(const ch of r[3]){const c=NQ(ch);if(ch===' '){if(n&&n[n.length-1]!==' ')n+=' '}else if(c)n+=c}return {s:r[0],a:r[1],p:r[2],t:r[3],n:n}});return QT}).catch(e=>{QTp=null;throw e});return QTp}
+function ayahSearch(f,list){const fn=NQ(f);if(!QT){const info=document.createElement('div');info.className='chip';info.style.cursor='default';info.textContent='جارٍ تحميل نص القرآن للبحث…';list.appendChild(info);
+  loadQT().then(()=>{const inp=document.querySelector('input.q');if(inp&&NQ(inp.value)===fn){list.innerHTML='';ayahSearch(f,list)}}).catch(()=>{info.textContent='تعذر تحميل نص القرآن، تحقق من الاتصال وأعد المحاولة'});return}
+ const hits=[];for(const r of QT){const i=r.n.indexOf(fn);if(i>=0)hits.push([r,i])}
+ const h=document.createElement('div');h.className='chip';h.style.cursor='default';h.textContent=hits.length?('نتائج الآيات: '+ar(hits.length)):'لا توجد آيات مطابقة';list.appendChild(h);
+ const show=(from)=>{hits.slice(from,from+60).forEach(([r,i])=>{const nm=MQ.find(x=>x.n===r.s).name.replace(/^سُورَةُ /,'');
+  /* map normalized index back to original text */
+  let k=0,pos=0;const idx=[];for(let q=0,c=0;q<r.t.length;q++){}
+  const e=document.createElement('div');e.className='srow2 ayr';
+  const txt=r.t;let on=0,st=-1,en=-1;{let ni=0;for(let q=0;q<txt.length;q++){const ch=txt[q];const c=ch===' '?' ':NQ(ch);if(c){if(ni===i&&st<0)st=q;ni+=c.length;if(ni>=i+fn.length&&en<0){en=q+1}}else if(st>=0&&en<0){}}}
+  if(st<0){st=0;en=0}
+  let en2=en;while(en2<txt.length&&/[\u064B-\u065F\u0670\u06D6-\u06ED\u0653-\u0655]/.test(txt[en2]))en2++;
+  const ctxS=Math.max(0,st-40);const pre=(ctxS>0?'…':'')+txt.slice(ctxS,st);const post=txt.slice(en2,en2+80)+(en2+80<txt.length?'…':'');
+  e.innerHTML='<span class="sn">'+ar(r.a)+'</span><b>'+nm+'</b><div class="ayt">'+pre+'<mark>'+txt.slice(st,en2)+'</mark>'+post+'</div>';
+  e.onclick=()=>{window._goAy=r.s+':'+r.a;goPre(r.p)};list.appendChild(e)});
+  if(from+60<hits.length){const mb=document.createElement('button');mb.className='ab sm';mb.textContent='عرض المزيد';mb.onclick=()=>{mb.remove();show(from+60)};list.appendChild(mb)}};
+ show(0)}
+function vQuran(){head('القرآن مع التفسير','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend','<div class="intro" style="font-size:.85em">القرآن الكريم كاملًا بصفحات المصحف المدني. اسحب لتقليب الصفحات، واضغط على أي آية لتسمعها بصوت الشيخ المنشاوي، وتسمع تفسيرها من المختصر في التفسير.</div><div class="ph" style="max-width:46%;margin:4px auto 12px"><img loading="lazy" src="'+PHOTOS.quran.src+'" alt="مصحف"></div>');
+ const q=document.createElement('input');q.className='q';q.placeholder='ابحث';m.appendChild(q);
+ {const cc2=document.createElement('div');cc2.className='chip';cc2.textContent='كمّل من حيث وقفت: صفحة '+ar(S.lastP||1);cc2.onclick=()=>goPre(S.lastP||1);m.appendChild(cc2)}
+ {const tdn=Object.keys(S.tf||{}).length;if(tdn>0){const tdc=document.createElement('div');tdc.className='chip';tdc.style.cursor='default';tdc.textContent='سمعت التفسير: '+ar(tdn)+' من ١١٤';m.appendChild(tdc)}}
+ const list=document.createElement('div');m.appendChild(list);
+ const RUBS=[[1,1,1],[5,2,26],[7,2,44],[9,2,60],[11,2,75],[14,2,92],[17,2,106],[19,2,124],[22,2,142],[24,2,158],[27,2,177],[29,2,189],[32,2,203],[34,2,219],[37,2,233],[39,2,243],[42,2,253],[44,2,263],[46,2,272],[49,2,283],[51,3,15],[54,3,33],[56,3,52],[59,3,75],[62,3,93],[64,3,113],[67,3,133],[69,3,153],[72,3,171],[74,3,186],[77,4,1],[79,4,12],[82,4,24],[84,4,36],[87,4,58],[89,4,74],[92,4,88],[94,4,100],[97,4,114],[100,4,135],[102,4,148],[104,4,163],[106,5,1],[109,5,12],[112,5,27],[114,5,41],[117,5,51],[119,5,67],[121,5,82],[124,5,97],[126,5,109],[129,6,13],[132,6,36],[134,6,59],[137,6,74],[140,6,95],[142,6,111],[144,6,127],[146,6,141],[148,6,151],[151,7,1],[154,7,31],[156,7,47],[158,7,65],[162,7,88],[164,7,117],[167,7,142],[170,7,156],[173,7,171],[175,7,189],[177,8,1],[179,8,22],[182,8,41],[184,8,61],[187,9,1],[189,9,19],[192,9,34],[194,9,46],[196,9,60],[199,9,75],[201,9,93],[204,9,111],[206,9,122],[209,10,11],[212,10,26],[214,10,53],[217,10,71],[219,10,90],[222,11,6],[224,11,24],[226,11,41],[228,11,61],[231,11,84],[233,11,108],[236,12,7],[238,12,30],[242,12,53],[244,12,77],[247,12,101],[249,13,5],[252,13,19],[254,13,35],[256,14,10],[259,14,28],[262,15,1],[264,15,49],[267,16,1],[270,16,30],[272,16,51],[275,16,75],[277,16,90],[280,16,111],[282,17,1],[284,17,23],[287,17,50],[289,17,70],[292,17,99],[295,18,17],[297,18,32],[299,18,51],[302,18,75],[304,18,99],[306,19,22],[309,19,59],[312,20,1],[315,20,55],[317,20,83],[319,20,111],[322,21,1],[324,21,29],[326,21,51],[329,21,83],[332,22,1],[334,22,19],[336,22,38],[339,22,60],[342,23,1],[344,23,36],[347,23,75],[350,24,1],[352,24,21],[354,24,35],[356,24,53],[359,25,1],[362,25,21],[364,25,53],[367,26,1],[369,26,52],[371,26,111],[374,26,181],[377,27,1],[379,27,27],[382,27,56],[384,27,82],[386,28,12],[389,28,29],[392,28,51],[394,28,76],[396,29,1],[399,29,26],[402,29,46],[404,30,1],[407,30,31],[410,30,54],[413,31,22],[415,32,11],[418,33,1],[420,33,18],[422,33,31],[425,33,51],[426,33,60],[429,34,10],[431,34,24],[433,34,46],[436,35,15],[439,35,41],[442,36,28],[444,36,60],[446,37,22],[449,37,83],[451,37,145],[454,38,21],[456,38,52],[459,39,8],[462,39,32],[464,39,53],[467,40,1],[469,40,21],[472,40,41],[474,40,66],[477,41,9],[479,41,25],[482,41,47],[484,42,13],[486,42,27],[488,42,51],[491,43,24],[493,43,57],[496,44,17],[499,45,12],[502,46,1],[505,46,21],[507,47,10],[510,47,33],[513,48,18],[515,49,1],[517,49,14],[519,50,27],[522,51,31],[524,52,24],[526,53,26],[529,54,9],[531,55,1],[534,56,1],[536,56,75],[539,57,16],[542,58,1],[544,58,14],[547,59,11],[550,60,7],[553,62,1],[554,63,4],[558,65,1],[560,66,1],[562,67,1],[564,68,1],[566,69,1],[569,70,19],[572,72,1],[575,73,20],[577,75,1],[579,76,19],[582,78,1],[585,80,1],[587,82,1],[589,84,1],[591,87,1],[594,90,1],[596,94,1],[599,100,9]];
+ const JZP=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+ const JN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+ const QN=['','ربع','نصف','ثلاثة أرباع'];
+ let mode='s';
+ const tabs=document.createElement('div');tabs.className='ixt';[['s','السور'],['j','الأجزاء'],['h','الأحزاب'],['r','الأرباع']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{mode=k;q.style.display=k==='s'?'':'none';render(q.value.trim())};tabs.appendChild(b)});m.insertBefore(tabs,q);
+ const sname=n=>MQ.find(x=>x.n===n).name.replace(/^سُورَةُ /,'');
+ const ixRow=(num,title,sub,pg)=>{const e=document.createElement('div');e.className='srow2';e.className='srow2 ix2';e.innerHTML='<span class="sn">'+num+'</span><div class="ixc"><b>'+title+'</b><small>'+sub+'</small></div>';e.onclick=()=>goPre(pg);list.appendChild(e)};
+ const render=f=>{list.innerHTML='';tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===mode));
+  if(mode==='j'){JZP.forEach((pg,i)=>{const r=RUBS.find(x=>x[0]>=pg)||RUBS[0];ixRow(ar(i+1),'الجزء '+JN[i],'صفحة '+ar(pg),pg)});return}
+  if(mode==='h'){for(let h=0;h<60;h++){const r=RUBS[h*4];ixRow(ar(h+1),'الحزب '+ar(h+1),sname(r[1])+' '+ar(r[2])+' · صفحة '+ar(r[0]),r[0])}return}
+  if(mode==='r'){RUBS.forEach((r,i)=>{const h=Math.floor(i/4)+1,q4=i%4;ixRow(ar(i+1),(q4?QN[q4]+' الحزب ':'بداية الحزب ')+ar(h),sname(r[1])+' '+ar(r[2])+' · صفحة '+ar(r[0]),r[0])});return}
+  const fn=NQ(f);MQ.forEach(s=>{const nm=s.name.replace(/^سُورَةُ /,'');
+   if(fn&&!NQ(nm).includes(fn)&&!NQ(s.name).includes(fn))return;
+   const e=document.createElement('div');e.className='srow2';
+   e.innerHTML=`<span class="sn">${ar(s.n)}</span><b>${nm}${S.tf&&S.tf[s.n]?' <span style="color:#2e7d32">${I.check}</span>':''}</b><small>${ar(s.count)} آية</small>`;
+   e.onclick=()=>goPre(SPAGE[s.n]);list.appendChild(e)});
+  if(fn.length>=2)ayahSearch(f,list)};
+ q.oninput=()=>render(q.value.trim());render('')}
+
+
+function vMujaz(){head('موجز الأسرار','#home');show(1);const m=$('#m');m.innerHTML='';
+ const t=D.mujaz,td=today();
+ const iv=document.createElement('div');iv.className='intro';iv.innerHTML=t.note;
+ const ib=document.createElement('button');ib.className='ab sm';pBtn(ib,0,'استمع');
+ ib.onclick=()=>playClip(ib,t.clip);iv.appendChild(ib);m.appendChild(iv);
+ t.items.forEach((it,gi)=>{const c=document.createElement('div');c.className='card';
+  let h=`<h2><span class="num">${ar(gi+1)}</span>${it.title}</h2>`;
+  it.points.forEach((p,pi)=>{const k=td+'|'+gi+'|'+pi,on=S.mj[k];
+   h+=`<div class="mj"><label><input type="checkbox" data-k="${k}"${on?' checked':''}><span>${p}</span></label></div>`});
+  h+=clipBtn(it,'clip',I.play+'<span>استمع</span>');
+  c.innerHTML=h;
+  c.querySelectorAll('[data-k]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>playClip(b,it.clip)});
+  m.appendChild(c)});
+ m.querySelectorAll('input').forEach(i=>i.onchange=()=>{S.mj[i.dataset.k]=i.checked;save()});
+ const b=document.createElement('button');b.className='ab backhome';b.textContent='مسح علامات اليوم';
+ b.onclick=()=>{Object.keys(S.mj).forEach(k=>{if(k.startsWith(td))delete S.mj[k]});save();vMujaz()};m.appendChild(b)}
+
+function vSources(){head('المصادر والشكر','#home');show(1);const m=$('#m');m.innerHTML='';
+ m.insertAdjacentHTML('beforeend',`<div class="card"><h2>مصادر المحتوى</h2>
+ <p><b>معاني الصلاة وأذكارها:</b> كتاب «أول مرة أصلي» للدكتور خالد أبوشادي، وهو تيسير لمعاني من روائع ابن القيم، باقتباسات قصيرة موثقة بأرقام صفحاتها وخلاصات أمينة.</p>
+ <p><b>التزكية والخشوع في الوضوء والصلاة:</b> «مختصر منهاج القاصدين» للإمام ابن قدامة، تحقيق طارق بن عبد الواحد، دار الحجاز 1441هـ، بخلاصات أمينة موثقة بأرقام صفحاتها.</p>
+ <p><b>الاستماع:</b> المعاني والأذكار بصوت علي عويس، وآيات القرآن بصوت الشيخ محمد صديق المنشاوي.</p>
+ <p><b>تفسير القرآن:</b> «المختصر في التفسير» من إصدارات مركز تفسير للدراسات القرآنية.</p>
+ <p><b>نص القرآن:</b> بالرسم العثماني (مصدر مفتوح: api.alquran.cloud).</p>
+ <p><b>صورة المصحف في صفحة القرآن:</b> «مصحف على كرسي»، تصوير سيد شهاب الدين وجدي، رخصة CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Qur%27an_and_Rehal.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a>).</p>
+ <p><b>التلاوة الصوتية:</b> الشيخ محمد صديق المنشاوي (everyayah.com).</p>
+ <p style="font-size:.85em;color:var(--muted)">الأحاديث منسوبة إلى مصادرها كما وردت في الكتاب. إن وجدت ملاحظة على أي معنى فراسل الدعم الفني من صفحة البداية.</p></div>`);
+ done(m,'#home')}
+
+
+function vQuiz(sec){head('اختبر فهمك','#home');show(1);const m=$('#m');m.innerHTML='';
+ if(!sec){m.insertAdjacentHTML('beforeend','<div class="intro">أسئلة قصيرة بعد كل باب، لكل سؤال جوابه ومصدره من كتبك. لا درجات تُحفظ، المقصود أن تثبت المعنى.</div>');
+  m.insertAdjacentHTML('beforeend',artSvg('quiz'));const gq=document.createElement('div');gq.className='grid';m.appendChild(gq);Q.forEach((q,ix)=>{const c=document.createElement('div');c.className='tile';c.innerHTML=`<span class="c"><b style="color:#fff;font-size:1.5em">${ar(ix+1)}</b></span><b>${q.title}</b><small>${ar(q.qs.length)} أسئلة</small>`;c.onclick=()=>go('#quiz/'+q.id);gq.appendChild(c)});
+  done(m,'#home');return}
+ const S=Q.find(x=>x.id===sec);if(!S){go('#quiz');return}
+ let i=0,ok=0;
+ const draw=()=>{m.innerHTML='';
+  if(i>=S.qs.length){const c=document.createElement('div');c.className='card';c.innerHTML=`<h2>${S.title}</h2><p>أجبت صوابًا على ${ar(ok)} من ${ar(S.qs.length)}.</p><p>${ok===S.qs.length?'ما شاء الله، ثبّتك الله على الفهم والخشوع.':'راجع الباب مرة أخرى بهدوء، فالفهم يأتي بالتكرار.'}</p>`;m.appendChild(c);
+   const b=document.createElement('button');b.className='ab';b.textContent='أعد الاختبار';b.onclick=()=>{i=0;ok=0;draw()};m.appendChild(b);
+   const b2=document.createElement('button');b2.className='ab backhome';b2.textContent='كل الاختبارات';b2.onclick=()=>go('#quiz');m.appendChild(b2);return}
+  const q=S.qs[i];const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="qbar"><i style="width:${i/S.qs.length*100}%"></i></div><div class="pos">${S.title} · سؤال ${ar(i+1)} من ${ar(S.qs.length)}</div><h2>${q.q}</h2>`;
+  if(q.clip){const qb=document.createElement('button');qb.className='ab sm';pBtn(qb,0,'استمع للسؤال');qb.onclick=()=>playClip(qb,q.clip);c.appendChild(qb)}
+  q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;
+   b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;if(k===q.a){ok++;b.classList.add('ok')}else{b.classList.add('bad');c.querySelectorAll('.qopt')[q.a].classList.add('ok')}
+    c.insertAdjacentHTML('beforeend',`<div class="qwhy">${q.why}<div class="src">${q.src}</div></div>`);
+    const qw=c.querySelector('.qwhy');if(q.wclip&&qw){const wb=document.createElement('button');wb.className='ab sm';pBtn(wb,0,'استمع للتعليل');wb.onclick=()=>playClip(wb,q.wclip);qw.appendChild(wb)}
+    const n=document.createElement('button');n.className='ab';n.textContent=i+1<S.qs.length?'السؤال التالي':'النتيجة';n.onclick=()=>{i++;draw();scrollTo(0,0)};c.appendChild(n)};c.appendChild(b)});
+  m.appendChild(c)};
+ draw()}
+
+
+function vP2(sec){head('مسائل من الفقه الميسر','#home');show(1);const m=$('#m');m.innerHTML='';
+ if(!sec){m.insertAdjacentHTML('beforeend','<div class="intro">أبواب من كتاب «الفقه الميسر» بنصوص مختصرة وأمينة، ومعها رقم الصفحة. ما لم يرد في الكتاب لا نقوله.</div>');
+  const g0=document.createElement('div');g0.className='grid';m.appendChild(g0);P2.forEach(q=>{const c=document.createElement('div');c.className='tile';c.innerHTML=`<span class="c"><svg viewBox="0 0 100 80" style="width:46px;height:38px;stroke-width:3.4">${ART[q.id]||''}</svg></span><b>${q.title}</b><small>${ar(q.items.length)} بطاقات</small>`;c.onclick=()=>go('#p2/'+q.id);g0.appendChild(c)});
+  done(m,'#home');return}
+ const S=P2.find(x=>x.id===sec);if(!S){go('#p2');return}
+ m.insertAdjacentHTML('beforeend',artSvg(S.id)+`<div class="intro">${S.intro}</div>`+photoTag(SECPHOTO[S.id]||''));
+ S.items.forEach((e,i)=>m.appendChild(card({id:e.id,title:e.title,meaning:e.text,src:e.src,clip:e.clip},i+1)));
+ done(m,'#p2')}
+
+function done(m,back){const b=document.createElement('button');b.className='ab backhome';b.textContent='رجوع';b.onclick=()=>go(back==='#home'?(tabOf(location.hash)==='quran'?'#quran':'#t/'+(tabOf(location.hash)||'salat')):back);m.appendChild(b)}
+
+
+/* ---------- prayer times (computed on device, no network) ---------- */
+const PT_CITIES=[['الرياض',24.7136,46.6753,'Asia/Riyadh','uq'],['بريدة',26.326,43.975,'Asia/Riyadh','uq'],['مكة المكرمة',21.3891,39.8579,'Asia/Riyadh','uq'],['المدينة المنورة',24.4672,39.6111,'Asia/Riyadh','uq'],['جدة',21.5433,39.1728,'Asia/Riyadh','uq'],['الطائف',21.2703,40.4158,'Asia/Riyadh','uq'],['الدمام',26.4207,50.0888,'Asia/Riyadh','uq'],['تبوك',28.3835,36.5662,'Asia/Riyadh','uq'],['أبها',18.2164,42.5053,'Asia/Riyadh','uq'],['حائل',27.5114,41.7208,'Asia/Riyadh','uq'],['القاهرة',30.0444,31.2357,'Africa/Cairo','eg'],['الإسكندرية',31.2001,29.9187,'Africa/Cairo','eg']];
+function ptNear(la,ln){let b=null,bd=1e9;PT_CITIES.forEach(c=>{const dx=(c[1]-la)*111,dy=(c[2]-ln)*111*Math.cos(la*Math.PI/180),d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;b=c}});return bd<=40?b[0]:null}
+function ptMethod(la,ln){if(la>=16&&la<=32.5&&ln>=34.5&&ln<=56)return 'uq';if(la>=22&&la<=31.7&&ln>=24.5&&ln<=36.9)return 'eg';return 'mwl'}
+function ptAuto(draw){const P=S.pt;if(P.manual||!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,ln=p.coords.longitude,o=P.geo;P.geo=[la,ln];if(!P.mm)P.m=ptMethod(la,ln);save();if(!o||Math.abs(o[0]-la)>0.05||Math.abs(o[1]-ln)>0.05||!P.seen){P.seen=1;save();draw()}},()=>{if(!P.geo)toast('لم نتمكن من تحديد موقعك، اختر مدينتك من القائمة')},{timeout:10000,maximumAge:600000,enableHighAccuracy:false})}
+const PT_M={uq:{n:'أمّ القرى',f:18.5,i:'90'},eg:{n:'الهيئة المصرية العامة للمساحة',f:19.5,i:17.5},mwl:{n:'رابطة العالم الإسلامي',f:18,i:17}};
+const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI,fx=(x,a)=>{x=x-a*Math.floor(x/a);return x};
+function tzOff(tz,date){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(date);const g={};f.forEach(p=>g[p.type]=+p.value);return (Date.UTC(g.year,g.month-1,g.day,g.hour,g.minute,g.second)-Math.floor(date.getTime()/1000)*1000)/36e5}
+function ptCalc(date,lat,lng,tz,mk){
+ const M=PT_M[mk],off=tzOff(tz,date),y=date.getFullYear(),mo=date.getMonth()+1,d=date.getDate();
+ const jd=Date.UTC(y,mo-1,d,12)/864e5+2440587.5-lng/360;const D=jd-2451545;
+ const g=fx(357.529+0.98560028*D,360),q=fx(280.459+0.98564736*D,360),L=fx(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g)),360),e=23.439-0.00000036*D;
+ const RA=fx(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,24),eqt=q/15-RA,decl=deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L))));
+ const eq=fx(eqt+12,24)-12;const noonT=12-eq-lng/15+off;
+ const T=(ang)=>Math.acos((-Math.sin(rad(ang))-Math.sin(rad(decl))*Math.sin(rad(lat)))/(Math.cos(rad(decl))*Math.cos(rad(lat))))/15*180/Math.PI;
+ const tt=a=>deg(Math.acos((-Math.sin(rad(a))-Math.sin(rad(decl))*Math.sin(rad(lat)))/(Math.cos(rad(decl))*Math.cos(rad(lat)))))/15;
+ const asrA=-deg(Math.atan(1/(1+Math.tan(rad(Math.abs(lat-decl))))));
+ const sr=noonT-tt(0.833),ss=noonT+tt(0.833),fj=noonT-tt(M.f),as=noonT+tt(asrA);
+ const is=M.i==='90'?ss+1.5:noonT+tt(M.i);
+ return {fajr:fj,sunrise:sr,dhuhr:noonT,asr:as,maghrib:ss,isha:is};
+}
+const hm=h=>{h=Math.floor(h*60+0.5)/60*1;let m=Math.round(h*60);const H=Math.floor(m/60)%24,Mi=m%60;const p=H>=12?'م':'ص';return ar(((H+11)%12)+1)+':'+ar(String(Mi).padStart(2,'0'))+' '+p};
+function vTimes(){head('مواقيت الصلاة','#home');show(1);const m=$('#m');m.innerHTML='';
+ S.pt=S.pt||{c:0,m:'uq'};
+ m.insertAdjacentHTML('beforeend','<div class="intro">أَوْقَاتُ الصَّلَوَاتِ الْخَمْسِ لِيَوْمِكَ، تُحْسَبُ عَلَى جِهَازِكَ بِلَا إِنْتَرْنِت. هِيَ حِسَابٌ فَلَكِيٌّ تَقْرِيبِيٌّ، فَإِذَا اخْتَلَفَتْ عَنْ تَقْوِيمِ مَسْجِدِكَ فَالْعَمَلُ عَلَى تَقْوِيمِ بَلَدِكَ.</div>');
+ m.insertAdjacentHTML('beforeend',artSvg('times')+photoTag('fajr'));const c=document.createElement('div');c.className='card';m.appendChild(c);
+ const draw=()=>{const now=new Date();let lat,lng,tz,name;
+  if(S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone;name=ptNear(lat,lng)||'موقعي الحالي'}
+  else{const C=PT_CITIES[S.pt.c]||PT_CITIES[0];name=C[0];lat=C[1];lng=C[2];tz=C[3]}
+  const T=ptCalc(now,lat,lng,tz,S.pt.m);
+  const rows=[['الفجر','fajr'],['الشروق','sunrise'],['الظهر','dhuhr'],['العصر','asr'],['المغرب','maghrib'],['العشاء','isha']];
+  const nowH=(now.getUTCHours()+now.getUTCMinutes()/60+tzOff(tz,now)+24)%24;
+  let nx=-1;for(let i=0;i<rows.length;i++){if(i===1)continue;if(T[rows[i][1]]>nowH){nx=i;break}}
+  let h=`<h2>${name}</h2><div class="pos">${ar(now.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric',calendar:'gregory'}))}</div>`;
+  h+='<div style="margin-top:8px">'+rows.map((r,i)=>`<div style="display:flex;justify-content:space-between;padding:9px 6px;border-bottom:1px solid var(--line);${i===nx?'background:#f6ecf1;border-radius:8px;font-weight:700':''}"><span>${r[0]}${i===nx?' (التالية)':''}</span><span>${hm(T[r[1]])}</span></div>`).join('')+'</div>';
+  h+=`<div class="src">طريقة الحساب: ${PT_M[S.pt.m].n}. العصر بمذهب الجمهور (ظل المثل). المصدر: حساب فلكي على الجهاز، وليس من الكتب.</div>`;
+  c.innerHTML=h;
+  const opt=document.createElement('div');opt.style.marginTop='10px';
+  const sel=document.createElement('select');sel.className='q';sel.style.cssText='display:block;width:100%;padding:8px;margin-top:6px';sel.innerHTML=PT_CITIES.map((x,i)=>`<option value="${i}" ${(!S.pt.geo&&S.pt.c===i)?'selected':''}>${x[0]}</option>`).join('')+'<option value="g" '+(S.pt.geo?'selected':'')+'>موقعي الحالي (تلقائي)</option>';
+  sel.onchange=()=>{if(sel.value==='g'){if(!navigator.geolocation){toast('الموقع غير متاح على جهازك');draw();return}navigator.geolocation.getCurrentPosition(p=>{S.pt.geo=[p.coords.latitude,p.coords.longitude];delete S.pt.manual;if(!S.pt.mm)S.pt.m=ptMethod(p.coords.latitude,p.coords.longitude);save();draw()},()=>{toast('لم يُسمح بالموقع، اخترنا لك مدينة');delete S.pt.geo;S.pt.manual=1;draw()})}else{delete S.pt.geo;S.pt.manual=1;S.pt.c=+sel.value;if(!S.pt.mm)S.pt.m=PT_CITIES[S.pt.c][4];save();draw()}};
+  const ms2=document.createElement('select');ms2.className='q';ms2.style.cssText='display:block;width:100%;padding:8px;margin-top:8px';ms2.innerHTML=Object.keys(PT_M).map(k=>`<option value="${k}" ${S.pt.m===k?'selected':''}>${PT_M[k].n}</option>`).join('');
+  ms2.onchange=()=>{S.pt.m=ms2.value;S.pt.mm=1;save();draw()};
+  opt.appendChild(sel);opt.appendChild(ms2);c.appendChild(opt)};
+ draw();ptAuto(draw);done(m,'#home')}
+
+/* ---------- review wird ---------- */
+function vReview(){head('وِرْدُ الْمُرَاجَعَةِ','#home');show(1);const m=$('#m');m.innerHTML='';
+ const today=new Date().toISOString().slice(0,10);S.rv=S.rv||{d:'',done:[],streak:0,last:''};
+ if(S.rv.d!==today){S.rv.d=today;S.rv.done=[]}save();
+ const pool=D.walk.filter(x=>x.meaning&&x.id!=='ruku'||x.id==='ruku').filter(x=>x.meaning);
+ const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+ const pick=[0,1,2].map(i=>pool[(doy*3+i)%pool.length]);
+ m.insertAdjacentHTML('beforeend','<div class="intro">ثَلَاثُ خُطُوَاتٍ مِنْ صَلَاتِكَ تُرَاجِعُ مَعْنَاهَا كُلَّ يَوْمٍ، حَتَّى يَثْبُتَ الْفَهْمُ. اقْرَأْ، ثُمَّ اضْغَطْ «رَاجَعْتُهَا». لَا تُرْسَلُ بَيَانَاتُكَ لِأَحَدٍ، وَتُحْفَظُ عَلَى جِهَازِكَ فَقَطْ.</div>'+photoTag('tasbih'));
+ m.insertAdjacentHTML('beforeend',artSvg('review'));const st=document.createElement('div');st.className='pos';st.style.margin='6px 4px';m.appendChild(st);
+ const upd=()=>{st.textContent='أَيَّامٌ مُتَتَالِيَةٌ: '+ar(S.rv.streak||0)+' · رَاجَعْتَ الْيَوْمَ: '+ar(S.rv.done.length)+' مِنْ ٣'};
+ pick.forEach(e=>{const c=document.createElement('div');c.className='card';
+  const mean=paras((e.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,3).join(' '));
+  c.innerHTML=`<h2>${e.title}</h2>${mean}<div class="src">${e.src||''}</div>`;
+  const b=document.createElement('button');b.className='ab sm';
+  const set=()=>{b.innerHTML=S.rv.done.includes(e.id)?I.check+'<span>رَاجَعْتُهَا</span>':'رَاجَعْتُهَا'};set();
+  b.onclick=()=>{if(!S.rv.done.includes(e.id)){S.rv.done.push(e.id);if(S.rv.done.length===3&&S.rv.last!==today){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.rv.streak=(S.rv.last===y?S.rv.streak:0)+1;S.rv.last=today;toast('مَا شَاءَ اللَّهُ، أَتْمَمْتَ وِرْدَ الْيَوْمِ')}save();set();upd()}};
+  if(e.clip){const lb=document.createElement('button');lb.className='ab sm';pBtn(lb,0,'استمع');lb.onclick=()=>playClip(lb,e.clip);c.appendChild(lb)}
+  c.appendChild(b);m.appendChild(c)});
+ upd();
+ const r=document.createElement('div');r.className='card';
+ r.innerHTML='<h2>ذَكِّرْنِي يَوْمِيًّا</h2><p>اخْتَرْ وَقْتًا، فَيُنَزِّلُ لَكَ التَّطْبِيقُ تَذْكِيرًا يَوْمِيًّا تُضِيفُهُ إِلَى تَقْوِيمِ هَاتِفِكَ، فَيُنَبِّهُكَ فِي مَوْعِدِهِ.</p>';
+ const t=document.createElement('input');t.type='time';t.value=S.rv.t||'21:00';t.className='q';r.appendChild(t);
+ const bb=document.createElement('button');bb.className='ab sm';bb.textContent='تنزيل التذكير اليومي';bb.style.display='block';
+ bb.onclick=()=>{S.rv.t=t.value;save();const [H,Mi]=t.value.split(':');const p=n=>String(n).padStart(2,'0');const n=new Date();const ds=n.getFullYear()+p(n.getMonth()+1)+p(n.getDate());
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//fahm-salati//AR','BEGIN:VEVENT','UID:fahm-salati-review@local','DTSTAMP:'+ds+'T000000Z','DTSTART:'+ds+'T'+H+Mi+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:ورد المراجعة - فاهم صلاتي','DESCRIPTION:'+location.origin+location.pathname+'#review','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:ورد المراجعة','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='fahm-salati-review.ics';document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل التذكير، افتحه لإضافته للتقويم')};
+ r.appendChild(bb);m.appendChild(r);done(m,'#home')}
+
+function vSearch(q){head('بحث: '+q,'#home');show(1);const m=$('#m');m.innerHTML='';
+ let n=0;
+ const add=(t,fn)=>{n++;const c=document.createElement('div');c.className='chip';c.textContent=t;c.onclick=fn;m.appendChild(c)};
+ const nq=t=>t.replace(/[ً-ٰٟـٖ-ۭ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+ const q2=nq(q);
+ MQ.forEach(x=>{if(nq(x.name).includes(q2))add(x.name,()=>goPre(SPAGE[x.n]))});
+ if(D){D.walk.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من رحلة الصلاة: '+e.title,()=>go('#walk'))});
+  D.mistakes.forEach(e=>{if(nq(e.title+e.meaning).includes(q2))add('من أخطاء شائعة: '+e.title,()=>go('#mistakes'))})}
+ P2.forEach(e=>{if(nq(e.title+(e.meaning||'')).includes(q2))add(e.title,()=>go('#p2'))});
+ if(!n)m.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">لا نتائج عن «'+q+'» - جرّب كلمة أخرى</div>';
+ done(m,'#home')}
+
+function npAdd(d){
+ try{const now=new Date();let lat,lng,tz;
+  if(S.pt&&S.pt.geo){lat=S.pt.geo[0];lng=S.pt.geo[1];tz=Intl.DateTimeFormat().resolvedOptions().timeZone}
+  else{const C=PT_CITIES[(S.pt&&S.pt.c)||0]||PT_CITIES[0];lat=C[1];lng=C[2];tz=C[3]}
+  const T=ptCalc(now,lat,lng,tz,(S.pt&&S.pt.m)||'uq');
+  const rows=[['الفجر','fajr'],['الظهر','dhuhr'],['العصر','asr'],['المغرب','maghrib'],['العشاء','isha']];
+  const nowH=(now.getUTCHours()+now.getUTCMinutes()/60+tzOff(tz,now)+24)%24;
+  let nx=null;for(const r of rows){if(T[r[1]]>nowH){nx=r;break}}
+  if(nx){const hh=Math.floor(T[nx[1]]),mm=Math.round((T[nx[1]]-hh)*60);
+   d.insertAdjacentHTML('afterbegin','<div class="chip" id="npChip">الصلاة القادمة: '+nx[0]+' '+ar(hh)+':'+ar(String(mm).padStart(2,'0'))+' - كل المواقيت</div>');
+   d.querySelector('#npChip').onclick=()=>{closeDrawer();go('#times')}}}catch(e){}}
+function moreChips(d){
+ d.insertAdjacentHTML('beforeend','<div class="chip elderhide" style="padding:4px"><input id="sIn" class="q" style="width:100%;border:0;background:transparent;text-align:center" placeholder="ابحث عن سورة أو موضوع"></div>');
+ const sIn=d.querySelector('#sIn');sIn.onkeydown=e=>{if(e.key==='Enter'&&sIn.value.trim()){closeDrawer();vSearch(sIn.value.trim())}};
+ d.insertAdjacentHTML('beforeend','<div class="chip elderhide" id="quizChip">مراجعة الأسبوع: اختبر فهمك</div>');
+ d.querySelector('#quizChip').onclick=()=>{closeDrawer();go('#quiz')}}
+function openDrawer(){const d=$('#dBody');d.innerHTML='';
+ if(S.last&&S.last.h){d.insertAdjacentHTML('beforeend','<div class="chip" id="contChip">كمّل من حيث وقفت: '+S.last.sec+(S.last.label?' · '+S.last.label:'')+'</div>');
+  d.querySelector('#contChip').onclick=()=>{closeDrawer();go(S.last.h)}}
+ else if(S.lastS&&MQ.find&&MQ.find(x=>x.n===S.lastS)){const nm=MQ.find(x=>x.n===S.lastS).name;
+  d.insertAdjacentHTML('beforeend','<div class="chip" id="contChip">كمّل من حيث وقفت: '+nm+'</div>');
+  d.querySelector('#contChip').onclick=()=>{closeDrawer();go('#s/'+S.lastS)}}
+ d.insertAdjacentHTML('beforeend','<div class="chip" id="eldChip">'+(S.elder?I.check+' الوضع المبسّط مفعّل - اضغط للإيقاف':'الوضع المبسّط: أزرار كبيرة وشاشة أوضح')+'</div>');
+ d.querySelector('#eldChip').onclick=()=>{S.elder=!S.elder;save();applyElder();openDrawer()};
+ $('#drawer').classList.add('open');$('#dback').classList.add('open')}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#dback').classList.remove('open')}
+document.addEventListener('DOMContentLoaded',()=>{$('#hMenu').onclick=openDrawer;$('#dClose').onclick=closeDrawer;$('#dback').onclick=closeDrawer});
+
+
+/* ---------- bottom tabs ---------- */
+const ICN={
+  walk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.5c-2.6 0-3.8 1.2-4.1 3.4l-.7 6.6c0 1 .6 1.5 1.4 1.5h6.8c.8 0 1.4-.5 1.4-1.5l-.7-6.6c-.3-2.2-1.5-3.4-4.1-3.4z"/><path d="M8.6 13.5q3.4 1.6 6.8 0"/></svg>',
+  fatiha:'<svg viewBox="0 0 24 24"><path d="M12 5c-2-1.4-4.5-1.8-8-1.8v14c3.5 0 6 .4 8 1.8 2-1.4 4.5-1.8 8-1.8v-14c-3.5 0-6 .4-8 1.8z"/><path d="M12 5v14"/></svg>',
+  adhkar:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="1.5 3.1"/><circle cx="12" cy="20.6" r="1.6"/></svg>',
+  adh2:'<svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>',
+  quran:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7c1.8 1.6 1.8 1.6 3.5 2.4-1.7.8-1.7.8-3.5 2.4-1.8-1.6-1.8-1.6-3.5-2.4 1.7-.8 1.7-.8 3.5-2.4z"/><path d="M9 16h6"/></svg>',
+  salat:'<svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 2.6-6.5 5.6-6.5 9.5V21h13v-8c0-3.9-2.9-6.9-6.5-9.5z"/><path d="M9.5 21v-4.5c0-1.6 1.1-2.7 2.5-3.6 1.4.9 2.5 2 2.5 3.6V21"/></svg>',
+  mistakes:'<svg viewBox="0 0 24 24"><path d="M12 3.8L2.8 20h18.4z"/><path d="M12 9.8v5"/><circle cx="12" cy="17.3" r=".9"/></svg>',
+  mj:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8.5 12l2.5 2.5 5-5"/></svg>',
+  before:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.600-7.500 10.200-7.500 10.200z"/></svg>',
+  wudu:'<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.500-6 5.500-10z"/><path d="M9.500 14.500a2.700 2.700 0 0 0 2.500 2.500"/></svg>',
+  pray:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></svg>',
+  sahw:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700"/><circle cx="12" cy="16.800" r=".9"/></svg>',
+  p2:'<svg viewBox="0 0 24 24"><path d="M5 4.500h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 12.500h5"/></svg>',
+  times:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/><path d="M12 2.500v1.500"/></svg>',
+  review:'<svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 0 1 13-5l2 2"/><path d="M19.500 4.500V9H15"/><path d="M19.500 12a7.500 7.500 0 0 1-13 5l-2-2"/></svg>',
+  videos:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>'};
+const HUBS={
+ wudu:['الوضوء',[['before','قبل الوضوء'],['wudu','الوضوء خطوة بخطوة']]],
+ salat:['الصلاة',[['pray','صلِّ معي'],['walk','رحلة الصلاة'],['fatiha','الفاتحة في العمق'],['adhkar','أذكار الصلاة ومعانيها'],['salat','صلاتك الخمس والنوافل'],['sahw','لو سهوت؟'],['times','مواقيت الصلاة'],['mistakes','أخطاء شائعة']]],
+ adhkar:['الأذكار',[['adhkar','أذكار الصلاة ومعانيها'],['adh2','جسم الأذكار كاملًا']]],
+ more:['المزيد',[['videos','حلقات عن الصلاة'],['p2','مسائل من الفقه الميسر'],['quiz','اختبر فهمك'],['review','ورد المراجعة'],['mujaz','موجز الأسرار'],['sources','المصادر والشكر']]]};
+const TABOF={before:'wudu',wudu:'wudu',pray:'salat',walk:'salat',fatiha:'salat',salat:'salat',sahw:'salat',mistakes:'salat',times:'salat',videos:'more',quran:'quran',adhkar:'adhkar',adh2:'adhkar',p2:'more',quiz:'more',review:'more',mujaz:'more',sources:'more'};
+function tabOf(h){if(h.startsWith('#t/'))return h.slice(3);if(h.startsWith('#s/'))return 'quran';if(h.startsWith('#p2/'))return 'more';if(h.startsWith('#quiz/'))return 'more';return TABOF[h.slice(1)]||''}
+function setTab(h){document.querySelectorAll('.tbi').forEach(b=>b.classList.toggle('on',b.dataset.t===tabOf(h)))}
+document.querySelectorAll('.tbi').forEach(b=>b.onclick=()=>go(b.dataset.h));
+function vTab(k){const H=HUBS[k];if(!H){vTab('salat');return}head(H[0],'#/');show(1);const m=$('#m');m.innerHTML='';
+ if(k==='more')moreChips(m);
+ if(k==='salat'){npAdd(m);const sp=document.createElement('button');sp.className='ab';sp.style.cssText='display:block;width:100%;margin:2px 0 12px;padding:14px;font-size:1.05em;background:linear-gradient(135deg,#6d3a6f,#c0577f);color:#fff;border:0';sp.textContent='ابدأ الصلاة';sp.onclick=()=>go('#pray');m.appendChild(sp);const doy0=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const kqi=N&&N.khq&&N.khq.length?N.khq[doy0%N.khq.length]:null;
+  if(kqi){const ref=[...D.walk,...D.mistakes].find(x=>x.id===kqi.ref);const md2=D.walk[doy0%D.walk.length];const dk2=D.adhkar[doy0%D.adhkar.length];const wkey='wrd|'+today();const kc=document.createElement('div');kc.className='card kq elderhide fold';
+   kc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/47-4-tasbih.webp" alt="">ورد اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="q">${kqi.text}</div>${ref?`<div class="pos">من: ${ref.title}</div>`:''}<button class="ab sm" id="kqb">${I.play}<span>استمع</span></button><div class="pos" style="margin-top:8px">${md2.title}</div>${paras((md2.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '))}<div class="dk" style="margin-top:8px">${dk2.dhikr}</div><div class="pos">${dk2.title}</div><div class="mj"><label><input type="checkbox" id="wrdChk"${S.mj[wkey]?' checked':''}><span>${I.check} تمّ ورد اليوم</span></label></div></div>`;
+   m.appendChild(kc);kc.querySelector('h2').onclick=()=>kc.classList.toggle('open');kc.querySelector('#kqb').onclick=e=>playClip(e.target,kqi.clip);
+   const stR=()=>{let el=m.querySelector('#streakChip');if(!el){el=document.createElement('div');el.id='streakChip';el.className='chip';el.style.cursor='default';m.insertBefore(el,kc.nextSibling)}const n2=(S.st&&S.st.n)||0;el.innerHTML=n2>0?('أيام متتالية: '+ar(n2)+' '+I.flame):'ابدأ أول يوم في سلسلتك'};
+   kc.querySelector('#wrdChk').onchange=e=>{S.mj[wkey]=e.target.checked;const t=today();S.st=S.st||{n:0,last:''};if(e.target.checked){if(S.st.last!==t){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.st.n=(S.st.last===y)?S.st.n+1:1;S.st.last=t}}else{S.st={n:0,last:''}}save();stR()};stR()}}
+ if(k==='salat'&&Q&&Q.length){const dqq=[];Q.forEach(s2=>s2.qs.forEach(q2=>dqq.push({t:s2.title,q:q2})));
+  const doy1=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const dqp=[];for(let x=0;x<3;x++)dqp.push(dqq[(doy1*3+x)%dqq.length]);
+  const qc=document.createElement('div');qc.className='card fold elderhide';qc.style.marginTop='10px';
+  const dDone=(S.dq&&S.dq.d===today())?S.dq.ok:null;
+  qc.innerHTML=`<h2>اختبار اليوم${dDone!==null?` <span class="pos" style="display:inline">${ar(dDone)} من ٣ ${I.check}</span>`:''}<span class="car">${I.chev}</span></h2><div class="bd"></div>`;
+  m.appendChild(qc);const qh=qc.querySelector('h2');qh.onclick=()=>qc.classList.toggle('open');
+  const bd=qc.querySelector('.bd');
+  if(dDone!==null){bd.innerHTML=`<p>أجبت صوابًا على ${ar(dDone)} من ٣ اليوم.</p>`;const b=document.createElement('button');b.className='ab sm';b.textContent='كل الاختبارات';b.onclick=()=>go('#quiz');bd.appendChild(b)}
+  else{let qi=0,qok=0;
+   const qdraw=()=>{bd.innerHTML='';
+    if(qi>=3){S.dq={d:today(),ok:qok};save();bd.innerHTML=`<p>نتيجتك: ${ar(qok)} من ${ar(3)}.</p><p>${qok===3?'ما شاء الله، أصبت كل الأسئلة.':'راجع الباب مرة أخرى بهدوء.'}</p>`;qh.innerHTML=`اختبار اليوم <span class="pos" style="display:inline">${ar(qok)} من ٣ ${I.check}</span><span class="car">${I.chev}</span>`;const b=document.createElement('button');b.className='ab sm';b.textContent='كل الاختبارات';b.onclick=()=>go('#quiz');bd.appendChild(b);return}
+    const it=dqp[qi];const c=document.createElement('div');c.className='card';c.style.boxShadow='none';
+    c.innerHTML=`<div class="pos">${it.t} · سؤال ${ar(qi+1)} من ٣</div><div class="q">${it.q.q}</div>`;
+    it.q.o.forEach((t,k2)=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;
+     b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;if(k2===it.q.a){qok++;b.classList.add('ok')}else{b.classList.add('bad');c.querySelectorAll('.qopt')[it.q.a].classList.add('ok')}
+      c.insertAdjacentHTML('beforeend',`<div class="qwhy">${it.q.why}<div class="src">${it.q.src}</div></div>`);
+      const n=document.createElement('button');n.className='ab sm';n.textContent=qi+1<3?'السؤال التالي':'النتيجة';n.onclick=()=>{qi++;qdraw()};c.appendChild(n)};c.appendChild(b)});
+    bd.appendChild(c)};
+   qdraw()}}
+ const g=document.createElement('div');g.className='grid';
+ H[1].forEach(([id,t])=>{const e=document.createElement('div');e.className='tile';e.innerHTML='<span class="c">'+(ICN[id]||ICN[{mujaz:'mj',sources:'p2'}[id]])+'</span><b>'+t+'</b>';e.onclick=()=>go('#'+id);g.appendChild(e)});
+ m.appendChild(g);
+ if(k==='adhkar'){const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+  const pool=D.walk.concat(D.fatiha).concat(D.salat);const md=pool[doy%pool.length];
+  const mc=document.createElement('div');mc.className='card fold elderhide mnc';mc.style.marginTop='16px';
+  mc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/54-2-mihrab.webp" alt="">معنى اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="pos">${md.title}</div>${paras((md.meaning||'').split(/(?<=[.!؟])\s+/).filter(x=>x.trim()).slice(0,2).join(' '))}</div>`;
+  m.appendChild(mc);mc.querySelector('h2').onclick=()=>mc.classList.toggle('open');
+  const dk0=D.adhkar[doy%D.adhkar.length],dkk='dk|'+today();
+  const dc=document.createElement('div');dc.className='card fold elderhide dkc';
+  dc.innerHTML=`<h2><img class="sth" loading="lazy" src="photos/6-18-hands.webp" alt="">ذكر اليوم<span class="car">${I.chev}</span></h2><div class="bd"><div class="dk">${dk0.dhikr}</div><div class="pos">${dk0.title}</div><div class="mj"><label><input type="checkbox" id="dkChk"${S.mj[dkk]?' checked':''}><span>راجعته اليوم وفهمت معناه</span></label></div></div>`;
+  m.appendChild(dc);dc.querySelector('h2').onclick=()=>dc.classList.toggle('open');
+  dc.querySelector('#dkChk').onchange=e=>{S.mj[dkk]=e.target.checked;save()}}
+ if(k==='adhkar'){const nc=(AD&&AD.items.length)||0,cc=(AD&&AD.cats.length)||0;
+  const ac=document.createElement('div');ac.className='card fold';ac.style.marginTop='16px';
+  ac.innerHTML=`<h2>جسم الأذكار كاملًا<span class="car">${I.chev}</span></h2><div class="bd"><div class="pos">${ar(nc)} ذكرًا في ${ar(cc)} بابًا، من كتاب «فقه الأدعية والأذكار» للشيخ عبد الرزاق بن عبد المحسن البدر: الصباح والمساء، والنوم، والمنزل، والخلاء والوضوء والمسجد، وما بعد السلام والقنوت والاستخارة، والكرب والهم والدين، والرقية والمرض، والموت والجنازة، والاستسقاء والكسوف والهلال وليلة القدر، والسفر، والطعام، والسلام والعطاس، والنكاح، والغضب، وكفارة المجلس، مع معنى كل ذكر ودليله وتخريجه.</div><button class="ab" id="adh2go">افتح أبواب الأذكار</button></div>`;
+  m.appendChild(ac);ac.querySelector('h2').onclick=()=>ac.classList.toggle('open');
+  const ag=ac.querySelector('#adh2go');if(ag)ag.onclick=()=>go('#adh2')}
+}
+
+
+/* ---------- mushaf page viewer ---------- */
+const SPAGE={"1":1,"2":2,"3":50,"4":77,"5":106,"6":128,"7":151,"8":177,"9":187,"10":208,"11":221,"12":235,"13":249,"14":255,"15":262,"16":267,"17":282,"18":293,"19":305,"20":312,"21":322,"22":332,"23":342,"24":350,"25":359,"26":367,"27":377,"28":385,"29":396,"30":404,"31":411,"32":415,"33":418,"34":428,"35":434,"36":440,"37":446,"38":453,"39":458,"40":467,"41":477,"42":483,"43":489,"44":496,"45":499,"46":502,"47":507,"48":511,"49":515,"50":518,"51":520,"52":523,"53":526,"54":528,"55":531,"56":534,"57":537,"58":542,"59":545,"60":549,"61":551,"62":553,"63":554,"64":556,"65":558,"66":560,"67":562,"68":564,"69":566,"70":568,"71":570,"72":572,"73":574,"74":575,"75":577,"76":578,"77":580,"78":582,"79":583,"80":585,"81":586,"82":587,"83":587,"84":589,"85":590,"86":591,"87":591,"88":592,"89":593,"90":594,"91":595,"92":595,"93":596,"94":596,"95":597,"96":597,"97":598,"98":598,"99":599,"100":599,"101":600,"102":600,"103":601,"104":601,"105":601,"106":602,"107":602,"108":602,"109":603,"110":603,"111":603,"112":604,"113":604,"114":604};
+let PG={},PGF={};
+function goPre(p){p=+p||1;if(window._gp)return;window._gp=1;const t=document.getElementById('m');if(t)t.style.opacity='.6';Promise.race([Promise.all([pgLoad(p),pgFont(p)]).catch(()=>0),new Promise(r=>setTimeout(r,3000))]).then(()=>{window._gp=0;if(t)t.style.opacity='';go('#p/'+p)})}
+function pgFile(p){return 'pg/pg'+String(Math.floor((p-1)/20)+1).padStart(2,'0')+'.json'}
+function pgLoad(p){const f=pgFile(p);if(!PG[f])PG[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});return PG[f].then(d=>d.pages.find(x=>x.p===p))}
+function pgPrefetch(p){const kick=()=>{if(p>1){pgLoad(p-1);pgFont(p-1)}if(p<604){pgLoad(p+1);pgFont(p+1)}if(p<603){setTimeout(()=>{pgLoad(p+2);pgFont(p+2)},1500)}};if('requestIdleCallback' in window)requestIdleCallback(kick,{timeout:800});else setTimeout(kick,200)}
+function pgFont(p){p=+p;if(!PGF[p]){const url='fonts/p'+p+'.woff2';const tryLoad=n=>{const f=new FontFace('pgf'+p,'url('+url+')');return f.load().then(ff=>{if(!ff||ff.status!=='loaded')throw 0;document.fonts.add(ff);return ff}).catch(()=>n>0?new Promise(r=>setTimeout(r,600*(4-n))).then(()=>tryLoad(n-1)):null)};PGF[p]=tryLoad(3).then(ff=>{if(!ff)delete PGF[p];return ff})}return PGF[p]}
+function vPage(p){p=+p||1;if(p<1)p=1;if(p>604)p=604;S.lastP=p;save();show(1);document.body.classList.add('pgv');document.querySelectorAll('.sheetWrap').forEach(x=>x.remove());
+ head('القرآن - صفحة '+ar(p),'#quran');const m=$('#m');
+ if(!m.querySelector('.msf'))m.innerHTML='';
+ else m.style.opacity='.45';
+ Promise.all([pgLoad(p),pgFont(p)]).then(rs=>{const d=rs[0];if(!d||!rs[1])throw 0;m.style.opacity='';drawPage(m,d);pgPrefetch(p)}).catch(()=>{m.style.opacity='';if(location.hash!=='#p/'+p)return;m.innerHTML='<div class="card" style="text-align:center">تعذر تحميل خط الصفحة، سنعيد المحاولة تلقائيًا... تحقق من الاتصال<br><button class="ab sm" id="pgRetry">إعادة المحاولة الآن</button></div>';document.body.classList.remove('pgv');const rt=()=>{if(location.hash==='#p/'+p)vPage(p)};const bt=document.getElementById('pgRetry');if(bt)bt.onclick=rt;setTimeout(()=>{if(location.hash==='#p/'+p&&!m.querySelector('.msf'))rt()},4000)})}
+function drawPage(m,d){m.innerHTML='';if(!CONT)stopA();const p=d.p;
+ const JZS=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+ const JZN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+ let jz=1;for(let i=0;i<30;i++){if(p>=JZS[i])jz=i}
+ const RB={'1:1':1,'2:26':2,'2:44':3,'2:60':4,'2:75':5,'2:92':6,'2:106':7,'2:124':8,'2:142':9,'2:158':10,'2:177':11,'2:189':12,'2:203':13,'2:219':14,'2:233':15,'2:243':16,'2:253':17,'2:263':18,'2:272':19,'2:283':20,'3:15':21,'3:33':22,'3:52':23,'3:75':24,'3:93':25,'3:113':26,'3:133':27,'3:153':28,'3:171':29,'3:186':30,'4:1':31,'4:12':32,'4:24':33,'4:36':34,'4:58':35,'4:74':36,'4:88':37,'4:100':38,'4:114':39,'4:135':40,'4:148':41,'4:163':42,'5:1':43,'5:12':44,'5:27':45,'5:41':46,'5:51':47,'5:67':48,'5:82':49,'5:97':50,'5:109':51,'6:13':52,'6:36':53,'6:59':54,'6:74':55,'6:95':56,'6:111':57,'6:127':58,'6:141':59,'6:151':60,'7:1':61,'7:31':62,'7:47':63,'7:65':64,'7:88':65,'7:117':66,'7:142':67,'7:156':68,'7:171':69,'7:189':70,'8:1':71,'8:22':72,'8:41':73,'8:61':74,'9:1':75,'9:19':76,'9:34':77,'9:46':78,'9:60':79,'9:75':80,'9:93':81,'9:111':82,'9:122':83,'10:11':84,'10:26':85,'10:53':86,'10:71':87,'10:90':88,'11:6':89,'11:24':90,'11:41':91,'11:61':92,'11:84':93,'11:108':94,'12:7':95,'12:30':96,'12:53':97,'12:77':98,'12:101':99,'13:5':100,'13:19':101,'13:35':102,'14:10':103,'14:28':104,'15:1':105,'15:49':106,'16:1':107,'16:30':108,'16:51':109,'16:75':110,'16:90':111,'16:111':112,'17:1':113,'17:23':114,'17:50':115,'17:70':116,'17:99':117,'18:17':118,'18:32':119,'18:51':120,'18:75':121,'18:99':122,'19:22':123,'19:59':124,'20:1':125,'20:55':126,'20:83':127,'20:111':128,'21:1':129,'21:29':130,'21:51':131,'21:83':132,'22:1':133,'22:19':134,'22:38':135,'22:60':136,'23:1':137,'23:36':138,'23:75':139,'24:1':140,'24:21':141,'24:35':142,'24:53':143,'25:1':144,'25:21':145,'25:53':146,'26:1':147,'26:52':148,'26:111':149,'26:181':150,'27:1':151,'27:27':152,'27:56':153,'27:82':154,'28:12':155,'28:29':156,'28:51':157,'28:76':158,'29:1':159,'29:26':160,'29:46':161,'30:1':162,'30:31':163,'30:54':164,'31:22':165,'32:11':166,'33:1':167,'33:18':168,'33:31':169,'33:51':170,'33:60':171,'34:10':172,'34:24':173,'34:46':174,'35:15':175,'35:41':176,'36:28':177,'36:60':178,'37:22':179,'37:83':180,'37:145':181,'38:21':182,'38:52':183,'39:8':184,'39:32':185,'39:53':186,'40:1':187,'40:21':188,'40:41':189,'40:66':190,'41:9':191,'41:25':192,'41:47':193,'42:13':194,'42:27':195,'42:51':196,'43:24':197,'43:57':198,'44:17':199,'45:12':200,'46:1':201,'46:21':202,'47:10':203,'47:33':204,'48:18':205,'49:1':206,'49:14':207,'50:27':208,'51:31':209,'52:24':210,'53:26':211,'54:9':212,'55:1':213,'56:1':214,'56:75':215,'57:16':216,'58:1':217,'58:14':218,'59:11':219,'60:7':220,'62:1':221,'63:4':222,'65:1':223,'66:1':224,'67:1':225,'68:1':226,'69:1':227,'70:19':228,'72:1':229,'73:20':230,'75:1':231,'76:19':232,'78:1':233,'80:1':234,'82:1':235,'84:1':236,'87:1':237,'90:1':238,'94:1':239,'100:9':240};
+ const mh=document.createElement('div');mh.className='mhdr';const stripT=x=>x.replace(/\u0627\u0653/g,'\u0622').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
+ const hz=Math.min(60,Math.ceil(p*60/604));
+ const hzs=d.v.map(v=>RB[v.s+':'+v.a]).filter(r=>r&&r%4===1);const hzt=hzs.length?'، الحزب '+ar((hzs[0]-1)/4+1):'';
+ mh.innerHTML='<span class="mh-j">الجزء '+JZN[jz]+hzt+'</span><span class="mh-s">'+stripT(MQ.find(x=>x.n===d.v[0].s).name).replace(/^سورة\s+/,'')+'</span>';
+ m.appendChild(mh);
+ const msf=document.createElement('div');msf.className='msf';
+ const lines={};const starts=[];
+ d.v.forEach(v=>{if(v.a===1)starts.push([v.s,v.w[0][1]]);v.w.forEach((w,wi)=>{(lines[w[1]]=lines[w[1]]||[]).push({c:w[0],t:w[2],r:v.s+':'+v.a,rb:wi===0?(RB[v.s+':'+v.a]||0):0})})});
+ const hdr={},bsm={};
+ const TB={"498":45,"366":26,"376":27,"414":32,"417":33,"76":4,"525":53,"341":23,"349":24,"445":37,"452":38,"506":47,"331":22,"207":10,"584":80,"548":60,"555":64,"557":65};
+ starts.forEach(([s,L])=>{if(s===1||s===9){hdr[Math.max(1,L-1)]=s}else{if(L>2)hdr[L-2]=s;bsm[L-1]=1}});
+ for(let i=1;i<=15;i++){
+  if(hdr[i]){const s=hdr[i];const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===s).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
+  if(bsm[i]){const b=document.createElement('div');b.className='bsm';b.textContent='\ufc41\ufc42\ufc43\ufc44';b.style.fontFamily='pgf1';b.style.visibility='hidden';msf.appendChild(b);pgFont(1).then(()=>{b.style.visibility='';layoutPage()})}
+  if(!lines[i])continue;
+  const ln=document.createElement('div');ln.className='ln';ln.style.fontFamily='pgf'+p;
+  lines[i].forEach((w,wi)=>{if(wi)ln.appendChild(document.createTextNode(' '));const sp=document.createElement('span');sp.textContent=w.c;sp.style.fontFamily='pgf'+p;sp.dataset.r=w.r;ln.appendChild(sp)});
+  msf.appendChild(ln)}
+ if(TB[p]){const hd=document.createElement('div');hd.className='shdr';hd.textContent='سورة '+MQ.find(x=>x.n===TB[p]).name.replace(/^سُورَةُ /,'');msf.appendChild(hd)}
+ msf.addEventListener('click',e=>{const sp=e.target.closest('span[data-r]');if(!sp){document.body.classList.toggle('bars0');setTimeout(()=>{try{layoutPage()}catch(_){}},30);return}
+  msf._hl=sp.dataset.r;drawHl();
+  openAyah(d,sp.dataset.r)});
+ let tx0=0;msf.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+ msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx>45&&p<604)flip(p+1);else if(dx<-45&&p>1)flip(p-1)},{passive:true});
+ m.appendChild(msf);
+ const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span class="pn">'+ar(p)+'</span>';m.appendChild(pf);
+ msf.dataset.p=p;if(window._goAy){msf._hl=window._goAy;window._goAy=null}document.body.classList.add('pgv');
+ requestAnimationFrame(()=>{layoutPage();(document.fonts&&document.fonts.load?document.fonts.load('20px pgf'+p,'\ufb51').catch(()=>{}):Promise.resolve()).then(()=>document.fonts&&document.fonts.ready).then(()=>requestAnimationFrame(layoutPage))})}
+function drawHl(){const msf=document.querySelector('.msf');if(!msf)return;msf.querySelectorAll('.hlb').forEach(x=>x.remove());if(!msf._hl)return;
+ const R=msf.getBoundingClientRect();const by=new Map();
+ msf.querySelectorAll('span[data-r="'+msf._hl+'"]').forEach(sp=>{const ln=sp.parentNode;const r=sp.getBoundingClientRect();const o=by.get(ln)||{l:1e9,r:-1e9};o.l=Math.min(o.l,r.left);o.r=Math.max(o.r,r.right);by.set(ln,o)});
+ by.forEach((o,ln)=>{const lr=ln.getBoundingClientRect();const d=document.createElement('div');d.className='hlb';
+  d.style.cssText='left:'+(o.l-R.left-5)+'px;width:'+(o.r-o.l+10)+'px;top:'+(lr.top-R.top-lr.height*.2)+'px;height:'+(lr.height*1.3)+'px';msf.appendChild(d)})}
+function layoutPage(){const msf=document.querySelector('.msf');if(!msf||!document.body.classList.contains('pgv'))return;const m=msf.parentNode,p=+msf.dataset.p;
+ const hd=document.querySelector('header'),tb=document.getElementById('tabbar');
+ const ab=document.getElementById('abar');const abH=(ab&&getComputedStyle(ab).display!=='none'&&getComputedStyle(ab).visibility!=='hidden')?ab.offsetHeight:0;
+ const avail=innerHeight-hd.offsetHeight-(tb&&getComputedStyle(tb).display!=='none'?tb.offsetHeight:0)-abH;
+ m.style.height=avail+'px';
+ const mh=m.querySelector('.mhdr'),pf=m.querySelector('.pfoot');
+ const msfH=Math.max(200,avail-mh.offsetHeight-pf.offsetHeight-14);msf.style.height=msfH+'px';
+ const nItems=msf.querySelectorAll('.ln,.shdr,.bsm').length;const slot=msfH/Math.max(15,nItems);const slotU=msfH/Math.max(15,nItems);
+ const lns=[...msf.querySelectorAll('.ln')];
+ lns.forEach(l=>{l.style.height=slot+'px';l.style.lineHeight=slot+'px'});
+ msf.querySelectorAll('.shdr').forEach(e=>{e.style.height=slot*.56+'px';e.style.lineHeight=slot*.56+'px';e.style.margin=slot*.22+'px auto';e.style.width='74%';e.style.fontSize=Math.min(slot*.36,17).toFixed(1)+'px'});
+ msf.querySelectorAll('.bsm').forEach(e=>{e.style.height=slot+'px';e.style.lineHeight=slot+'px';e.style.margin='0';e.style.fontSize='20px';const r=document.createRange();r.selectNodeContents(e);const w=r.getBoundingClientRect().width||1;e.style.fontSize=Math.min(20*msf.clientWidth*.62/w,slot/1.35).toFixed(1)+'px'});
+ msf.style.paddingInline='2px';const W0=msf.clientWidth-4;
+ const base=parseFloat(getComputedStyle(msf).fontSize)||18;
+ const fit=W=>{const ms=lns.map(ln=>{ln.style.fontSize='1em';ln.style.wordSpacing='0';ln.style.textAlign='right';const r=document.createRange();r.selectNodeContents(ln);return r.getBoundingClientRect().width});
+  const fs=ms.map(w=>w>0?W/w:1);const so=fs.slice().sort((a,b)=>a-b);const med=so[Math.floor(so.length/2)];
+  const common=Math.min(...fs.filter(x=>x>0))*(p<=2?.94:1);let smax=0;
+  lns.forEach((ln,k)=>{const w0=ms[k];if(!(w0>0))return;const f=fs[k];
+   if(f>med*1.45){const z=p<=2?common:med;ln.style.fontSize=z.toFixed(3)+'em';ln.style.textAlign='center';smax=Math.max(smax,z);return}
+   const s=p<=2?common:Math.min(f,med*1.07,Math.max(med*.93,f));ln.style.fontSize=s.toFixed(3)+'em';smax=Math.max(smax,s);
+   if(p<=2){ln.style.textAlign='center';return}
+   const n=ln.querySelectorAll('span').length-1;const gap=W-w0*s;if(n>0)ln.style.wordSpacing=(gap/n).toFixed(2)+'px'});return smax};
+ let W=W0;let smax=fit(W);const maxPx=slot/1.45;
+ if(smax*base>maxPx){W=W0*maxPx/(smax*base);msf.style.paddingInline=((W0+4-W)/2+0).toFixed(1)+'px';fit(W)}
+ lns.forEach(ln=>{if(ln.scrollWidth>ln.clientWidth+1&&ln.clientWidth>0){const f=parseFloat(ln.style.fontSize)||1;ln.style.fontSize=(f*ln.clientWidth/ln.scrollWidth*0.985).toFixed(3)+'em'}});
+ msf.querySelectorAll('.shdr').forEach(e=>{e.style.paddingTop='0';e.style.paddingBottom='0';const cs=getComputedStyle(e);const cv=document.createElement('canvas').getContext('2d');cv.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;const m=cv.measureText(e.textContent);const aa=m.actualBoundingBoxAscent,ad=m.actualBoundingBoxDescent,fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent;const inner=e.clientHeight-4;const ih=aa+ad;if(ih>inner){e.style.fontSize=(parseFloat(cs.fontSize)*inner/ih).toFixed(2)+'px';cv.font=cs.fontWeight+' '+getComputedStyle(e).fontSize+' '+cs.fontFamily;const m2=cv.measureText(e.textContent);var A2=m2.actualBoundingBoxAscent,D2=m2.actualBoundingBoxDescent,FA=m2.fontBoundingBoxAscent,FD=m2.fontBoundingBoxDescent}else{var A2=aa,D2=ad,FA=fa,FD=fd}const dn=(A2-D2)/2-(FA-FD)/2;if(dn>0)e.style.paddingTop=(2*dn).toFixed(2)+'px';else if(dn<0)e.style.paddingBottom=(-2*dn).toFixed(2)+'px'});
+ drawHl()}
+addEventListener('resize',()=>{clearTimeout(window._lpT);window._lpT=setTimeout(layoutPage,120)});
+const TAFK=new Set(["1-1",  "1-2",  "1-3",  "1-4",  "1-5",  "1-6",  "1-7",  "2-1",  "2-2",  "2-3",  "2-4",  "2-5",  "2-6",  "2-7",  "2-8",  "2-9",  "2-10",  "2-11",  "2-12",  "2-13",  "2-14",  "2-15",  "2-16",  "2-17",  "2-18",  "2-19",  "2-20",  "2-21",  "2-22",  "2-23",  "2-24",  "2-25",  "2-26",  "2-27",  "2-28",  "2-29",  "2-30",  "2-31",  "2-32",  "2-33",  "2-34",  "2-35",  "2-36",  "2-37",  "2-38",  "2-39",  "2-40",  "2-41",  "2-42",  "2-43",  "2-44",  "2-45",  "2-46",  "2-47",  "2-48",  "2-49",  "2-50",  "2-51",  "2-52",  "2-53",  "2-54",  "2-55",  "2-56",  "2-57",  "2-58",  "2-59",  "2-60",  "2-61",  "2-62",  "2-63",  "2-64",  "2-65",  "2-66",  "2-67",  "2-68",  "2-69",  "2-70",  "2-71",  "2-72",  "2-73",  "2-74",  "2-75",  "2-76",  "2-77",  "2-78",  "2-79",  "2-80",  "2-81",  "2-82",  "2-83",  "2-84",  "2-85",  "2-86",  "2-87",  "2-88",  "2-89",  "2-90",  "2-91",  "2-92",  "2-93",  "2-94",  "2-95",  "2-96",  "2-97",  "2-98",  "2-99",  "2-100",  "2-101",  "2-102",  "2-103",  "2-104",  "2-105",  "2-106",  "2-107",  "2-108",  "2-109",  "2-110",  "2-111",  "2-112",  "2-113",  "2-114",  "2-115",  "2-116",  "2-117",  "2-118",  "2-119",  "2-120",  "2-121",  "2-122",  "2-123",  "2-124",  "2-125",  "2-126",  "2-127",  "2-128",  "2-129",  "2-130",  "2-131",  "2-132",  "2-133",  "2-134",  "2-135",  "2-136",  "2-137",  "2-138",  "2-139",  "2-140",  "2-141",  "2-142",  "2-143",  "2-144",  "2-145",  "2-146",  "2-147",  "2-148",  "2-149",  "2-150",  "2-151",  "2-152",  "2-153",  "2-154",  "2-155",  "2-156",  "2-157",  "2-158",  "2-159",  "2-160",  "2-161",  "2-162",  "2-163",  "2-164",  "2-165",  "2-166",  "2-167",  "2-168",  "2-169",  "2-170",  "2-171",  "2-172",  "2-173",  "2-174",  "2-175",  "2-176",  "2-177",  "2-178",  "2-179",  "2-180",  "2-181",  "2-182",  "2-183",  "2-184",  "2-185",  "2-186",  "2-187",  "2-188",  "2-189",  "2-190",  "2-191",  "2-192",  "2-193",  "2-194",  "2-195",  "2-196",  "2-197",  "2-198",  "2-199",  "2-200",  "2-201",  "2-202",  "2-203",  "2-204",  "2-205",  "2-206",  "2-207",  "2-208",  "2-209",  "2-210",  "2-211",  "2-212",  "2-213",  "2-214",  "2-215",  "2-216",  "2-217",  "2-218",  "2-219",  "2-220",  "2-221",  "2-222",  "2-223",  "2-224",  "2-225",  "2-226",  "2-227",  "2-228",  "2-229",  "2-230",  "2-231",  "2-232",  "2-233",  "2-234",  "2-235",  "2-236",  "2-237",  "2-238",  "2-239",  "2-240",  "2-241",  "2-242",  "2-243",  "2-244",  "2-245",  "2-246",  "2-247",  "2-248",  "2-249",  "2-250",  "2-251",  "2-252",  "2-253",  "2-254",  "2-255",  "2-256",  "2-257",  "2-258",  "2-259",  "2-260",  "2-261",  "2-262",  "2-263",  "2-264",  "2-265",  "2-266",  "2-267",  "2-268",  "2-269",  "2-270",  "2-271",  "2-272",  "2-273",  "2-274",  "2-275",  "2-276",  "2-277",  "2-278",  "2-279",  "2-280",  "2-281",  "2-282",  "2-283",  "2-284",  "2-285",  "2-286",  "3-1",  "3-2",  "3-3",  "3-4",  "3-5",  "3-6",  "3-7",  "3-8",  "3-9",  "3-10",  "3-11",  "3-12",  "3-13",  "3-14",  "3-15",  "3-16",  "3-17",  "3-18",  "3-19",  "3-20",  "3-21",  "3-22",  "3-23",  "3-24",  "3-25",  "3-26",  "3-27",  "3-28",  "3-29",  "3-30",  "3-31",  "3-32",  "3-33",  "3-34",  "3-35",  "3-36",  "3-37",  "3-38",  "3-39",  "3-40",  "3-41",  "3-42",  "3-43",  "3-44",  "3-45",  "3-46",  "3-47",  "3-48",  "3-49",  "3-50",  "3-51",  "3-52",  "3-53",  "3-54",  "3-55",  "3-56",  "3-57",  "3-58",  "3-59",  "3-60",  "3-61",  "3-62",  "3-63",  "3-64",  "3-65",  "3-66",  "3-67",  "3-68",  "3-69",  "3-70",  "3-71",  "3-72",  "3-73",  "3-74",  "3-75",  "3-76",  "3-77",  "3-78",  "3-79",  "3-80",  "3-81",  "3-82",  "3-83",  "3-84",  "3-85",  "3-86",  "3-87",  "3-88",  "3-89",  "3-90",  "3-91",  "3-92",  "3-93",  "3-94",  "3-95",  "3-96",  "3-97",  "3-98",  "3-99",  "3-100",  "3-101",  "3-102",  "3-103",  "3-104",  "3-105",  "3-106",  "3-107",  "3-108",  "3-109",  "3-110",  "3-111",  "3-112",  "3-113",  "3-114",  "3-115",  "3-116",  "3-117",  "3-118",  "3-119",  "3-120",  "3-121",  "3-122",  "3-123",  "3-124",  "3-125",  "3-126",  "3-127",  "3-128",  "3-129",  "3-130",  "3-131",  "3-132",  "3-133",  "3-134",  "3-135",  "3-136",  "3-137",  "3-138",  "3-139",  "3-140",  "3-141",  "3-142",  "3-143",  "3-144",  "3-145",  "3-146",  "3-147",  "3-148",  "3-149",  "3-150",  "3-151",  "3-152",  "3-153",  "3-154",  "3-155",  "3-156",  "3-157",  "3-158",  "3-159",  "3-160",  "3-161",  "3-162",  "3-163",  "3-164",  "3-165",  "3-166",  "3-167",  "3-168",  "3-169",  "3-170",  "3-171",  "3-172",  "3-173",  "3-174",  "3-175",  "3-176",  "3-177",  "3-178",  "3-179",  "3-180",  "3-181",  "3-182",  "3-183",  "3-184",  "3-185",  "3-186",  "3-187",  "3-188",  "3-189",  "3-190",  "3-191",  "3-192",  "3-193",  "3-194",  "3-195",  "3-196",  "3-197",  "3-198",  "3-199",  "3-200",  "4-1",  "4-2",  "4-3",  "4-4",  "4-5",  "4-6",  "4-7",  "4-8",  "4-9",  "4-10",  "4-11",  "4-12",  "4-13",  "4-14",  "4-15",  "4-16",  "4-17",  "4-18",  "4-19",  "4-20",  "4-21",  "4-22",  "4-23",  "4-24",  "4-25",  "4-26",  "4-27",  "4-28",  "4-29",  "4-30",  "4-31",  "4-32",  "4-33",  "4-34",  "4-35",  "4-36",  "4-37",  "4-38",  "4-39",  "4-40",  "4-41",  "4-42",  "4-43",  "4-44",  "4-45",  "4-46",  "4-47",  "4-48",  "4-49",  "4-50",  "4-51",  "4-52",  "4-53",  "4-54",  "4-55",  "4-56",  "4-57",  "4-58",  "4-59",  "4-60",  "4-61",  "4-62",  "4-63",  "4-64",  "4-65",  "4-66",  "4-67",  "4-68",  "4-69",  "4-70",  "4-71",  "4-72",  "4-73",  "4-74",  "4-75",  "4-76",  "4-77",  "4-78",  "4-79",  "4-80",  "4-81",  "4-82",  "4-83",  "4-84",  "4-85",  "4-86",  "4-87",  "4-88",  "4-89",  "4-90",  "4-91",  "4-92",  "4-93",  "4-94",  "4-95",  "4-96",  "4-97",  "4-98",  "4-99",  "4-100",  "4-101",  "4-102",  "4-103",  "4-104",  "4-105",  "4-106",  "4-107",  "4-108",  "4-109",  "4-110",  "4-111",  "4-112",  "4-113",  "4-114",  "4-115",  "4-116",  "4-117",  "4-118",  "4-119",  "4-120",  "4-121",  "4-122",  "4-123",  "4-124",  "4-125",  "4-126",  "4-127",  "4-128",  "4-129",  "4-130",  "4-131",  "4-132",  "4-133",  "4-134",  "4-135",  "4-136",  "4-137",  "4-138",  "4-139",  "4-140",  "4-141",  "4-142",  "4-143",  "4-144",  "4-145",  "4-146",  "4-147",  "4-148",  "4-149",  "4-150",  "4-151",  "4-152",  "4-153",  "4-154",  "4-155",  "4-156",  "4-157",  "4-158",  "4-159",  "4-160",  "4-161",  "4-162",  "4-163",  "4-164",  "4-165",  "4-166",  "4-167",  "4-168",  "4-169",  "4-170",  "4-171",  "4-172",  "4-173",  "4-174",  "4-175",  "4-176",  "5-1",  "5-2",  "5-3",  "5-4",  "5-5",  "5-6",  "5-7",  "5-8",  "5-9",  "5-10",  "5-11",  "5-12",  "5-13",  "5-14",  "5-15",  "5-16",  "5-17",  "5-18",  "5-19",  "5-20",  "5-21",  "5-22",  "5-23",  "5-24",  "5-25",  "5-26",  "5-27",  "5-28",  "5-29",  "5-30",  "5-31",  "5-32",  "5-33",  "5-34",  "5-35",  "5-36",  "5-37",  "5-38",  "5-39",  "5-40",  "5-41",  "5-42",  "5-43",  "5-44",  "5-45",  "5-46",  "5-47",  "5-48",  "5-49",  "5-50",  "5-51",  "5-52",  "5-53",  "5-54",  "5-55",  "5-56",  "5-57",  "5-58",  "5-59",  "5-60",  "5-61",  "5-62",  "5-63",  "5-64",  "5-65",  "5-66",  "5-67",  "5-68",  "5-69",  "5-70",  "5-71",  "5-72",  "5-73",  "5-74",  "5-75",  "5-76",  "5-77",  "5-78",  "5-79",  "5-80",  "5-81",  "5-82",  "5-83",  "5-84",  "5-85",  "5-86",  "5-87",  "5-88",  "5-89",  "5-90",  "5-91",  "5-92",  "5-93",  "5-94",  "5-95",  "5-96",  "5-97",  "5-98",  "5-99",  "5-100",  "5-101",  "5-102",  "5-103",  "5-104",  "5-105",  "5-106",  "5-107",  "5-108",  "5-109",  "5-110",  "5-111",  "5-112",  "5-113",  "5-114",  "5-115",  "5-116",  "5-117",  "5-118",  "5-119",  "5-120",  "6-1",  "6-2",  "6-3",  "6-4",  "6-5",  "6-6",  "6-7",  "6-8",  "6-9",  "6-10",  "6-11",  "6-12",  "6-13",  "6-14",  "6-15",  "6-16",  "6-17",  "6-18",  "6-19",  "6-20",  "6-21",  "6-22",  "6-23",  "6-24",  "6-25",  "6-26",  "6-27",  "6-28",  "6-29",  "6-30",  "6-31",  "6-32",  "6-33",  "6-34",  "6-35",  "6-36",  "6-37",  "6-38",  "6-39",  "6-40",  "6-41",  "6-42",  "6-43",  "6-44",  "6-45",  "6-46",  "6-47",  "6-48",  "6-49",  "6-50",  "6-51",  "6-52",  "6-53",  "6-54",  "6-55",  "6-56",  "6-57",  "6-58",  "6-59",  "6-60",  "6-61",  "6-62",  "6-63",  "6-64",  "6-65",  "6-66",  "6-67",  "6-68",  "6-69",  "6-70",  "6-71",  "6-72",  "6-73",  "6-74",  "6-75",  "6-76",  "6-77",  "6-78",  "6-79",  "6-80",  "6-81",  "6-82",  "6-83",  "6-84",  "6-85",  "6-86",  "6-87",  "6-88",  "6-89",  "6-90",  "6-91",  "6-92",  "6-93",  "6-94",  "6-95",  "6-96",  "6-97",  "6-98",  "6-99",  "6-100",  "6-101",  "6-102",  "6-103",  "6-104",  "6-105",  "6-106",  "6-107",  "6-108",  "6-109",  "6-110",  "6-111",  "6-112",  "6-113",  "6-114",  "6-115",  "6-116",  "6-117",  "6-118",  "6-119",  "6-120",  "6-121",  "6-122",  "6-123",  "6-124",  "6-125",  "6-126",  "6-127",  "6-128",  "6-129",  "6-130",  "6-131",  "6-132",  "6-133",  "6-134",  "6-135",  "6-136",  "6-137",  "6-138",  "6-139",  "6-140",  "6-141",  "6-142",  "6-143",  "6-144",  "6-145",  "6-146",  "6-147",  "6-148",  "6-149",  "6-150",  "6-151",  "6-152",  "6-153",  "6-154",  "6-155",  "6-156",  "6-157",  "6-158",  "6-159",  "6-160",  "6-161",  "6-162",  "6-163",  "6-164",  "6-165",  "7-1",  "7-2",  "7-3",  "7-4",  "7-5",  "7-6",  "7-7",  "7-8",  "7-9",  "7-10",  "7-11",  "7-12",  "7-13",  "7-14",  "7-15",  "7-16",  "7-17",  "7-18",  "7-19",  "7-20",  "7-21",  "7-22",  "7-23",  "7-24",  "7-25",  "7-26",  "7-27",  "7-28",  "7-29",  "7-30",  "7-31",  "7-32",  "7-33",  "7-34",  "7-35",  "7-36",  "7-37",  "7-38",  "7-39",  "7-40",  "7-41",  "7-42",  "7-43",  "7-44",  "7-45",  "7-46",  "7-47",  "7-48",  "7-49",  "7-50",  "7-51",  "7-52",  "7-53",  "7-54",  "7-55",  "7-56",  "7-57",  "7-58",  "7-59",  "7-60",  "7-61",  "7-62",  "7-63",  "7-64",  "7-65",  "7-66",  "7-67",  "7-68",  "7-69",  "7-70",  "7-71",  "7-72",  "7-73",  "7-74",  "7-75",  "7-76",  "7-77",  "7-78",  "7-79",  "7-80",  "7-81",  "7-82",  "7-83",  "7-84",  "7-85",  "7-86",  "7-87",  "7-88",  "7-89",  "7-90",  "7-91",  "7-92",  "7-93",  "7-94",  "7-95",  "7-96",  "7-97",  "7-98",  "7-99",  "7-100",  "7-101",  "7-102",  "7-103",  "7-104",  "7-105",  "7-106",  "7-107",  "7-108",  "7-109",  "7-110",  "7-111",  "7-112",  "7-113",  "7-114",  "7-115",  "7-116",  "7-117",  "7-118",  "7-119",  "7-120",  "7-121",  "7-122",  "7-123",  "7-124",  "7-125",  "7-126",  "7-127",  "7-128",  "7-129",  "7-130",  "7-131",  "7-132",  "7-133",  "7-134",  "7-135",  "7-136",  "7-137",  "7-138",  "7-139",  "7-140",  "7-141",  "7-142",  "7-143",  "7-144",  "7-145",  "7-146",  "7-147",  "7-148",  "7-149",  "7-150",  "7-151",  "7-152",  "7-153",  "7-154",  "7-155",  "7-156",  "7-157",  "7-158",  "7-159",  "7-160",  "7-161",  "7-162",  "7-163",  "7-164",  "7-165",  "7-166",  "7-167",  "7-168",  "7-169",  "7-170",  "7-171",  "7-172",  "7-173",  "7-174",  "7-175",  "7-176",  "7-177",  "7-178",  "7-179",  "7-180",  "7-181",  "7-182",  "7-183",  "7-184",  "7-185",  "7-186",  "7-187",  "7-188",  "7-189",  "7-190",  "7-191",  "7-192",  "7-193",  "7-194",  "7-195",  "7-196",  "7-197",  "7-198",  "7-199",  "7-200",  "7-201",  "7-202",  "7-203",  "7-204",  "7-205",  "7-206",  "8-1",  "8-2",  "8-3",  "8-4",  "8-5",  "8-6",  "8-7",  "8-8",  "8-9",  "8-10",  "8-11",  "8-12",  "8-13",  "8-14",  "8-15",  "8-16",  "8-17",  "8-18",  "8-19",  "8-20",  "8-21",  "8-22",  "8-23",  "8-24",  "8-25",  "8-26",  "8-27",  "8-28",  "8-29",  "8-30",  "8-31",  "8-32",  "8-33",  "8-34",  "8-35",  "8-36",  "8-37",  "8-38",  "8-39",  "8-40",  "8-41",  "8-42",  "8-43",  "8-44",  "8-45",  "8-46",  "8-47",  "8-48",  "8-49",  "8-50",  "8-51",  "8-52",  "8-53",  "8-54",  "8-55",  "8-56",  "8-57",  "8-58",  "8-59",  "8-60",  "8-61",  "8-62",  "8-63",  "8-64",  "8-65",  "8-66",  "8-67",  "8-68",  "8-69",  "8-70",  "8-71",  "8-72",  "8-73",  "8-74",  "8-75",  "9-1",  "9-2",  "9-3",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",  "9-9",  "9-10",  "9-11",  "9-12",  "9-13",  "9-14",  "9-15",  "9-16",  "9-17",  "9-18",  "9-19",  "9-20",  "9-21",  "9-22",  "9-23",  "9-24",  "9-25",  "9-26",  "9-27",  "9-28",  "9-29",  "9-30",  "9-31",  "9-32",  "9-33",  "9-34",  "9-35",  "9-36",  "9-37",  "9-38",  "9-39",  "9-40",  "9-41",  "9-42",  "9-43",  "9-44",  "9-45",  "9-46",  "9-47",  "9-48",  "9-49",  "9-50",  "9-51",  "9-52",  "9-53",  "9-54",  "9-55",  "9-56",  "9-57",  "9-58",  "9-59",  "9-60",  "9-61",  "9-62",  "9-63",  "9-64",  "9-65",  "9-66",  "9-67",  "9-68",  "9-69",  "9-70",  "9-71",  "9-72",  "9-73",  "9-74",  "9-75",  "9-76",  "9-77",  "9-78",  "9-79",  "9-80",  "9-81",  "9-82",  "9-83",  "9-84",  "9-85",  "9-86",  "9-87",  "9-88",  "9-89",  "9-90",  "9-91",  "9-92",  "9-93",  "9-94",  "9-95",  "9-96",  "9-97",  "9-98",  "9-99",  "9-100",  "9-101",  "9-102",  "9-103",  "9-104",  "9-105",  "9-106",  "9-107",  "9-108",  "9-109",  "9-110",  "9-111",  "9-112",  "9-113",  "9-114",  "9-115",  "9-116",  "9-117",  "9-118",  "9-119",  "9-120",  "9-121",  "9-122",  "9-123",  "9-124",  "9-125",  "9-126",  "9-127",  "9-128",  "9-129",  "10-1",  "10-2",  "10-3",  "10-4",  "10-5",  "10-6",  "10-7",  "10-8",  "10-9",  "10-10",  "10-11",  "10-12",  "10-13",  "10-14",  "10-15",  "10-16",  "10-17",  "10-18",  "10-19",  "10-20",  "10-21",  "10-22",  "10-23",  "10-24",  "10-25",  "10-26",  "10-27",  "10-28",  "10-29",  "10-30",  "10-31",  "10-32",  "10-33",  "10-34",  "10-35",  "10-36",  "10-37",  "10-38",  "10-39",  "10-40",  "10-41",  "10-42",  "10-43",  "10-44",  "10-45",  "10-46",  "10-47",  "10-48",  "10-49",  "10-50",  "10-51",  "10-52",  "10-53",  "10-54",  "10-55",  "10-56",  "10-57",  "10-58",  "10-59",  "10-60",  "10-61",  "10-62",  "10-63",  "10-64",  "10-65",  "10-66",  "10-67",  "10-68",  "10-69",  "10-70",  "10-71",  "10-72",  "10-73",  "10-74",  "10-75",  "10-76",  "10-77",  "10-78",  "10-79",  "10-80",  "10-81",  "10-82",  "10-83",  "10-84",  "10-85",  "10-86",  "10-87",  "10-88",  "10-89",  "10-90",  "10-91",  "10-92",  "10-93",  "10-94",  "10-95",  "10-96",  "10-97",  "10-98",  "10-99",  "10-100",  "10-101",  "10-102",  "10-103",  "10-104",  "10-105",  "10-106",  "10-107",  "10-108",  "10-109",  "11-1",  "11-2",  "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",  "11-10",  "11-11",  "11-12",  "11-13",  "11-14",  "11-15",  "11-16",  "11-17",  "11-18",  "11-19",  "11-20",  "11-21",  "11-22",  "11-23",  "11-24",  "11-25",  "11-26",  "11-27",  "11-28",  "11-29",  "11-30",  "11-31",  "11-32",  "11-33",  "11-34",  "11-35",  "11-36",  "11-37",  "11-38",  "11-39",  "11-40",  "11-41",  "11-42",  "11-43",  "11-44",  "11-45",  "11-46",  "11-47",  "11-48",  "11-49",  "11-50",  "11-51",  "11-52",  "11-53",  "11-54",  "11-55",  "11-56",  "11-57",  "11-58",  "11-59",  "11-60",  "11-61",  "11-62",  "11-63",  "11-64",  "11-65",  "11-66",  "11-67",  "11-68",  "11-69",  "11-70",  "11-71",  "11-72",  "11-73",  "11-74",  "11-75",  "11-76",  "11-77",  "11-78",  "11-79",  "11-80",  "11-81",  "11-82",  "11-83",  "11-84",  "11-85",  "11-86",  "11-87",  "11-88",  "11-89",  "11-90",  "11-91",  "11-92",  "11-93",  "11-94",  "11-95",  "11-96",  "11-97",  "11-98",  "11-99",  "11-100",  "11-101",  "11-102",  "11-103",  "11-104",  "11-105",  "11-106",  "11-107",  "11-108",  "11-109",  "11-110",  "11-111",  "11-112",  "11-113",  "11-114",  "11-115",  "11-116",  "11-117",  "11-118",  "11-119",  "11-120",  "11-121",  "11-122",  "11-123",  "12-1",  "12-2",  "12-3",  "12-4",  "12-5",  "12-6",  "12-7",  "12-8",  "12-9",  "12-10",  "12-11",  "12-12",  "12-13",  "12-14",  "12-15",  "12-16",  "12-17",  "12-18",  "12-19",  "12-20",  "12-21",  "12-22",  "12-23",  "12-24",  "12-25",  "12-26",  "12-27",  "12-28",  "12-29",  "12-30",  "12-31",  "12-32",  "12-33",  "12-34",  "12-35",  "12-36",  "12-37",  "12-38",  "12-39",  "12-40",  "12-41",  "12-42",  "12-43",  "12-44",  "12-45",  "12-46",  "12-47",  "12-48",  "12-49",  "12-50",  "12-51",  "12-52",  "12-53",  "12-54",  "12-55",  "12-56",  "12-57",  "12-58",  "12-59",  "12-60",  "12-61",  "12-62",  "12-63",  "12-64",  "12-65",  "12-66",  "12-67",  "12-68",  "12-69",  "12-70",  "12-71",  "12-72",  "12-73",  "12-74",  "12-75",  "12-76",  "12-77",  "12-78",  "12-79",  "12-80",  "12-81",  "12-82",  "12-83",  "12-84",  "12-85",  "12-86",  "12-87",  "12-88",  "12-89",  "12-90",  "12-91",  "12-92",  "12-93",  "12-94",  "12-95",  "12-96",  "12-97",  "12-98",  "12-99",  "12-100",  "12-101",  "12-102",  "12-103",  "12-104",  "12-105",  "12-106",  "12-107",  "12-108",  "12-109",  "12-110",  "12-111",  "13-1",  "13-2",  "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-8",  "13-9",  "13-10",  "13-11",  "13-12",  "13-13",  "13-14",  "13-15",  "13-16",  "13-17",  "13-18",  "13-19",  "13-20",  "13-21",  "13-22",  "13-23",  "13-24",  "13-25",  "13-26",  "13-27",  "13-28",  "13-29",  "13-30",  "13-31",  "13-32",  "13-33",  "13-34",  "13-35",  "13-36",  "13-37",  "13-38",  "13-39",  "13-40",  "13-41",  "13-42",  "13-43",  "14-1",  "14-2",  "14-3",  "14-4",  "14-5",  "14-6",  "14-7",  "14-8",  "14-9",  "14-10",  "14-11",  "14-12",  "14-13",  "14-14",  "14-15",  "14-16",  "14-17",  "14-18",  "14-19",  "14-20",  "14-21",  "14-22",  "14-23",  "14-24",  "14-25",  "14-26",  "14-27",  "14-28",  "14-29",  "14-30",  "14-31",  "14-32",  "14-33",  "14-34",  "14-35",  "14-36",  "14-37",  "14-38",  "14-39",  "14-40",  "14-41",  "14-42",  "14-43",  "14-44",  "14-45",  "14-46",  "14-47",  "14-48",  "14-49",  "14-50",  "14-51",  "14-52",  "15-1",  "15-2",  "15-3",  "15-4",  "15-5",  "15-6",  "15-7",  "15-8",  "15-9",  "15-10",  "15-11",  "15-12",  "15-13",  "15-14",  "15-15",  "15-16",  "15-17",  "15-18",  "15-19",  "15-20",  "15-21",  "15-22",  "15-23",  "15-24",  "15-25",  "15-26",  "15-27",  "15-28",  "15-29",  "15-30",  "15-31",  "15-32",  "15-33",  "15-34",  "15-35",  "15-36",  "15-37",  "15-38",  "15-39",  "15-40",  "15-41",  "15-42",  "15-43",  "15-44",  "15-45",  "15-46",  "15-47",  "15-48",  "15-49",  "15-50",  "15-51",  "15-52",  "15-53",  "15-54",  "15-55",  "15-56",  "15-57",  "15-58",  "15-59",  "15-60",  "15-61",  "15-62",  "15-63",  "15-64",  "15-65",  "15-66",  "15-67",  "15-68",  "15-69",  "15-70",  "15-71",  "15-72",  "15-73",  "15-74",  "15-75",  "15-76",  "15-77",  "15-78",  "15-79",  "15-80",  "15-81",  "15-82",  "15-83",  "15-84",  "15-85",  "15-86",  "15-87",  "15-88",  "15-89",  "15-90",  "15-91",  "15-92",  "15-93",  "15-94",  "15-95",  "15-96",  "15-97",  "15-98",  "15-99",  "16-1",  "16-2",  "16-3",  "16-4",  "16-5",  "16-6",  "16-7",  "16-8",  "16-9",  "16-10",  "16-11",  "16-12",  "16-13",  "16-14",  "16-15",  "16-16",  "16-17",  "16-18",  "16-19",  "16-20",  "16-21",  "16-22",  "16-23",  "16-24",  "16-25",  "16-26",  "16-27",  "16-28",  "16-29",  "16-30",  "16-31",  "16-32",  "16-33",  "16-34",  "16-35",  "16-36",  "16-37",  "16-38",  "16-39",  "16-40",  "16-41",  "16-42",  "16-43",  "16-44",  "16-45",  "16-46",  "16-47",  "16-48",  "16-49",  "16-50",  "16-51",  "16-52",  "16-53",  "16-54",  "16-55",  "16-56",  "16-57",  "16-58",  "16-59",  "16-60",  "16-61",  "16-62",  "16-63",  "16-64",  "16-65",  "16-66",  "16-67",  "16-68",  "16-69",  "16-70",  "16-71",  "16-72",  "16-73",  "16-74",  "16-75",  "16-76",  "16-77",  "16-78",  "16-79",  "16-80",  "16-81",  "16-82",  "16-83",  "16-84",  "16-85",  "16-86",  "16-87",  "16-88",  "16-89",  "16-90",  "16-91",  "16-92",  "16-93",  "16-94",  "16-95",  "16-96",  "16-97",  "16-98",  "16-99",  "16-100",  "16-101",  "16-102",  "16-103",  "16-104",  "16-105",  "16-106",  "16-107",  "16-108",  "16-109",  "16-110",  "16-111",  "16-112",  "16-113",  "16-114",  "16-115",  "16-116",  "16-117",  "16-118",  "16-119",  "16-120",  "16-121",  "16-122",  "16-123",  "16-124",  "16-125",  "16-126",  "16-127",  "16-128",  "17-1",  "17-2",  "17-3",  "17-4",  "17-5",  "17-6",  "17-7",  "17-8",  "17-9",  "17-10",  "17-11",  "17-12",  "17-13",  "17-14",  "17-15",  "17-16",  "17-17",  "17-18",  "17-19",  "17-20",  "17-21",  "17-22",  "17-23",  "17-24",  "17-25",  "17-26",  "17-27",  "17-28",  "17-29",  "17-30",  "17-31",  "17-32",  "17-33",  "17-34",  "17-35",  "17-36",  "17-37",  "17-38",  "17-39",  "17-40",  "17-41",  "17-42",  "17-43",  "17-44",  "17-45",  "17-46",  "17-47",  "17-48",  "17-49",  "17-50",  "17-51",  "17-52",  "17-53",  "17-54",  "17-55",  "17-56",  "17-57",  "17-58",  "17-59",  "17-60",  "17-61",  "17-62",  "17-63",  "17-64",  "17-65",  "17-66",  "17-67",  "17-68",  "17-69",  "17-70",  "17-71",  "17-72",  "17-73",  "17-74",  "17-75",  "17-76",  "17-77",  "17-78",  "17-79",  "17-80",  "17-81",  "17-82",  "17-83",  "17-84",  "17-85",  "17-86",  "17-87",  "17-88",  "17-89",  "17-90",  "17-91",  "17-92",  "17-93",  "17-94",  "17-95",  "17-96",  "17-97",  "17-98",  "17-99",  "17-100",  "17-101",  "17-102",  "17-103",  "17-104",  "17-105",  "17-106",  "17-107",  "17-108",  "17-109",  "17-110",  "17-111",  "18-1",  "18-2",  "18-3",  "18-4",  "18-5",  "18-6",  "18-7",  "18-8",  "18-9",  "18-10",  "18-11",  "18-12",  "18-13",  "18-14",  "18-15",  "18-16",  "18-17",  "18-18",  "18-19",  "18-20",  "18-21",  "18-22",  "18-23",  "18-24",  "18-25",  "18-26",  "18-27",  "18-28",  "18-29",  "18-30",  "18-31",  "18-32",  "18-33",  "18-34",  "18-35",  "18-36",  "18-37",  "18-38",  "18-39",  "18-40",  "18-41",  "18-42",  "18-43",  "18-44",  "18-45",  "18-46",  "18-47",  "18-48",  "18-49",  "18-50",  "18-51",  "18-52",  "18-53",  "18-54",  "18-55",  "18-56",  "18-57",  "18-58",  "18-59",  "18-60",  "18-61",  "18-62",  "18-63",  "18-64",  "18-65",  "18-66",  "18-67",  "18-68",  "18-69",  "18-70",  "18-71",  "18-72",  "18-73",  "18-74",  "18-75",  "18-76",  "18-77",  "18-78",  "18-79",  "18-80",  "18-81",  "18-82",  "18-83",  "18-84",  "18-85",  "18-86",  "18-87",  "18-88",  "18-89",  "18-90",  "18-91",  "18-92",  "18-93",  "18-94",  "18-95",  "18-96",  "18-97",  "18-98",  "18-99",  "18-100",  "18-101",  "18-102",  "18-103",  "18-104",  "18-105",  "18-106",  "18-107",  "18-108",  "18-109",  "18-110",  "19-1",  "19-2",  "19-3",  "19-4",  "19-5",  "19-6",  "19-7",  "19-8",  "19-9",  "19-10",  "19-11",  "19-12",  "19-13",  "19-14",  "19-15",  "19-16",  "19-17",  "19-18",  "19-19",  "19-20",  "19-21",  "19-22",  "19-23",  "19-24",  "19-25",  "19-26",  "19-27",  "19-28",  "19-29",  "19-30",  "19-31",  "19-32",  "19-33",  "19-34",  "19-35",  "19-36",  "19-37",  "19-38",  "19-39",  "19-40",  "19-41",  "19-42",  "19-43",  "19-44",  "19-45",  "19-46",  "19-47",  "19-48",  "19-49",  "19-50",  "19-51",  "19-52",  "19-53",  "19-54",  "19-55",  "19-56",  "19-57",  "19-58",  "19-59",  "19-60",  "19-61",  "19-62",  "19-63",  "19-64",  "19-65",  "19-66",  "19-67",  "19-68",  "19-69",  "19-70",  "19-71",  "19-72",  "19-73",  "19-74",  "19-75",  "19-76",  "19-77",  "19-78",  "19-79",  "19-80",  "19-81",  "19-82",  "19-83",  "19-84",  "19-85",  "19-86",  "19-87",  "19-88",  "19-89",  "19-90",  "19-91",  "19-92",  "19-93",  "19-94",  "19-95",  "19-96",  "19-97",  "19-98",  "20-1",  "20-2",  "20-3",  "20-4",  "20-5",  "20-6",  "20-7",  "20-8",  "20-9",  "20-10",  "20-11",  "20-12",  "20-13",  "20-14",  "20-15",  "20-16",  "20-17",  "20-18",  "20-19",  "20-20",  "20-21",  "20-22",  "20-23",  "20-24",  "20-25",  "20-26",  "20-27",  "20-28",  "20-29",  "20-30",  "20-31",  "20-32",  "20-33",  "20-34",  "20-35",  "20-36",  "20-37",  "20-38",  "20-39",  "20-40",  "20-41",  "20-42",  "20-43",  "20-44",  "20-45",  "20-46",  "20-47",  "20-48",  "20-49",  "20-50",  "20-51",  "20-52",  "20-53",  "20-54",  "20-55",  "20-56",  "20-57",  "20-58",  "20-59",  "20-60",  "20-61",  "20-62",  "20-63",  "20-64",  "20-65",  "20-66",  "20-67",  "20-68",  "20-69",  "20-70",  "20-71",  "20-72",  "20-73",  "20-74",  "20-75",  "20-76",  "20-77",  "20-78",  "20-79",  "20-80",  "20-81",  "20-82",  "20-83",  "20-84",  "20-85",  "20-86",  "20-87",  "20-88",  "20-89",  "20-90",  "20-91",  "20-92",  "20-93",  "20-94",  "20-95",  "20-96",  "20-97",  "20-98",  "20-99",  "20-100",  "20-101",  "20-102",  "20-103",  "20-104",  "20-105",  "20-106",  "20-107",  "20-108",  "20-109",  "20-110",  "20-111",  "20-112",  "20-113",  "20-114",  "20-115",  "20-116",  "20-117",  "20-118",  "20-119",  "20-120",  "20-121",  "20-122",  "20-123",  "20-124",  "20-125",  "20-126",  "20-127",  "20-128",  "20-129",  "20-130",  "20-131",  "20-132",  "20-133",  "20-134",  "20-135",  "21-1",  "21-2",  "21-3",  "21-4",  "21-5",  "21-6",  "21-7",  "21-8",  "21-9",  "21-10",  "21-11",  "21-12",  "21-13",  "21-14",  "21-15",  "21-16",  "21-17",  "21-18",  "21-19",  "21-20",  "21-21",  "21-22",  "21-23",  "21-24",  "21-25",  "21-26",  "21-27",  "21-28",  "21-29",  "21-30",  "21-31",  "21-32",  "21-33",  "21-34",  "21-35",  "21-36",  "21-37",  "21-38",  "21-39",  "21-40",  "21-41",  "21-42",  "21-43",  "21-44",  "21-45",  "21-46",  "21-47",  "21-48",  "21-49",  "21-50",  "21-51",  "21-52",  "21-53",  "21-54",  "21-55",  "21-56",  "21-57",  "21-58",  "21-59",  "21-60",  "21-61",  "21-62",  "21-63",  "21-64",  "21-65",  "21-66",  "21-67",  "21-68",  "21-69",  "21-70",  "21-71",  "21-72",  "21-73",  "21-74",  "21-75",  "21-76",  "21-77",  "21-78",  "21-79",  "21-80",  "21-81",  "21-82",  "21-83",  "21-84",  "21-85",  "21-86",  "21-87",  "21-88",  "21-89",  "21-90",  "21-91",  "21-92",  "21-93",  "21-94",  "21-95",  "21-96",  "21-97",  "21-98",  "21-99",  "21-100",  "21-101",  "21-102",  "21-103",  "21-104",  "21-105",  "21-106",  "21-107",  "21-108",  "21-109",  "21-110",  "21-111",  "21-112",  "22-1",  "22-2",  "22-3",  "22-4",  "22-5",  "22-6",  "22-7",  "22-8",  "22-9",  "22-10",  "22-11",  "22-12",  "22-13",  "22-14",  "22-15",  "22-16",  "22-17",  "22-18",  "22-19",  "22-20",  "22-21",  "22-22",  "22-23",  "22-24",  "22-25",  "22-26",  "22-27",  "22-28",  "22-29",  "22-30",  "22-31",  "22-32",  "22-33",  "22-34",  "22-35",  "22-36",  "22-37",  "22-38",  "22-39",  "22-40",  "22-41",  "22-42",  "22-43",  "22-44",  "22-45",  "22-46",  "22-47",  "22-48",  "22-49",  "22-50",  "22-51",  "22-52",  "22-53",  "22-54",  "22-55",  "22-56",  "22-57",  "22-58",  "22-59",  "22-60",  "22-61",  "22-62",  "22-63",  "22-64",  "22-65",  "22-66",  "22-67",  "22-68",  "22-69",  "22-70",  "22-71",  "22-72",  "22-73",  "22-74",  "22-75",  "22-76",  "22-77",  "22-78",  "23-1",  "23-2",  "23-3",  "23-4",  "23-5",  "23-6",  "23-7",  "23-8",  "23-9",  "23-10",  "23-11",  "23-12",  "23-13",  "23-14",  "23-15",  "23-16",  "23-17",  "23-18",  "23-19",  "23-20",  "23-21",  "23-22",  "23-23",  "23-24",  "23-25",  "23-26",  "23-27",  "23-28",  "23-29",  "23-30",  "23-31",  "23-32",  "23-33",  "23-34",  "23-35",  "23-36",  "23-37",  "23-38",  "23-39",  "23-40",  "23-41",  "23-42",  "23-43",  "23-44",  "23-45",  "23-46",  "23-47",  "23-48",  "23-49",  "23-50",  "23-51",  "23-52",  "23-53",  "23-54",  "23-55",  "23-56",  "23-57",  "23-58",  "23-59",  "23-60",  "23-61",  "23-62",  "23-63",  "23-64",  "23-65",  "23-66",  "23-67",  "23-68",  "23-69",  "23-70",  "23-71",  "23-72",  "23-73",  "23-74",  "23-75",  "23-76",  "23-77",  "23-78",  "23-79",  "23-80",  "23-81",  "23-82",  "23-83",  "23-84",  "23-85",  "23-86",  "23-87",  "23-88",  "23-89",  "23-90",  "23-91",  "23-92",  "23-93",  "23-94",  "23-95",  "23-96",  "23-97",  "23-98",  "23-99",  "23-100",  "23-101",  "23-102",  "23-103",  "23-104",  "23-105",  "23-106",  "23-107",  "23-108",  "23-109",  "23-110",  "23-111",  "23-112",  "23-113",  "23-114",  "23-115",  "23-116",  "23-117",  "23-118",  "24-1",  "24-2",  "24-3",  "24-4",  "24-5",  "24-6",  "24-7",  "24-8",  "24-9",  "24-10",  "24-11",  "24-12",  "24-13",  "24-14",  "24-15",  "24-16",  "24-17",  "24-18",  "24-19",  "24-20",  "24-21",  "24-22",  "24-23",  "24-24",  "24-25",  "24-26",  "24-27",  "24-28",  "24-29",  "24-30",  "24-31",  "24-32",  "24-33",  "24-34",  "24-35",  "24-36",  "24-37",  "24-38",  "24-39",  "24-40",  "24-41",  "24-42",  "24-43",  "24-44",  "24-45",  "24-46",  "24-47",  "24-48",  "24-49",  "24-50",  "24-51",  "24-52",  "24-53",  "24-54",  "24-55",  "24-56",  "24-57",  "24-58",  "24-59",  "24-60",  "24-61",  "24-62",  "24-63",  "24-64",  "25-1",  "25-2",  "25-3",  "25-4",  "25-5",  "25-6",  "25-7",  "25-8",  "25-9",  "25-10",  "25-11",  "25-12",  "25-13",  "25-14",  "25-15",  "25-16",  "25-17",  "25-18",  "25-19",  "25-20",  "25-21",  "25-22",  "25-23",  "25-24",  "25-25",  "25-26",  "25-27",  "25-28",  "25-29",  "25-30",  "25-31",  "25-32",  "25-33",  "25-34",  "25-35",  "25-36",  "25-37",  "25-38",  "25-39",  "25-40",  "25-41",  "25-42",  "25-43",  "25-44",  "25-45",  "25-46",  "25-47",  "25-48",  "25-49",  "25-50",  "25-51",  "25-52",  "25-53",  "25-54",  "25-55",  "25-56",  "25-57",  "25-58",  "25-59",  "25-60",  "25-61",  "25-62",  "25-63",  "25-64",  "25-65",  "25-66",  "25-67",  "25-68",  "25-69",  "25-70",  "25-71",  "25-72",  "25-73",  "25-74",  "25-75",  "25-76",  "25-77",  "26-1",  "26-2",  "26-3",  "26-4",  "26-5",  "26-6",  "26-7",  "26-8",  "26-9",  "26-10",  "26-11",  "26-12",  "26-13",  "26-14",  "26-15",  "26-16",  "26-17",  "26-18",  "26-19",  "26-20",  "26-21",  "26-22",  "26-23",  "26-24",  "26-25",  "26-26",  "26-27",  "26-28",  "26-29",  "26-30",  "26-31",  "26-32",  "26-33",  "26-34",  "26-35",  "26-36",  "26-37",  "26-38",  "26-39",  "26-40",  "26-41",  "26-42",  "26-43",  "26-44",  "26-45",  "26-46",  "26-47",  "26-48",  "26-49",  "26-50",  "26-51",  "26-52",  "26-53",  "26-54",  "26-55",  "26-56",  "26-57",  "26-58",  "26-59",  "26-60",  "26-61",  "26-62",  "26-63",  "26-64",  "26-65",  "26-66",  "26-67",  "26-68",  "26-69",  "26-70",  "26-71",  "26-72",  "26-73",  "26-74",  "26-75",  "26-76",  "26-77",  "26-78",  "26-79",  "26-80",  "26-81",  "26-82",  "26-83",  "26-84",  "26-85",  "26-86",  "26-87",  "26-88",  "26-89",  "26-90",  "26-91",  "26-92",  "26-93",  "26-94",  "26-95",  "26-96",  "26-97",  "26-98",  "26-99",  "26-100",  "26-101",  "26-102",  "26-103",  "26-104",  "26-105",  "26-106",  "26-107",  "26-108",  "26-109",  "26-110",  "26-111",  "26-112",  "26-113",  "26-114",  "26-115",  "26-116",  "26-117",  "26-118",  "26-119",  "26-120",  "26-121",  "26-122",  "26-123",  "26-124",  "26-125",  "26-126",  "26-127",  "26-128",  "26-129",  "26-130",  "26-131",  "26-132",  "26-133",  "26-134",  "26-135",  "26-136",  "26-137",  "26-138",  "26-139",  "26-140",  "26-141",  "26-142",  "26-143",  "26-144",  "26-145",  "26-146",  "26-147",  "26-148",  "26-149",  "26-150",  "26-151",  "26-152",  "26-153",  "26-154",  "26-155",  "26-156",  "26-157",  "26-158",  "26-159",  "26-160",  "26-161",  "26-162",  "26-163",  "26-164",  "26-165",  "26-166",  "26-167",  "26-168",  "26-169",  "26-170",  "26-171",  "26-172",  "26-173",  "26-174",  "26-175",  "26-176",  "26-177",  "26-178",  "26-179",  "26-180",  "26-181",  "26-182",  "26-183",  "26-184",  "26-185",  "26-186",  "26-187",  "26-188",  "26-189",  "26-190",  "26-191",  "26-192",  "26-193",  "26-194",  "26-195",  "26-196",  "26-197",  "26-198",  "26-199",  "26-200",  "26-201",  "26-202",  "26-203",  "26-204",  "26-205",  "26-206",  "26-207",  "26-208",  "26-209",  "26-210",  "26-211",  "26-212",  "26-213",  "26-214",  "26-215",  "26-216",  "26-217",  "26-218",  "26-219",  "26-220",  "26-221",  "26-222",  "26-223",  "26-224",  "26-225",  "26-226",  "26-227",  "27-1",  "27-2",  "27-3",  "27-4",  "27-5",  "27-6",  "27-7",  "27-8",  "27-9",  "27-10",  "27-11",  "27-12",  "27-13",  "27-14",  "27-15",  "27-16",  "27-17",  "27-18",  "27-19",  "27-20",  "27-21",  "27-22",  "27-23",  "27-24",  "27-25",  "27-26",  "27-27",  "27-28",  "27-29",  "27-30",  "27-31",  "27-32",  "27-33",  "27-34",  "27-35",  "27-36",  "27-37",  "27-38",  "27-39",  "27-40",  "27-41",  "27-42",  "27-43",  "27-44",  "27-45",  "27-46",  "27-47",  "27-48",  "27-49",  "27-50",  "27-51",  "27-52",  "27-53",  "27-54",  "27-55",  "27-56",  "27-57",  "27-58",  "27-59",  "27-60",  "27-61",  "27-62",  "27-63",  "27-64",  "27-65",  "27-66",  "27-67",  "27-68",  "27-69",  "27-70",  "27-71",  "27-72",  "27-73",  "27-74",  "27-75",  "27-76",  "27-77",  "27-78",  "27-79",  "27-80",  "27-81",  "27-82",  "27-83",  "27-84",  "27-85",  "27-86",  "27-87",  "27-88",  "27-89",  "27-90",  "27-91",  "27-92",  "27-93",  "28-1",  "28-2",  "28-3",  "28-4",  "28-5",  "28-6",  "28-7",  "28-8",  "28-9",  "28-10",  "28-11",  "28-12",  "28-13",  "28-14",  "28-15",  "28-16",  "28-17",  "28-18",  "28-19",  "28-20",  "28-21",  "28-22",  "28-23",  "28-24",  "28-25",  "28-26",  "28-27",  "28-28",  "28-29",  "28-30",  "28-31",  "28-32",  "28-33",  "28-34",  "28-35",  "28-36",  "28-37",  "28-38",  "28-39",  "28-40",  "28-41",  "28-42",  "28-43",  "28-44",  "28-45",  "28-46",  "28-47",  "28-48",  "28-49",  "28-50",  "28-51",  "28-52",  "28-53",  "28-54",  "28-55",  "28-56",  "28-57",  "28-58",  "28-59",  "28-60",  "28-61",  "28-62",  "28-63",  "28-64",  "28-65",  "28-66",  "28-67",  "28-68",  "28-69",  "28-70",  "28-71",  "28-72",  "28-73",  "28-74",  "28-75",  "28-76",  "28-77",  "28-78",  "28-79",  "28-80",  "28-81",  "28-82",  "28-83",  "28-84",  "28-85",  "28-86",  "28-87",  "28-88",  "29-1",  "29-2",  "29-3",  "29-4",  "29-5",  "29-6",  "29-7",  "29-8",  "29-9",  "29-10",  "29-11",  "29-12",  "29-13",  "29-14",  "29-15",  "29-16",  "29-17",  "29-18",  "29-19",  "29-20",  "29-21",  "29-22",  "29-23",  "29-24",  "29-25",  "29-26",  "29-27",  "29-28",  "29-29",  "29-30",  "29-31",  "29-32",  "29-33",  "29-34",  "29-35",  "29-36",  "29-37",  "29-38",  "29-39",  "29-40",  "29-41",  "29-42",  "29-43",  "29-44",  "29-45",  "29-46",  "29-47",  "29-48",  "29-49",  "29-50",  "29-51",  "29-52",  "29-53",  "29-54",  "29-55",  "29-56",  "29-57",  "29-58",  "29-59",  "29-60",  "29-61",  "29-62",  "29-63",  "29-64",  "29-65",  "29-66",  "29-67",  "29-68",  "29-69",  "30-1",  "30-2",  "30-3",  "30-4",  "30-5",  "30-6",  "30-7",  "30-8",  "30-9",  "30-10",  "30-11",  "30-12",  "30-13",  "30-14",  "30-15",  "30-16",  "30-17",  "30-18",  "30-19",  "30-20",  "30-21",  "30-22",  "30-23",  "30-24",  "30-25",  "30-26",  "30-27",  "30-28",  "30-29",  "30-30",  "30-31",  "30-32",  "30-33",  "30-34",  "30-35",  "30-36",  "30-37",  "30-38",  "30-39",  "30-40",  "30-41",  "30-42",  "30-43",  "30-44",  "30-45",  "30-46",  "30-47",  "30-48",  "30-49",  "30-50",  "30-51",  "30-52",  "30-53",  "30-54",  "30-55",  "30-56",  "30-57",  "30-58",  "30-59",  "30-60",  "31-1",  "31-2",  "31-3",  "31-4",  "31-5",  "31-6",  "31-7",  "31-8",  "31-9",  "31-10",  "31-11",  "31-12",  "31-13",  "31-14",  "31-15",  "31-16",  "31-17",  "31-18",  "31-19",  "31-20",  "31-21",  "31-22",  "31-23",  "31-24",  "31-25",  "31-26",  "31-27",  "31-28",  "31-29",  "31-30",  "31-31",  "31-32",  "31-33",  "31-34",  "32-1",  "32-2",  "32-3",  "32-4",  "32-5",  "32-6",  "32-7",  "32-8",  "32-9",  "32-10",  "32-11",  "32-12",  "32-13",  "32-14",  "32-15",  "32-16",  "32-17",  "32-18",  "32-19",  "32-20",  "32-21",  "32-22",  "32-23",  "32-24",  "32-25",  "32-26",  "32-27",  "32-28",  "32-29",  "32-30",  "33-1",  "33-2",  "33-3",  "33-4",  "33-5",  "33-6",  "33-7",  "33-8",  "33-9",  "33-10",  "33-11",  "33-12",  "33-13",  "33-14",  "33-15",  "33-16",  "33-17",  "33-18",  "33-19",  "33-20",  "33-21",  "33-22",  "33-23",  "33-24",  "33-25",  "33-26",  "33-27",  "33-28",  "33-29",  "33-30",  "33-31",  "33-32",  "33-33",  "33-34",  "33-35",  "33-36",  "33-37",  "33-38",  "33-39",  "33-40",  "33-41",  "33-42",  "33-43",  "33-44",  "33-45",  "33-46",  "33-47",  "33-48",  "33-49",  "33-50",  "33-51",  "33-52",  "33-53",  "33-54",  "33-55",  "33-56",  "33-57",  "33-58",  "33-59",  "33-60",  "33-61",  "33-62",  "33-63",  "33-64",  "33-65",  "33-66",  "33-67",  "33-68",  "33-69",  "33-70",  "33-71",  "33-72",  "33-73",  "34-1",  "34-2",  "34-3",  "34-4",  "34-5",  "34-6",  "34-7",  "34-8",  "34-9",  "34-10",  "34-11",  "34-12",  "34-13",  "34-14",  "34-15",  "34-16",  "34-17",  "34-18",  "34-19",  "34-20",  "34-21",  "34-22",  "34-23",  "34-24",  "34-25",  "34-26",  "34-27",  "34-28",  "34-29",  "34-30",  "34-31",  "34-32",  "34-33",  "34-34",  "34-35",  "34-36",  "34-37",  "34-38",  "34-39",  "34-40",  "34-41",  "34-42",  "34-43",  "34-44",  "34-45",  "34-46",  "34-47",  "34-48",  "34-49",  "34-50",  "34-51",  "34-52",  "34-53",  "34-54",  "35-1",  "35-2",  "35-3",  "35-4",  "35-5",  "35-6",  "35-7",  "35-8",  "35-9",  "35-10",  "35-11",  "35-12",  "35-13",  "35-14",  "35-15",  "35-16",  "35-17",  "35-18",  "35-19",  "35-20",  "35-21",  "35-22",  "35-23",  "35-24",  "35-25",  "35-26",  "35-27",  "35-28",  "35-29",  "35-30",  "35-31",  "35-32",  "35-33",  "35-34",  "35-35",  "35-36",  "35-37",  "35-38",  "35-39",  "35-40",  "35-41",  "35-42",  "35-43",  "35-44",  "35-45",  "36-1",  "36-2",  "36-3",  "36-4",  "36-5",  "36-6",  "36-7",  "36-8",  "36-9",  "36-10",  "36-11",  "36-12",  "36-13",  "36-14",  "36-15",  "36-16",  "36-17",  "36-18",  "36-19",  "36-20",  "36-21",  "36-22",  "36-23",  "36-24",  "36-25",  "36-26",  "36-27",  "36-28",  "36-29",  "36-30",  "36-31",  "36-32",  "36-33",  "36-34",  "36-35",  "36-36",  "36-37",  "36-38",  "36-39",  "36-40",  "36-41",  "36-42",  "36-43",  "36-44",  "36-45",  "36-46",  "36-47",  "36-48",  "36-49",  "36-50",  "36-51",  "36-52",  "36-53",  "36-54",  "36-55",  "36-56",  "36-57",  "36-58",  "36-59",  "36-60",  "36-61",  "36-62",  "36-63",  "36-64",  "36-65",  "36-66",  "36-67",  "36-68",  "36-69",  "36-70",  "36-71",  "36-72",  "36-73",  "36-74",  "36-75",  "36-76",  "36-77",  "36-78",  "36-79",  "36-80",  "36-81",  "36-82",  "36-83",  "37-1",  "37-2",  "37-3",  "37-4",  "37-5",  "37-6",  "37-7",  "37-8",  "37-9",  "37-10",  "37-11",  "37-12",  "37-13",  "37-14",  "37-15",  "37-16",  "37-17",  "37-18",  "37-19",  "37-20",  "37-21",  "37-22",  "37-23",  "37-24",  "37-25",  "37-26",  "37-27",  "37-28",  "37-29",  "37-30",  "37-31",  "37-32",  "37-33",  "37-34",  "37-35",  "37-36",  "37-37",  "37-38",  "37-39",  "37-40",  "37-41",  "37-42",  "37-43",  "37-44",  "37-45",  "37-46",  "37-47",  "37-48",  "37-49",  "37-50",  "37-51",  "37-52",  "37-53",  "37-54",  "37-55",  "37-56",  "37-57",  "37-58",  "37-59",  "37-60",  "37-61",  "37-62",  "37-63",  "37-64",  "37-65",  "37-66",  "37-67",  "37-68",  "37-69",  "37-70",  "37-71",  "37-72",  "37-73",  "37-74",  "37-75",  "37-76",  "37-77",  "37-78",  "37-79",  "37-80",  "37-81",  "37-82",  "37-83",  "37-84",  "37-85",  "37-86",  "37-87",  "37-88",  "37-89",  "37-90",  "37-91",  "37-92",  "37-93",  "37-94",  "37-95",  "37-96",  "37-97",  "37-98",  "37-99",  "37-100",  "37-101",  "37-102",  "37-103",  "37-104",  "37-105",  "37-106",  "37-107",  "37-108",  "37-109",  "37-110",  "37-111",  "37-112",  "37-113",  "37-114",  "37-115",  "37-116",  "37-117",  "37-118",  "37-119",  "37-120",  "37-121",  "37-122",  "37-123",  "37-124",  "37-125",  "37-126",  "37-127",  "37-128",  "37-129",  "37-130",  "37-131",  "37-132",  "37-133",  "37-134",  "37-135",  "37-136",  "37-137",  "37-138",  "37-139",  "37-140",  "37-141",  "37-142",  "37-143",  "37-144",  "37-145",  "37-146",  "37-147",  "37-148",  "37-149",  "37-150",  "37-151",  "37-152",  "37-153",  "37-154",  "37-155",  "37-156",  "37-157",  "37-158",  "37-159",  "37-160",  "37-161",  "37-162",  "37-163",  "37-164",  "37-165",  "37-166",  "37-167",  "37-168",  "37-169",  "37-170",  "37-171",  "37-172",  "37-173",  "37-174",  "37-175",  "37-176",  "37-177",  "37-178",  "37-179",  "37-180",  "37-181",  "37-182",  "38-1",  "38-2",  "38-3",  "38-4",  "38-5",  "38-6",  "38-7",  "38-8",  "38-9",  "38-10",  "38-11",  "38-12",  "38-13",  "38-14",  "38-15",  "38-16",  "38-17",  "38-18",  "38-19",  "38-20",  "38-21",  "38-22",  "38-23",  "38-24",  "38-25",  "38-26",  "38-27",  "38-28",  "38-29",  "38-30",  "38-31",  "38-32",  "38-33",  "38-34",  "38-35",  "38-36",  "38-37",  "38-38",  "38-39",  "38-40",  "38-41",  "38-42",  "38-43",  "38-44",  "38-45",  "38-46",  "38-47",  "38-48",  "38-49",  "38-50",  "38-51",  "38-52",  "38-53",  "38-54",  "38-55",  "38-56",  "38-57",  "38-58",  "38-59",  "38-60",  "38-61",  "38-62",  "38-63",  "38-64",  "38-65",  "38-66",  "38-67",  "38-68",  "38-69",  "38-70",  "38-71",  "38-72",  "38-73",  "38-74",  "38-75",  "38-76",  "38-77",  "38-78",  "38-79",  "38-80",  "38-81",  "38-82",  "38-83",  "38-84",  "38-85",  "38-86",  "38-87",  "38-88",  "39-1",  "39-2",  "39-3",  "39-4",  "39-5",  "39-6",  "39-7",  "39-8",  "39-9",  "39-10",  "39-11",  "39-12",  "39-13",  "39-14",  "39-15",  "39-16",  "39-17",  "39-18",  "39-19",  "39-20",  "39-21",  "39-22",  "39-23",  "39-24",  "39-25",  "39-26",  "39-27",  "39-28",  "39-29",  "39-30",  "39-31",  "39-32",  "39-33",  "39-34",  "39-35",  "39-36",  "39-37",  "39-38",  "39-39",  "39-40",  "39-41",  "39-42",  "39-43",  "39-44",  "39-45",  "39-46",  "39-47",  "39-48",  "39-49",  "39-50",  "39-51",  "39-52",  "39-53",  "39-54",  "39-55",  "39-56",  "39-57",  "39-58",  "39-59",  "39-60",  "39-61",  "39-62",  "39-63",  "39-64",  "39-65",  "39-66",  "39-67",  "39-68",  "39-69",  "39-70",  "39-71",  "39-72",  "39-73",  "39-74",  "39-75",  "40-1",  "40-2",  "40-3",  "40-4",  "40-5",  "40-6",  "40-7",  "40-8",  "40-9",  "40-10",  "40-11",  "40-12",  "40-13",  "40-14",  "40-15",  "40-16",  "40-17",  "40-18",  "40-19",  "40-20",  "40-21",  "40-22",  "40-23",  "40-24",  "40-25",  "40-26",  "40-27",  "40-28",  "40-29",  "40-30",  "40-31",  "40-32",  "40-33",  "40-34",  "40-35",  "40-36",  "40-37",  "40-38",  "40-39",  "40-40",  "40-41",  "40-42",  "40-43",  "40-44",  "40-45",  "40-46",  "40-47",  "40-48",  "40-49",  "40-50",  "40-51",  "40-52",  "40-53",  "40-54",  "40-55",  "40-56",  "40-57",  "40-58",  "40-59",  "40-60",  "40-61",  "40-62",  "40-63",  "40-64",  "40-65",  "40-66",  "40-67",  "40-68",  "40-69",  "40-70",  "40-71",  "40-72",  "40-73",  "40-74",  "40-75",  "40-76",  "40-77",  "40-78",  "40-79",  "40-80",  "40-81",  "40-82",  "40-83",  "40-84",  "40-85",  "41-1",  "41-2",  "41-3",  "41-4",  "41-5",  "41-6",  "41-7",  "41-8",  "41-9",  "41-10",  "41-11",  "41-12",  "41-13",  "41-14",  "41-15",  "41-16",  "41-17",  "41-18",  "41-19",  "41-20",  "41-21",  "41-22",  "41-23",  "41-24",  "41-25",  "41-26",  "41-27",  "41-28",  "41-29",  "41-30",  "41-31",  "41-32",  "41-33",  "41-34",  "41-35",  "41-36",  "41-37",  "41-38",  "41-39",  "41-40",  "41-41",  "41-42",  "41-43",  "41-44",  "41-45",  "41-46",  "41-47",  "41-48",  "41-49",  "41-50",  "41-51",  "41-52",  "41-53",  "41-54",  "42-1",  "42-2",  "42-3",  "42-4",  "42-5",  "42-6",  "42-7",  "42-8",  "42-9",  "42-10",  "42-11",  "42-12",  "42-13",  "42-14",  "42-15",  "42-16",  "42-17",  "42-18",  "42-19",  "42-20",  "42-21",  "42-22",  "42-23",  "42-24",  "42-25",  "42-26",  "42-27",  "42-28",  "42-29",  "42-30",  "42-31",  "42-32",  "42-33",  "42-34",  "42-35",  "42-36",  "42-37",  "42-38",  "42-39",  "42-40",  "42-41",  "42-42",  "42-43",  "42-44",  "42-45",  "42-46",  "42-47",  "42-48",  "42-49",  "42-50",  "42-51",  "42-52",  "42-53",  "43-1",  "43-2",  "43-3",  "43-4",  "43-5",  "43-6",  "43-7",  "43-8",  "43-9",  "43-10",  "43-11",  "43-12",  "43-13",  "43-14",  "43-15",  "43-16",  "43-17",  "43-18",  "43-19",  "43-20",  "43-21",  "43-22",  "43-23",  "43-24",  "43-25",  "43-26",  "43-27",  "43-28",  "43-29",  "43-30",  "43-31",  "43-32",  "43-33",  "43-34",  "43-35",  "43-36",  "43-37",  "43-38",  "43-39",  "43-40",  "43-41",  "43-42",  "43-43",  "43-44",  "43-45",  "43-46",  "43-47",  "43-48",  "43-49",  "43-50",  "43-51",  "43-52",  "43-53",  "43-54",  "43-55",  "43-56",  "43-57",  "43-58",  "43-59",  "43-60",  "43-61",  "43-62",  "43-63",  "43-64",  "43-65",  "43-66",  "43-67",  "43-68",  "43-69",  "43-70",  "43-71",  "43-72",  "43-73",  "43-74",  "43-75",  "43-76",  "43-77",  "43-78",  "43-79",  "43-80",  "43-81",  "43-82",  "43-83",  "43-84",  "43-85",  "43-86",  "43-87",  "43-88",  "43-89",  "44-1",  "44-2",  "44-3",  "44-4",  "44-5",  "44-6",  "44-7",  "44-8",  "44-9",  "44-10",  "44-11",  "44-12",  "44-13",  "44-14",  "44-15",  "44-16",  "44-17",  "44-18",  "44-19",  "44-20",  "44-21",  "44-22",  "44-23",  "44-24",  "44-25",  "44-26",  "44-27",  "44-28",  "44-29",  "44-30",  "44-31",  "44-32",  "44-33",  "44-34",  "44-35",  "44-36",  "44-37",  "44-38",  "44-39",  "44-40",  "44-41",  "44-42",  "44-43",  "44-44",  "44-45",  "44-46",  "44-47",  "44-48",  "44-49",  "44-50",  "44-51",  "44-52",  "44-53",  "44-54",  "44-55",  "44-56",  "44-57",  "44-58",  "44-59",  "45-1",  "45-2",  "45-3",  "45-4",  "45-5",  "45-6",  "45-7",  "45-8",  "45-9",  "45-10",  "45-11",  "45-12",  "45-13",  "45-14",  "45-15",  "45-16",  "45-17",  "45-18",  "45-19",  "45-20",  "45-21",  "45-22",  "45-23",  "45-24",  "45-25",  "45-26",  "45-27",  "45-28",  "45-29",  "45-30",  "45-31",  "45-32",  "45-33",  "45-34",  "45-35",  "45-36",  "45-37",  "46-1",  "46-2",  "46-3",  "46-4",  "46-5",  "46-6",  "46-7",  "46-8",  "46-9",  "46-10",  "46-11",  "46-12",  "46-13",  "46-14",  "46-15",  "46-16",  "46-17",  "46-18",  "46-19",  "46-20",  "46-21",  "46-22",  "46-23",  "46-24",  "46-25",  "46-26",  "46-27",  "46-28",  "46-29",  "46-30",  "46-31",  "46-32",  "46-33",  "46-34",  "46-35",  "47-1",  "47-2",  "47-3",  "47-4",  "47-5",  "47-6",  "47-7",  "47-8",  "47-9",  "47-10",  "47-11",  "47-12",  "47-13",  "47-14",  "47-15",  "47-16",  "47-17",  "47-18",  "47-19",  "47-20",  "47-21",  "47-22",  "47-23",  "47-24",  "47-25",  "47-26",  "47-27",  "47-28",  "47-29",  "47-30",  "47-31",  "47-32",  "47-33",  "47-34",  "47-35",  "47-36",  "47-37",  "47-38",  "48-1",  "48-2",  "48-3",  "48-4",  "48-5",  "48-6",  "48-7",  "48-8",  "48-9",  "48-10",  "48-11",  "48-12",  "48-13",  "48-14",  "48-15",  "48-16",  "48-17",  "48-18",  "48-19",  "48-20",  "48-21",  "48-22",  "48-23",  "48-24",  "48-25",  "48-26",  "48-27",  "48-28",  "48-29",  "49-1",  "49-2",  "49-3",  "49-4",  "49-5",  "49-6",  "49-7",  "49-8",  "49-9",  "49-10",  "49-11",  "49-12",  "49-13",  "49-14",  "49-15",  "49-16",  "49-17",  "49-18",  "50-1",  "50-2",  "50-3",  "50-4",  "50-5",  "50-6",  "50-7",  "50-8",  "50-9",  "50-10",  "50-11",  "50-12",  "50-13",  "50-14",  "50-15",  "50-16",  "50-17",  "50-18",  "50-19",  "50-20",  "50-21",  "50-22",  "50-23",  "50-24",  "50-25",  "50-26",  "50-27",  "50-28",  "50-29",  "50-30",  "50-31",  "50-32",  "50-33",  "50-34",  "50-35",  "50-36",  "50-37",  "50-38",  "50-39",  "50-40",  "50-41",  "50-42",  "50-43",  "50-44",  "50-45",  "51-1",  "51-2",  "51-3",  "51-4",  "51-5",  "51-6",  "51-7",  "51-8",  "51-9",  "51-10",  "51-11",  "51-12",  "51-13",  "51-14",  "51-15",  "51-16",  "51-17",  "51-18",  "51-19",  "51-20",  "51-21",  "51-22",  "51-23",  "51-24",  "51-25",  "51-26",  "51-27",  "51-28",  "51-29",  "51-30",  "51-31",  "51-32",  "51-33",  "51-34",  "51-35",  "51-36",  "51-37",  "51-38",  "51-39",  "51-40",  "51-41",  "51-42",  "51-43",  "51-44",  "51-45",  "51-46",  "51-47",  "51-48",  "51-49",  "51-50",  "51-51",  "51-52",  "51-53",  "51-54",  "51-55",  "51-56",  "51-57",  "51-58",  "51-59",  "51-60",  "52-1",  "52-2",  "52-3",  "52-4",  "52-5",  "52-6",  "52-7",  "52-8",  "52-9",  "52-10",  "52-11",  "52-12",  "52-13",  "52-14",  "52-15",  "52-16",  "52-17",  "52-18",  "52-19",  "52-20",  "52-21",  "52-22",  "52-23",  "52-24",  "52-25",  "52-26",  "52-27",  "52-28",  "52-29",  "52-30",  "52-31",  "52-32",  "52-33",  "52-34",  "52-35",  "52-36",  "52-37",  "52-38",  "52-39",  "52-40",  "52-41",  "52-42",  "52-43",  "52-44",  "52-45",  "52-46",  "52-47",  "52-48",  "52-49",  "53-1",  "53-2",  "53-3",  "53-4",  "53-5",  "53-6",  "53-7",  "53-8",  "53-9",  "53-10",  "53-11",  "53-12",  "53-13",  "53-14",  "53-15",  "53-16",  "53-17",  "53-18",  "53-19",  "53-20",  "53-21",  "53-22",  "53-23",  "53-24",  "53-25",  "53-26",  "53-27",  "53-28",  "53-29",  "53-30",  "53-31",  "53-32",  "53-33",  "53-34",  "53-35",  "53-36",  "53-37",  "53-38",  "53-39",  "53-40",  "53-41",  "53-42",  "53-43",  "53-44",  "53-45",  "53-46",  "53-47",  "53-48",  "53-49",  "53-50",  "53-51",  "53-52",  "53-53",  "53-54",  "53-55",  "53-56",  "53-57",  "53-58",  "53-59",  "53-60",  "53-61",  "53-62",  "54-1",  "54-2",  "54-3",  "54-4",  "54-5",  "54-6",  "54-7",  "54-8",  "54-9",  "54-10",  "54-11",  "54-12",  "54-13",  "54-14",  "54-15",  "54-16",  "54-17",  "54-18",  "54-19",  "54-20",  "54-21",  "54-22",  "54-23",  "54-24",  "54-25",  "54-26",  "54-27",  "54-28",  "54-29",  "54-30",  "54-31",  "54-32",  "54-33",  "54-34",  "54-35",  "54-36",  "54-37",  "54-38",  "54-39",  "54-40",  "54-41",  "54-42",  "54-43",  "54-44",  "54-45",  "54-46",  "54-47",  "54-48",  "54-49",  "54-50",  "54-51",  "54-52",  "54-53",  "54-54",  "54-55",  "55-1",  "55-2",  "55-3",  "55-4",  "55-5",  "55-6",  "55-7",  "55-8",  "55-9",  "55-10",  "55-11",  "55-12",  "55-13",  "55-14",  "55-15",  "55-16",  "55-17",  "55-18",  "55-19",  "55-20",  "55-21",  "55-22",  "55-23",  "55-24",  "55-25",  "55-26",  "55-27",  "55-28",  "55-29",  "55-30",  "55-31",  "55-32",  "55-33",  "55-34",  "55-35",  "55-36",  "55-37",  "55-38",  "55-39",  "55-40",  "55-41",  "55-42",  "55-43",  "55-44",  "55-45",  "55-46",  "55-47",  "55-48",  "55-49",  "55-50",  "55-51",  "55-52",  "55-53",  "55-54",  "55-55",  "55-56",  "55-57",  "55-58",  "55-59",  "55-60",  "55-61",  "55-62",  "55-63",  "55-64",  "55-65",  "55-66",  "55-67",  "55-68",  "55-69",  "55-70",  "55-71",  "55-72",  "55-73",  "55-74",  "55-75",  "55-76",  "55-77",  "55-78",  "56-1",  "56-2",  "56-3",  "56-4",  "56-5",  "56-6",  "56-7",  "56-8",  "56-9",  "56-10",  "56-11",  "56-12",  "56-13",  "56-14",  "56-15",  "56-16",  "56-17",  "56-18",  "56-19",  "56-20",  "56-21",  "56-22",  "56-23",  "56-24",  "56-25",  "56-26",  "56-27",  "56-28",  "56-29",  "56-30",  "56-31",  "56-32",  "56-33",  "56-34",  "56-35",  "56-36",  "56-37",  "56-38",  "56-39",  "56-40",  "56-41",  "56-42",  "56-43",  "56-44",  "56-45",  "56-46",  "56-47",  "56-48",  "56-49",  "56-50",  "56-51",  "56-52",  "56-53",  "56-54",  "56-55",  "56-56",  "56-57",  "56-58",  "56-59",  "56-60",  "56-61",  "56-62",  "56-63",  "56-64",  "56-65",  "56-66",  "56-67",  "56-68",  "56-69",  "56-70",  "56-71",  "56-72",  "56-73",  "56-74",  "56-75",  "56-76",  "56-77",  "56-78",  "56-79",  "56-80",  "56-81",  "56-82",  "56-83",  "56-84",  "56-85",  "56-86",  "56-87",  "56-88",  "56-89",  "56-90",  "56-91",  "56-92",  "56-93",  "56-94",  "56-95",  "56-96",  "57-1",  "57-2",  "57-3",  "57-4",  "57-5",  "57-6",  "57-7",  "57-8",  "57-9",  "57-10",  "57-11",  "57-12",  "57-13",  "57-14",  "57-15",  "57-16",  "57-17",  "57-18",  "57-19",  "57-20",  "57-21",  "57-22",  "57-23",  "57-24",  "57-25",  "57-26",  "57-27",  "57-28",  "57-29",  "58-1",  "58-2",  "58-3",  "58-4",  "58-5",  "58-6",  "58-7",  "58-8",  "58-9",  "58-10",  "58-11",  "58-12",  "58-13",  "58-14",  "58-15",  "58-16",  "58-17",  "58-18",  "58-19",  "58-20",  "58-21",  "58-22",  "59-1",  "59-2",  "59-3",  "59-4",  "59-5",  "59-6",  "59-7",  "59-8",  "59-9",  "59-10",  "59-11",  "59-12",  "59-13",  "59-14",  "59-15",  "59-16",  "59-17",  "59-18",  "59-19",  "59-20",  "59-21",  "59-22",  "59-23",  "59-24",  "60-1",  "60-2",  "60-3",  "60-4",  "60-5",  "60-6",  "60-7",  "60-8",  "60-9",  "60-10",  "60-11",  "60-12",  "60-13",  "61-1",  "61-2",  "61-3",  "61-4",  "61-5",  "61-6",  "61-7",  "61-8",  "61-9",  "61-10",  "61-11",  "61-12",  "61-13",  "61-14",  "62-1",  "62-2",  "62-3",  "62-4",  "62-5",  "62-6",  "62-7",  "62-8",  "62-9",  "62-10",  "62-11",  "63-1",  "63-2",  "63-3",  "63-4",  "63-5",  "63-6",  "63-7",  "63-8",  "63-9",  "63-10",  "63-11",  "64-1",  "64-2",  "64-3",  "64-4",  "64-5",  "64-6",  "64-7",  "64-8",  "64-9",  "64-10",  "64-11",  "64-12",  "64-13",  "64-14",  "64-15",  "64-16",  "64-17",  "64-18",  "65-1",  "65-2",  "65-3",  "65-4",  "65-5",  "65-6",  "65-7",  "65-8",  "65-9",  "65-10",  "65-11",  "65-12",  "66-1",  "66-2",  "66-3",  "66-4",  "66-5",  "66-6",  "66-7",  "66-8",  "66-9",  "66-10",  "66-11",  "66-12",  "67-1",  "67-2",  "67-3",  "67-4",  "67-5",  "67-6",  "67-7",  "67-8",  "67-9",  "67-10",  "67-11",  "67-12",  "67-13",  "67-14",  "67-15",  "67-16",  "67-17",  "67-18",  "67-19",  "67-20",  "67-21",  "67-22",  "67-23",  "67-24",  "67-25",  "67-26",  "67-27",  "67-28",  "67-29",  "67-30",  "68-1",  "68-2",  "68-3",  "68-4",  "68-5",  "68-6",  "68-7",  "68-8",  "68-9",  "68-10",  "68-11",  "68-12",  "68-13",  "68-14",  "68-15",  "68-16",  "68-17",  "68-18",  "68-19",  "68-20",  "68-21",  "68-22",  "68-23",  "68-24",  "68-25",  "68-26",  "68-27",  "68-28",  "68-29",  "68-30",  "68-31",  "68-32",  "68-33",  "68-34",  "68-35",  "68-36",  "68-37",  "68-38",  "68-39",  "68-40",  "68-41",  "68-42",  "68-43",  "68-44",  "68-45",  "68-46",  "68-47",  "68-48",  "68-49",  "68-50",  "68-51",  "68-52",  "69-1",  "69-2",  "69-3",  "69-4",  "69-5",  "69-6",  "69-7",  "69-8",  "69-9",  "69-10",  "69-11",  "69-12",  "69-13",  "69-14",  "69-15",  "69-16",  "69-17",  "69-18",  "69-19",  "69-20",  "69-21",  "69-22",  "69-23",  "69-24",  "69-25",  "69-26",  "69-27",  "69-28",  "69-29",  "69-30",  "69-31",  "69-32",  "69-33",  "69-34",  "69-35",  "69-36",  "69-37",  "69-38",  "69-39",  "69-40",  "69-41",  "69-42",  "69-43",  "69-44",  "69-45",  "69-46",  "69-47",  "69-48",  "69-49",  "69-50",  "69-51",  "69-52",  "70-1",  "70-2",  "70-3",  "70-4",  "70-5",  "70-6",  "70-7",  "70-8",  "70-9",  "70-10",  "70-11",  "70-12",  "70-13",  "70-14",  "70-15",  "70-16",  "70-17",  "70-18",  "70-19",  "70-20",  "70-21",  "70-22",  "70-23",  "70-24",  "70-25",  "70-26",  "70-27",  "70-28",  "70-29",  "70-30",  "70-31",  "70-32",  "70-33",  "70-34",  "70-35",  "70-36",  "70-37",  "70-38",  "70-39",  "70-40",  "70-41",  "70-42",  "70-43",  "70-44",  "71-1",  "71-2",  "71-3",  "71-4",  "71-5",  "71-6",  "71-7",  "71-8",  "71-9",  "71-10",  "71-11",  "71-12",  "71-13",  "71-14",  "71-15",  "71-16",  "71-17",  "71-18",  "71-19",  "71-20",  "71-21",  "71-22",  "71-23",  "71-24",  "71-25",  "71-26",  "71-27",  "71-28",  "72-1",  "72-2",  "72-3",  "72-4",  "72-5",  "72-6",  "72-7",  "72-8",  "72-9",  "72-10",  "72-11",  "72-12",  "72-13",  "72-14",  "72-15",  "72-16",  "72-17",  "72-18",  "72-19",  "72-20",  "72-21",  "72-22",  "72-23",  "72-24",  "72-25",  "72-26",  "72-27",  "72-28",  "73-1",  "73-2",  "73-3",  "73-4",  "73-5",  "73-6",  "73-7",  "73-8",  "73-9",  "73-10",  "73-11",  "73-12",  "73-13",  "73-14",  "73-15",  "73-16",  "73-17",  "73-18",  "73-19",  "73-20",  "74-1",  "74-2",  "74-3",  "74-4",  "74-5",  "74-6",  "74-7",  "74-8",  "74-9",  "74-10",  "74-11",  "74-12",  "74-13",  "74-14",  "74-15",  "74-16",  "74-17",  "74-18",  "74-19",  "74-20",  "74-21",  "74-22",  "74-23",  "74-24",  "74-25",  "74-26",  "74-27",  "74-28",  "74-29",  "74-30",  "74-31",  "74-32",  "74-33",  "74-34",  "74-35",  "74-36",  "74-37",  "74-38",  "74-39",  "74-40",  "74-41",  "74-42",  "74-43",  "74-44",  "74-45",  "74-46",  "74-47",  "74-48",  "74-49",  "74-50",  "74-51",  "74-52",  "74-53",  "74-54",  "74-55",  "74-56",  "75-1",  "75-2",  "75-3",  "75-4",  "75-5",  "75-6",  "75-7",  "75-8",  "75-9",  "75-10",  "75-11",  "75-12",  "75-13",  "75-14",  "75-15",  "75-16",  "75-17",  "75-18",  "75-19",  "75-20",  "75-21",  "75-22",  "75-23",  "75-24",  "75-25",  "75-26",  "75-27",  "75-28",  "75-29",  "75-30",  "75-31",  "75-32",  "75-33",  "75-34",  "75-35",  "75-36",  "75-37",  "75-38",  "75-39",  "75-40",  "76-1",  "76-2",  "76-3",  "76-4",  "76-5",  "76-6",  "76-7",  "76-8",  "76-9",  "76-10",  "76-11",  "76-12",  "76-13",  "76-14",  "76-15",  "76-16",  "76-17",  "76-18",  "76-19",  "76-20",  "76-21",  "76-22",  "76-23",  "76-24",  "76-25",  "76-26",  "76-27",  "76-28",  "76-29",  "76-30",  "76-31",  "77-1",  "77-2",  "77-3",  "77-4",  "77-5",  "77-6",  "77-7",  "77-8",  "77-9",  "77-10",  "77-11",  "77-12",  "77-13",  "77-14",  "77-15",  "77-16",  "77-17",  "77-18",  "77-19",  "77-20",  "77-21",  "77-22",  "77-23",  "77-24",  "77-25",  "77-26",  "77-27",  "77-28",  "77-29",  "77-30",  "77-31",  "77-32",  "77-33",  "77-34",  "77-35",  "77-36",  "77-37",  "77-38",  "77-39",  "77-40",  "77-41",  "77-42",  "77-43",  "77-44",  "77-45",  "77-46",  "77-47",  "77-48",  "77-49",  "77-50",  "78-1",  "78-2",  "78-3",  "78-4",  "78-5",  "78-6",  "78-7",  "78-8",  "78-9",  "78-10",  "78-11",  "78-12",  "78-13",  "78-14",  "78-15",  "78-16",  "78-17",  "78-18",  "78-19",  "78-20",  "78-21",  "78-22",  "78-23",  "78-24",  "78-25",  "78-26",  "78-27",  "78-28",  "78-29",  "78-30",  "78-31",  "78-32",  "78-33",  "78-34",  "78-35",  "78-36",  "78-37",  "78-38",  "78-39",  "78-40",  "79-1",  "79-2",  "79-3",  "79-4",  "79-5",  "79-6",  "79-7",  "79-8",  "79-9",  "79-10",  "79-11",  "79-12",  "79-13",  "79-14",  "79-15",  "79-16",  "79-17",  "79-18",  "79-19",  "79-20",  "79-21",  "79-22",  "79-23",  "79-24",  "79-25",  "79-26",  "79-27",  "79-28",  "79-29",  "79-30",  "79-31",  "79-32",  "79-33",  "79-34",  "79-35",  "79-36",  "79-37",  "79-38",  "79-39",  "79-40",  "79-41",  "79-42",  "79-43",  "79-44",  "79-45",  "79-46",  "80-1",  "80-2",  "80-3",  "80-4",  "80-5",  "80-6",  "80-7",  "80-8",  "80-9",  "80-10",  "80-11",  "80-12",  "80-13",  "80-14",  "80-15",  "80-16",  "80-17",  "80-18",  "80-19",  "80-20",  "80-21",  "80-22",  "80-23",  "80-24",  "80-25",  "80-26",  "80-27",  "80-28",  "80-29",  "80-30",  "80-31",  "80-32",  "80-33",  "80-34",  "80-35",  "80-36",  "80-37",  "80-38",  "80-39",  "80-40",  "80-41",  "80-42",  "81-1",  "81-2",  "81-3",  "81-4",  "81-5",  "81-6",  "81-7",  "81-8",  "81-9",  "81-10",  "81-11",  "81-12",  "81-13",  "81-14",  "81-15",  "81-16",  "81-17",  "81-18",  "81-19",  "81-20",  "81-21",  "81-22",  "81-23",  "81-24",  "81-25",  "81-26",  "81-27",  "81-28",  "81-29",  "82-1",  "82-2",  "82-3",  "82-4",  "82-5",  "82-6",  "82-7",  "82-8",  "82-9",  "82-10",  "82-11",  "82-12",  "82-13",  "82-14",  "82-15",  "82-16",  "82-17",  "82-18",  "82-19",  "83-1",  "83-2",  "83-3",  "83-4",  "83-5",  "83-6",  "83-7",  "83-8",  "83-9",  "83-10",  "83-11",  "83-12",  "83-13",  "83-14",  "83-15",  "83-16",  "83-17",  "83-18",  "83-19",  "83-20",  "83-21",  "83-22",  "83-23",  "83-24",  "83-25",  "83-26",  "83-27",  "83-28",  "83-29",  "83-30",  "83-31",  "83-32",  "83-33",  "83-34",  "83-35",  "83-36",  "84-1",  "84-2",  "84-3",  "84-4",  "84-5",  "84-6",  "84-7",  "84-8",  "84-9",  "84-10",  "84-11",  "84-12",  "84-13",  "84-14",  "84-15",  "84-16",  "84-17",  "84-18",  "84-19",  "84-20",  "84-21",  "84-22",  "84-23",  "84-24",  "84-25",  "85-1",  "85-2",  "85-3",  "85-4",  "85-5",  "85-6",  "85-7",  "85-8",  "85-9",  "85-10",  "85-11",  "85-12",  "85-13",  "85-14",  "85-15",  "85-16",  "85-17",  "85-18",  "85-19",  "85-20",  "85-21",  "85-22",  "86-1",  "86-2",  "86-3",  "86-4",  "86-5",  "86-6",  "86-7",  "86-8",  "86-9",  "86-10",  "86-11",  "86-12",  "86-13",  "86-14",  "86-15",  "86-16",  "86-17",  "87-1",  "87-2",  "87-3",  "87-4",  "87-5",  "87-6",  "87-7",  "87-8",  "87-9",  "87-10",  "87-11",  "87-12",  "87-13",  "87-14",  "87-15",  "87-16",  "87-17",  "87-18",  "87-19",  "88-1",  "88-2",  "88-3",  "88-4",  "88-5",  "88-6",  "88-7",  "88-8",  "88-9",  "88-10",  "88-11",  "88-12",  "88-13",  "88-14",  "88-15",  "88-16",  "88-17",  "88-18",  "88-19",  "88-20",  "88-21",  "88-22",  "88-23",  "88-24",  "88-25",  "88-26",  "89-1",  "89-2",  "89-3",  "89-4",  "89-5",  "89-6",  "89-7",  "89-8",  "89-9",  "89-10",  "89-11",  "89-12",  "89-13",  "89-14",  "89-15",  "89-16",  "89-17",  "89-18",  "89-19",  "89-20",  "89-21",  "89-22",  "89-23",  "89-24",  "89-25",  "89-26",  "89-27",  "89-28",  "89-29",  "89-30",  "90-1",  "90-2",  "90-3",  "90-4",  "90-5",  "90-6",  "90-7",  "90-8",  "90-9",  "90-10",  "90-11",  "90-12",  "90-13",  "90-14",  "90-15",  "90-16",  "90-17",  "90-18",  "90-19",  "90-20",  "91-1",  "91-2",  "91-3",  "91-4",  "91-5",  "91-6",  "91-7",  "91-8",  "91-9",  "91-10",  "91-11",  "91-12",  "91-13",  "91-14",  "91-15",  "92-1",  "92-2",  "92-3",  "92-4",  "92-5",  "92-6",  "92-7",  "92-8",  "92-9",  "92-10",  "92-11",  "92-12",  "92-13",  "92-14",  "92-15",  "92-16",  "92-17",  "92-18",  "92-19",  "92-20",  "92-21",  "93-1",  "93-2",  "93-3",  "93-4",  "93-5",  "93-6",  "93-7",  "93-8",  "93-9",  "93-10",  "93-11",  "94-1",  "94-2",  "94-3",  "94-4",  "94-5",  "94-6",  "94-7",  "94-8",  "95-1",  "95-2",  "95-3",  "95-4",  "95-5",  "95-6",  "95-7",  "95-8",  "96-1",  "96-2",  "96-3",  "96-4",  "96-5",  "96-6",  "96-7",  "96-8",  "96-9",  "96-10",  "96-11",  "96-12",  "96-13",  "96-14",  "96-15",  "96-16",  "96-17",  "96-18",  "96-19",  "97-1",  "97-2",  "97-3",  "97-4",  "97-5",  "98-1",  "98-2",  "98-3",  "98-4",  "98-5",  "98-6",  "98-7",  "98-8",  "99-1",  "99-2",  "99-3",  "99-4",  "99-5",  "99-6",  "99-7",  "99-8",  "100-1",  "100-2",  "100-3",  "100-4",  "100-5",  "100-6",  "100-7",  "100-8",  "100-9",  "100-10",  "100-11",  "101-1",  "101-2",  "101-3",  "101-4",  "101-5",  "101-6",  "101-7",  "101-8",  "101-9",  "101-10",  "101-11",  "102-1",  "102-2",  "102-3",  "102-4",  "102-5",  "102-6",  "102-7",  "102-8",  "103-1",  "103-2",  "103-3",  "104-1",  "104-2",  "104-3",  "104-4",  "104-5",  "104-6",  "104-7",  "104-8",  "104-9",  "105-1",  "105-2",  "105-3",  "105-4",  "105-5",  "106-1",  "106-2",  "106-3",  "106-4",  "107-1",  "107-2",  "107-3",  "107-4",  "107-5",  "107-6",  "107-7",  "108-1",  "108-2",  "108-3",  "109-1",  "109-2",  "109-3",  "109-4",  "109-5",  "109-6",  "110-1",  "110-2",  "110-3",  "111-1",  "111-2",  "111-3",  "111-4",  "111-5",  "112-1",  "112-2",  "112-3",  "112-4",  "113-1",  "113-2",  "113-3",  "113-4",  "113-5",  "114-1",  "114-2",  "114-3",  "114-4",  "114-5",  "114-6"]);const TAFAL={'79-41':'79-40'};
+function openAyah(pg,ref){const v=pg.v.find(x=>x.s+':'+x.a===ref);if(!v)return;
+ const sn=MQ.find(x=>x.n===v.s).name.replace(/^سُورَةُ /,'');
+ const w=document.createElement('div');w.className='sheetWrap';
+ w.innerHTML='<div class="sheet"><button class="x" aria-label="إغلاق">'+I.x+'</button>'
+ +'<div class="ay" id="ayG" style="font-size:1.2em;line-height:2.1"></div>'
+ +'<div class="abr">'
+ +'<button class="cb" data-p><span class="ci">'+I.play+'</span><b>الآية</b><i>بصوت المنشاوي</i></button>'
+ +'<button class="cb" data-c><span class="ci">'+I.bookP+'</span><b>استمرار</b><i>تلاوة باقي الصفحة</i></button>'
+ +'<button class="cb" data-tf><span class="ci">'+I.play+'</span><b>التفسير</b><i>قراءة المختصر</i></button>'
+ +'<button class="cb" data-tc><span class="ci">'+I.bookP+'</span><b>استمرار</b><i>تفسير باقي الصفحة</i></button></div>'
+ +'<div class="tf">'+paras(v.t)+'</div>'+(v.s===81&&v.a===24?'<div class="src">تنبيه: في الكتاب «بتبلغيه»، والصوت يقرأ «بِتَبْلِيغِهِ».</div>':'')
+ +'<div class="src">التفسير: «المختصر في التفسير»</div></div>';
+ w.onclick=e=>{if(e.target===w)w.remove()};
+ const setI=(btn,on)=>{btn.querySelector('.ci').innerHTML=on?I.pause:(btn.hasAttribute('data-c')?I.bookP:I.play);btn.classList.toggle('on',!!on)};
+ const pb=w.querySelector('[data-p]'),cb=w.querySelector('[data-c]'),tf=w.querySelector('[data-tf]'),tc=w.querySelector('[data-tc]');
+ const reset=()=>{setI(pb,0);if(!CONT)setI(cb,0);setI(tf,0);if(tc&&!(TAFC&&TAFC.btn===tc))setI(tc,0)};if(CONT){setI(cb,1)}
+ w._reset=reset;
+ pb.onclick=()=>{if(pb.classList.contains('on')){A.pause();A.onended=null;reset();return}
+  stopA();reset();const bs=(v.a===1&&v.s!==1&&v.s!==9);A.src=bs?aud(1,1):aud(v.s,v.a);A.onended=()=>{if(bs&&A.src.indexOf('001001')>-1){A.src=aud(v.s,v.a);A.onended=()=>reset();A.play().catch(()=>reset())}else reset()};A.play().then(()=>setI(pb,1)).catch(()=>{toast('تعذر التشغيل');reset()})};
+ cb.onclick=()=>{if(CONT){stopA();return}w.remove();contStart(v.s,v.a)};
+ if(tc)tc.onclick=()=>{if(TAFC&&TAFC.btn===tc){stopA();setI(tc,0);return}const i0=pg.v.findIndex(x=>x.s+':'+x.a===ref);const list=[];for(let i=Math.max(0,i0);i<pg.v.length;i++){const k=pg.v[i].s+'-'+pg.v[i].a;const kk=TAFAL[k]||k;if(TAFK.has(kk))list.push(kk)}if(!list.length){toast('تفسير هذه الآيات المسموع قيد الإعداد، يصل قريبًا بإذن الله');return}stopA();setI(tc,1);tafContStart(list,tc)};
+ tf.onclick=()=>{if(tf.classList.contains('on')){A.pause();A.onended=null;reset();return}
+  const k0=v.s+'-'+v.a,k=TAFAL[k0]||k0;if(!TAFK.has(k)){toast('تفسير هذه الآية المسموع قيد الإعداد، يصل قريبًا بإذن الله');return}
+  stopA();reset();A.src='taf/'+k+'.mp3';A.onended=()=>reset();A.play().then(()=>setI(tf,1)).catch(()=>{toast('تعذر التشغيل');reset()})};
+ w.querySelector('.x').onclick=()=>w.remove();
+ document.body.appendChild(w);
+ {const box=w.querySelector('#ayG');const ps=[pg.p-1,pg.p,pg.p+1].filter(x=>x>=1&&x<=604);
+  Promise.all(ps.map(x=>Promise.all([pgLoad(x),pgFont(x)]).then(r=>({x,d:r[0],ok:!!r[1]})).catch(()=>null))).then(a=>{let h='';
+   a.forEach(r=>{if(!r||!r.d||!r.ok)return;const vv=r.d.v.find(y=>y.s===v.s&&y.a===v.a);if(vv)h+='<span style="font-family:pgf'+r.x+'">'+vv.w.map(z=>z[0]).join(' ')+'</span> '});
+   if(h)box.innerHTML=h;else box.textContent=v.q})}}
+
+/* ---------- router ---------- */
+const SECN={quran:'القرآن',wudu:'الوضوء',salat:'الصلاة',adhkar:'الأذكار',more:'المزيد'};
+function trackLast(){const h=location.hash;if(lvl(h)===0)return;const t=h.startsWith('#p/')?'quran':(tabOf(h)||'salat');let label='';
+ if(h.startsWith('#p/')||h.startsWith('#s/')){const p=h.startsWith('#p/')?+h.slice(3):(SPAGE[+h.slice(3)]||1);let sn=1;for(const k in SPAGE){if(SPAGE[k]<=p&&+k>=sn&&(SPAGE[k]<=p))sn=Math.max(sn,+k)}
+  const q=MQ.find&&MQ.find(x=>x.n===sn);label=(q?q.name.replace(/^سُورَةُ /,'سورة '):'')+'، صفحة '+ar(p)}
+ else{const e=document.getElementById('hTitle');label=e?e.textContent.trim():''}
+ if(h.startsWith('#t/')||h==='#quran')label='';
+ S.last={h:h,sec:SECN[t]||'',label:label};save()}
+function route(){try{route0()}finally{setTimeout(()=>{try{trackLast()}catch(e){}},60)}}
+function route0(){if(!window._flipping){stopA();hideBar();document.querySelectorAll('.sheetWrap').forEach(x=>x.remove())}const h=location.hash;if(!(h.startsWith('#p/')||h.startsWith('#s/'))){document.body.classList.remove('pgv');document.body.classList.remove('bars0');const _m=document.getElementById('m');if(_m)_m.style.height=''}
+ if(!h||h==='#/'||h==='#start'){document.body.classList.remove('tb');show(0);return}
+ document.body.classList.add('tb');setTab(h);
+ scrollTo(0,0);
+ if(h.startsWith('#t/'))vTab(h.slice(3));else if(h==='#home')vTab('salat');else if(h==='#walk')vWalk();else if(h==='#fatiha')vFatiha();
+ else if(h==='#adhkar')vAdhkar();else if(h==='#adh2')vAdh2();else if(h.startsWith('#adh2/'))vAdh2(decodeURIComponent(h.slice(6)));else if(h==='#salat')vSalat();else if(h==='#mistakes')vMistakes();
+ else if(h==='#quran')vQuran();else if(h==='#before')vBefore();else if(h==='#wudu')vWudu();else if(h==='#pray')vPray();else if(h==='#sahw')vSahw();else if(h==='#videos')vVideos();else if(h==='#mujaz')vMujaz();
+ else if(h==='#sources')vSources();else if(h==='#p2')vP2();else if(h.startsWith('#p2/'))vP2(h.slice(4));else if(h==='#times')vTimes();else if(h==='#review')vReview();else if(h==='#quiz')vQuiz();else if(h.startsWith('#quiz/'))vQuiz(h.slice(6));else if(h.startsWith('#p/'))vPage(h.slice(3));else if(h.startsWith('#s/'))vPage(SPAGE[+h.slice(3)]||1);else if(h.startsWith('#q='))vSearch(decodeURIComponent(h.slice(3)));
+ else go('#quran')}
+
+/* ---------- start screen buttons ---------- */
+$('#go').onclick=()=>go('#quran');
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+$('#bInst').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}
+ else toast('من قائمة المتصفح اختر: إضافة إلى الشاشة الرئيسية')};
+$('#bShare').onclick=async()=>{const d={title:'فاهم صلاتي',text:'تطبيق فاهم صلاتي: افهم صلاتك وقرآنك خطوة بخطوة',url:location.origin+location.pathname};
+ if(navigator.share){try{await navigator.share(d)}catch(e){}}
+ else{try{await navigator.clipboard.writeText(d.url);toast('تم نسخ الرابط')}catch(e){toast(d.url)}}};
+$('#bVid').onclick=()=>go('#videos');
+
+/* ---------- font size ---------- */
+const applyF=()=>{document.documentElement.style.setProperty('--fs',S.font+'px');if(typeof layoutPage==='function'){requestAnimationFrame(()=>{layoutPage();setTimeout(layoutPage,150)})}};
+const applyElder=()=>document.body.classList.toggle('elder',!!S.elder);
+
+$('#fPlus').onclick=()=>{if(S.font<23){S.font++;save();applyF()}};
+$('#fMinus').onclick=()=>{if(S.font>14){S.font--;save();applyF()}};
+applyF();applyElder();
+
+let AD=null;
+fetch('d_steps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;return fetch('d_new.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{N=n}).catch(()=>{}).then(()=>fetch('d_p2.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P2=p}).catch(()=>{}).then(()=>fetch('d_quiz.json',{cache:'no-cache'}).then(r=>r.json()).then(q=>{Q=q}).catch(()=>{})).then(()=>fetch('d_videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{V=v}).catch(()=>{}))).then(()=>fetch('n1map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{CM=j}).catch(()=>{})).then(()=>fetch('d_meta.json'))}).then(r=>r.json()).then(q=>{MQ=q;return fetch('d_adhkar2.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{AD=j}).catch(()=>{AD=null})}).then(()=>{if(location.hash&&location.hash!=='#/')history.replaceState(null,'',location.pathname+location.search);route()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
