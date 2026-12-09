@@ -1,0 +1,12 @@
+# GitHub Pages build: keep the tafsir audio out of the published artifact.
+# The clips stay in the repository and are served from jsDelivr
+# (https://cdn.jsdelivr.net/gh/aliewais362001/fahm-salati@main/taf/).
+exclude:
+  - taf
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
