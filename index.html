@@ -181,7 +181,7 @@ body.pgv{overflow:hidden;background:#EFE6D0}body.pgv main{padding:0!important}
 body.pgv #m{padding:0 12px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
 body.pgv .msf{border:0;background:#FBF5E6;padding:0;margin:0 12px;max-width:none;box-sizing:border-box;border-radius:0;overflow:visible;flex:none;box-shadow:0 0 0 1px #E4D5AE inset}
 body.pgv.bars0 #abar{visibility:hidden}body.pgv.bars0 header{visibility:hidden}body.pgv.bars0 #tabbar{visibility:hidden}
-body.pgv .mhdr{margin:2px 8px 3px;font-size:.62em;flex:none;line-height:1.45;align-items:baseline;gap:10px}body.pgv .mhdr .mh-j{font-weight:700}body.pgv .mhdr .mh-s{font-size:.88em;opacity:.88}
+body.pgv .mhdr{margin:2px 8px 3px;font-size:.62em;flex:none;line-height:1.45;align-items:baseline;gap:10px}body.pgv .mhdr .mh-j{font-weight:700}body.pgv .mhdr .mh-s{font-size:.8em;opacity:.85}
 body.pgv .msf .ln span{word-spacing:0}
 body.pgv .msf .shdr{font-family:"Amiri",serif}
 body.pgv .msf .shdr{padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
@@ -910,7 +910,7 @@ function drawPage(m,d){m.innerHTML='';if(!CONT)stopA();const p=d.p;
  const mh=document.createElement('div');mh.className='mhdr';const stripT=x=>x.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
  const hz=Math.min(60,Math.ceil(p*60/604));
  const hzs=d.v.map(v=>RB[v.s+':'+v.a]).filter(r=>r&&r%4===1);const hzt=hzs.length?'، الحزب '+ar((hzs[0]-1)/4+1):'';
- mh.innerHTML='<span class="mh-s">'+stripT(MQ.find(x=>x.n===d.v[0].s).name).replace(/^سورة\s+/,'')+'</span><span class="mh-j">الجزء '+JZN[jz]+hzt+'</span>';
+ mh.innerHTML='<span class="mh-j">الجزء '+JZN[jz]+hzt+'</span><span class="mh-s">'+stripT(MQ.find(x=>x.n===d.v[0].s).name).replace(/^سورة\s+/,'')+'</span>';
  m.appendChild(mh);
  const msf=document.createElement('div');msf.className='msf';
  const lines={};const starts=[];
