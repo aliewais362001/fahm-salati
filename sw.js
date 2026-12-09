@@ -1,7 +1,7 @@
-const C='fahm-salati-v106';
+const C='fahm-salati-v107';
 const AC='fahm-salati-audio';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png',
-'d_meta.json','d_new.json','d_quiz.json','d_steps.json','d_videos.json','d_p2.json','n1map.json','tafix.json','tafmap.json',
+'d_meta.json','d_new.json','d_quiz.json','d_steps.json','d_videos.json','d_p2.json','n1map.json',
 'qtext1.json','qtext2.json','qtext3.json','qtext4.json',
 'fonts/p1.woff2','fonts/p2.woff2','fonts/p3.woff2',
 'photos/44-1-rug.webp','photos/54-2-mihrab.webp','photos/46-3-quran.webp','photos/47-4-tasbih.webp','photos/48-5-wudu.webp','photos/49-6-fajr.webp','photos/50-7-masjid.webp','photos/51-10-wudu1.webp','photos/52-11-wudu2.webp','photos/53-12-jamaa.webp','photos/1-13-takbir.webp','photos/2-14-qiyam.webp','photos/3-15-ruku.webp','photos/4-16-sujud.webp','photos/5-17-tash.webp','photos/6-18-hands.webp','photos/7-19-tasbih.webp'];
