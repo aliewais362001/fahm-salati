@@ -1,4 +1,4 @@
-const C='fahm-salati-v47';
+const C='fahm-salati-v48';
 const AC='fahm-salati-audio';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png',
 'd_meta.json','d_new.json','d_quiz.json','d_steps.json','d_videos.json','d_p2.json','n1map.json',
