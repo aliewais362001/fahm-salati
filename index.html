@@ -24,6 +24,9 @@
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/27-tajawal-700-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/28-tajawal-800-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/29-tajawal-800-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+.srow2,.srow2:hover,.srow2:active{background:#fff;transition:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.msf,.msf *,.pfoot,.pfoot *,#m{-webkit-tap-highlight-color:transparent;transition:none;-webkit-touch-callout:none}
 </style>
 <style>
 :root{--plum:#5e3566;--plum2:#7c4a85;--rose:#e58ca0;--peach:#f6c9a8;--bg:#fdf8f3;--ink:#3a2b3f;--muted:#8b7791;--line:#efe2e8;--fs:18px}
@@ -262,8 +265,8 @@ body.pgv .pfoot{flex:none;display:flex;align-items:center;justify-content:center
 <script>
 'use strict';
 const LS='fahmsalati_fajr';
-let S=JSON.parse(localStorage.getItem(LS)||'{}'); S.font=S.font||18; S.mj=S.mj||{};
-const save=()=>localStorage.setItem(LS,JSON.stringify(S));
+let S=JSON.parse(localStorage.getItem(LS)||'{}'); S.font=S.font||18; S.mj=S.mj||{}; S.rate=1; /* سرعة التشغيل تبدأ ١× كل فتح ومش بتتحفظ */
+const save=()=>{const o={};for(const k in S)if(k!=='rate')o[k]=S[k];localStorage.setItem(LS,JSON.stringify(o))};
 const $=q=>document.querySelector(q);
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const A=new Audio();A.preload='auto';let playing=null;
@@ -950,7 +953,7 @@ function openAyah(pg,ref){}
 
 const SPAGE=SPAGE_;
 
-function goPre(p){p=+p||1;if(window._gp)return;window._gp=1;const t=document.getElementById('m');if(t)t.style.opacity='.6';Promise.race([Promise.all([pgLoad(p),pgFont(p)]).catch(()=>0),new Promise(r=>setTimeout(r,3000))]).then(()=>{window._gp=0;if(t)t.style.opacity='';go('#p/'+p)})}
+function goPre(p){p=+p||1;if(window._gp)return;window._gp=1;const t=document.getElementById('m');Promise.race([Promise.all([pgLoad(p),pgFont(p)]).catch(()=>0),new Promise(r=>setTimeout(r,3000))]).then(()=>{window._gp=0;if(t)t.style.opacity='';go('#p/'+p)})}
 
 function pgFile(p){return SRCF+'pg/pg'+String(Math.floor((p-1)/20)+1).padStart(2,'0')+'.json'}
 
@@ -963,7 +966,6 @@ function pgFont(p){p=+p;if(!PGF[p]){const url=SRCF+'fonts/p'+p+'.woff2';const tr
 function vPage(p){p=+p||1;if(p<1)p=1;if(p>604)p=604;S.lastP=p;save();show(1);document.body.classList.add('pgv');document.querySelectorAll('.sheetWrap').forEach(x=>x.remove());
  head('القرآن - صفحة '+ar(p),'#quran');const m=$('#m');
  if(!m.querySelector('.msf'))m.innerHTML='';
- else m.style.opacity='.45';
  Promise.all([pgLoad(p),pgFont(p)]).then(rs=>{const d=rs[0];if(!d)throw 0;m.style.opacity='';if(!rs[1]){pgErr(p,d);return}drawPage(m,d);pgPrefetch(p)}).catch(()=>{m.style.opacity='';if(location.hash!=='#p/'+p)return;pgErr(p,null)})}
 
 function pgErr(p,d){const m=document.getElementById('m');if(!m)return;document.body.classList.remove('pgv');document.body.classList.remove('bars0');const s=d&&d.v&&d.v.length?d.v[0].s:0;m.innerHTML='<div class="card" style="text-align:center;padding:18px 14px">تعذر تحميل الصفحة. تأكد من النت واضغط للمحاولة<br><button class="ab sm" id="pgRetry" style="margin-top:10px">المحاولة</button><div style="margin-top:12px;font-size:13px">'+(s?'<a href="#s/'+s+'" style="color:#2f7a5b">اقرأها بالسور</a>':'')+'</div></div>';const bt=document.getElementById('pgRetry');if(bt)bt.onclick=()=>{delete PGF[p];delete PG[pgFile(p)];vPage(p)}}
