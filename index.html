@@ -206,6 +206,7 @@ body.pgv .msf .ln span{word-spacing:0}
 body.pgv .msf .shdr{font-family:"Amiri",serif}
 body.pgv .msf .shdr{padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 body.pgv .pfoot{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 calc(10px + env(safe-area-inset-bottom));height:26px}
+.pfoot .pgb{border:1.5px solid #b89b4a;background:#fbf3dc;color:#6d4f16;border-radius:50%;width:26px;height:26px;line-height:1;font-size:16px;font-family:inherit;padding:0;cursor:pointer}
 .pfoot .pn{border:1.5px solid #2f7a5b;border-radius:4px;min-width:30px;text-align:center;padding:0 6px;line-height:17px;background:#FBF5E6;color:#23201A;font-size:.68em}
 .pfoot .orn{width:36px;height:22px}
 .ixt{display:flex;gap:6px;margin:0 0 10px}.ixt button{flex:1;border:1px solid var(--line);background:#fff;color:var(--plum);border-radius:12px;padding:9px 4px;font:inherit;font-weight:700}.ixt button.on{background:var(--plum);color:#fff}
@@ -996,7 +997,10 @@ function drawPage(m,d){m.innerHTML='';if(!CONT)stopA();const p=d.p;
   msf._hl=sp.dataset.r;drawHl();
   openAyah(d,sp.dataset.r)});
  m.appendChild(msf);
- const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span class="pn">'+ar(p)+'</span>';m.appendChild(pf);
+ const pf=document.createElement('div');pf.className='pfoot';
+ pf.innerHTML='<button class="pgb" data-d="1" aria-label="الصفحة التالية">\u2039</button><span class="pn">'+ar(p)+'</span><button class="pgb" data-d="-1" aria-label="الصفحة السابقة">\u203A</button>';
+ pf.addEventListener('click',e=>{const b=e.target.closest('.pgb');if(!b)return;e.stopPropagation();const n=p+(+b.dataset.d);if(n>=1&&n<=604)flip(n)});
+ m.appendChild(pf);
  msf.dataset.p=p;if(window._goAy){msf._hl=window._goAy;window._goAy=null}document.body.classList.add('pgv');
  if(window._flipDir){const dir=window._flipDir;window._flipDir=0;const W=msf.clientWidth||330;window._swT=Date.now();
   msf.style.transition='none';msf.style.transform='translate3d('+(-dir*W)+'px,0,0)';msf.style.opacity='1';
