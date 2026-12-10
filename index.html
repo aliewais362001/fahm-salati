@@ -526,7 +526,7 @@ function vAdh2(cat){const m=$('#m');
   const g=document.createElement('div');g.className='grid';
   AD.cats.forEach(c=>{const n=AD.items.filter(x=>x.c===c.id).length;if(!n)return;
    const e=document.createElement('div');e.className='tile';
-   e.innerHTML='<span class="c">'+I.chev+'</span><b>'+c.t+'</b><i style="display:block;font-size:.7em;color:var(--muted);font-style:normal">'+ar(n)+' ذكر</i>';
+   e.innerHTML='<span class="c">'+I.chev+'</span><b>'+c.t+'</b><i style="display:block;font-size:.82em;color:var(--ink);opacity:.8;font-style:normal;font-weight:600">'+ar(n)+' ذكر</i>';
    e.onclick=()=>go('#adh2/'+c.id);g.appendChild(e)});
   m.appendChild(g);done(m,'#home');return}
  const c=AD.cats.find(x=>x.id===cat);if(!c){go('#adh2');return}
