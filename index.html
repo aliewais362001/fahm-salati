@@ -919,7 +919,7 @@ function route(){const _h0=location.hash;if(!_h0.startsWith('#p/')){document.bod
  else vTab('salat')}
 
 /* ---------- start screen buttons ---------- */
-$('#go').onclick=()=>go('#t/salat');
+$('#go').onclick=()=>go('#quran');
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
 $('#bInst').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}
