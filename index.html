@@ -178,7 +178,6 @@ body.hasbar main{padding-bottom:150px}
 .msf .ln{display:block;white-space:pre;text-align:right;line-height:2.1;color:#23201A}
 .mhdr{display:flex;justify-content:space-between;font-family:"Amiri",serif;font-weight:700;color:#3d2b1f;font-size:1em;margin:0 4px 4px}
 .pfoot{text-align:center;font-family:"Amiri",serif;font-weight:700;color:#6d4f16;margin-top:4px}
-.pfoot .pgb{border:1.5px solid #b89b4a;border-radius:50%;padding:1px 10px;background:#fbf3dc;color:#6d4f16;font-family:"Amiri",serif;font-weight:700;font-size:.95em;line-height:1.5;cursor:pointer}
 .pfoot span{border:1.5px solid #b89b4a;border-radius:50%;padding:1px 10px;background:#fbf3dc;font-size:.95em}
 .msf .ln span{cursor:pointer}
 .msf{position:relative;isolation:isolate}.msf .hlb{position:absolute;background:#ffe9a8;border-radius:9px;z-index:-1;pointer-events:none}
@@ -995,10 +994,7 @@ function drawPage(m,d){m.innerHTML='';if(!CONT)stopA();const p=d.p;
  let tx0=0;msf.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
  msf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx0;if(dx>45&&p<604)flip(p+1);else if(dx<-45&&p>1)flip(p-1)},{passive:true});
  m.appendChild(msf);
- const pf=document.createElement('div');pf.className='pfoot';
- pf.innerHTML='<button class="pgb" data-d="1" aria-label="الصفحة التالية">\u2039</button><span class="pn">'+ar(p)+'</span><button class="pgb" data-d="-1" aria-label="الصفحة السابقة">\u203A</button>';
- pf.addEventListener('click',e=>{const b=e.target.closest('.pgb');if(!b)return;e.stopPropagation();const n=p+(+b.dataset.d);if(n>=1&&n<=604)flip(n)});
- m.appendChild(pf);
+ const pf=document.createElement('div');pf.className='pfoot';pf.innerHTML='<span class="pn">'+ar(p)+'</span>';m.appendChild(pf);
  msf.dataset.p=p;if(window._goAy){msf._hl=window._goAy;window._goAy=null}document.body.classList.add('pgv');
  requestAnimationFrame(()=>{layoutPage();(document.fonts&&document.fonts.load?document.fonts.load('20px pgf'+p,'\ufb51').catch(()=>{}):Promise.resolve()).then(()=>document.fonts&&document.fonts.ready).then(()=>requestAnimationFrame(layoutPage))})}
 function drawHl(){const msf=document.querySelector('.msf');if(!msf)return;msf.querySelectorAll('.hlb').forEach(x=>x.remove());if(!msf._hl)return;
